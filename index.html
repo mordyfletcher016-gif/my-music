@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>My music player</title>
+<title>On Beat</title>
 <meta name="description" content="A music player for your own songs that works offline, with a run screen and pacer music from 130 to 195 steps a minute.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="runner-192.png"><link rel="apple-touch-icon" href="runner-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Music"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="On Beat"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ff9fc6" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#4a1036" media="(prefers-color-scheme:dark)">
 <style>
 @font-face{font-family:"Dela Gothic One";src:url(dela.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -111,7 +111,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 @media(prefers-reduced-motion:reduce){#spin{animation:none}#arm{transition:none}}
 </style></head><body>
 <div id="app">
-<header>My music player<button class="btn" id="run">Run mode</button></header>
+<header>On Beat<button class="btn" id="run">Run mode</button></header>
 <div id="inst" hidden><p id="itext"></p><button class="btn" id="ibtn" hidden>Install</button><button class="btn alt" id="iclose">Not now</button></div>
 <main>
 <section id="deck" aria-label="Now playing"><div>
@@ -138,7 +138,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button></div><p id="psong"></p>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 12.</p>
+<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 13.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>

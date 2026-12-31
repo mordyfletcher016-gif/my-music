@@ -1,4 +1,4 @@
-# My music player
+# On Beat
 
 Plays your own audio files in the browser, installs to a phone's home screen and works offline.
 
