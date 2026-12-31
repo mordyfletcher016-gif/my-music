@@ -21,7 +21,7 @@ const saveLists=()=>put('kv','lists',lists).catch(()=>toast('Could not save your
 
 // ---------- pacer music: original tracks where one beat is one footstep ----------
 // styles: name, where it comes from, download size in MB, then three colours for its record label
-const VIBES={mix:['Original mix','Electronic',61],party:['Party','Big hooks',14,'#e6227a','#ffe600','#210d22'],pop:['Synth pop','80s style',14,'#7a1fa2','#7be9ff','#210d22'],disco:['Disco','70s style',14,'#ff8a1c','#4a148c','#fff'],world:['World mix','All ten styles',136],reggae:['Reggae','Jamaica',14,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',14,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',14,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',14,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',14,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',14,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',14,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',14,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',14,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',14,'#2b2b38','#8fd3ff','#210d22']};
+const VIBES={mix:['Original mix','Electronic',61],world:['World mix','All 16 styles',218],party:['Party','Big hooks',14,'#e6227a','#ffe600','#210d22'],pop:['Synth pop','80s style',14,'#7a1fa2','#7be9ff','#210d22'],disco:['Disco','70s style',14,'#ff8a1c','#4a148c','#fff'],cumbia:['Cumbia','Colombia',13,'#ffd23f','#c8102e','#fff'],amapiano:['Amapiano','South Africa',13,'#0b7a3b','#ffb81c','#210d22'],bollywood:['Bollywood','India',13,'#ff7a1c','#8a0f5c','#fff'],flamenco:['Flamenco','Spain',13,'#c8102e','#210d22','#ffd23f'],balkan:['Balkan','South-east Europe',13,'#1f4fa8','#ffd23f','#210d22'],highlife:['Highlife','Ghana',13,'#0b6e4f','#ffcf33','#210d22'],reggae:['Reggae','Jamaica',14,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',14,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',14,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',14,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',14,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',14,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',14,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',14,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',14,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',14,'#2b2b38','#8fd3ff','#210d22']};
 const PACERS=[
 {id:'100-a',bpm:100,t:'Slow Morning',dur:153.6},
 {id:'100-b',bpm:100,t:'Park Bench',dur:153.6},
@@ -153,35 +153,84 @@ const PACERS=[
 {id:'hiphop-195',bpm:195,t:'Five Boroughs',dur:196.9,v:'hiphop'},
 {id:'hiphop-215',bpm:215,t:'Subway Sprint',dur:196.5,v:'hiphop'},
 {id:'hiphop-240',bpm:240,t:'Express Track',dur:192.0,v:'hiphop'},
-{id:'party-100',bpm:100,t:'Block Party Stroll',dur:192.0,v:'party'},
-{id:'party-115',bpm:115,t:'Hands Up High',dur:200.3,v:'party'},
-{id:'party-135',bpm:135,t:'Make Some Noise',dur:199.1,v:'party'},
-{id:'party-150',bpm:150,t:'Big Grin',dur:192.0,v:'party'},
-{id:'party-165',bpm:165,t:'Lemonade Rush',dur:197.8,v:'party'},
-{id:'party-180',bpm:180,t:'Rocket Shoes',dur:192.0,v:'party'},
-{id:'party-195',bpm:195,t:'Confetti Cannon',dur:196.9,v:'party'},
-{id:'party-215',bpm:215,t:'Turbo Smile',dur:196.5,v:'party'},
-{id:'party-240',bpm:240,t:'Lightspeed Party',dur:192.0,v:'party'},
-{id:'pop-100',bpm:100,t:'Cassette Summer',dur:192.0,v:'pop'},
-{id:'pop-115',bpm:115,t:'Neon Postcard',dur:200.3,v:'pop'},
-{id:'pop-135',bpm:135,t:'Rooftop Radio',dur:199.1,v:'pop'},
-{id:'pop-150',bpm:150,t:'Polaroid Hearts',dur:192.0,v:'pop'},
-{id:'pop-165',bpm:165,t:'Midnight Arcade',dur:197.8,v:'pop'},
-{id:'pop-180',bpm:180,t:'Skyline Chase',dur:192.0,v:'pop'},
-{id:'pop-195',bpm:195,t:'Electric Weekend',dur:196.9,v:'pop'},
-{id:'pop-215',bpm:215,t:'Laser Tag',dur:196.5,v:'pop'},
-{id:'pop-240',bpm:240,t:'Hyper Heart',dur:192.0,v:'pop'},
-{id:'disco-100',bpm:100,t:'Velvet Stroll',dur:192.0,v:'disco'},
-{id:'disco-115',bpm:115,t:'Mirror Ball Walk',dur:200.3,v:'disco'},
-{id:'disco-135',bpm:135,t:'Platform Soles',dur:199.1,v:'disco'},
-{id:'disco-150',bpm:150,t:'Glitter Lane',dur:192.0,v:'disco'},
-{id:'disco-165',bpm:165,t:'Saturday Sprint',dur:197.8,v:'disco'},
-{id:'disco-180',bpm:180,t:'Boogie Bolt',dur:192.0,v:'disco'},
-{id:'disco-195',bpm:195,t:'Strobe Light',dur:196.9,v:'disco'},
-{id:'disco-215',bpm:215,t:'Roller Rink',dur:196.5,v:'disco'},
-{id:'disco-240',bpm:240,t:'Dancefloor Dash',dur:192.0,v:'disco'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
+{id:'party-100',bpm:100,t:'Block Party Stroll',dur:192.0,v:'party',ver:2},
+{id:'party-115',bpm:115,t:'Hands Up High',dur:200.3,v:'party',ver:2},
+{id:'party-135',bpm:135,t:'Make Some Noise',dur:199.1,v:'party',ver:2},
+{id:'party-150',bpm:150,t:'Big Grin',dur:204.8,v:'party',ver:2},
+{id:'party-165',bpm:165,t:'Lemonade Rush',dur:197.8,v:'party',ver:2},
+{id:'party-180',bpm:180,t:'Rocket Shoes',dur:202.7,v:'party',ver:2},
+{id:'party-195',bpm:195,t:'Confetti Cannon',dur:196.9,v:'party',ver:2},
+{id:'party-215',bpm:215,t:'Turbo Smile',dur:196.5,v:'party',ver:2},
+{id:'party-240',bpm:240,t:'Lightspeed Party',dur:200.0,v:'party',ver:2},
+{id:'pop-100',bpm:100,t:'Cassette Summer',dur:192.0,v:'pop',ver:2},
+{id:'pop-115',bpm:115,t:'Neon Postcard',dur:200.3,v:'pop',ver:2},
+{id:'pop-135',bpm:135,t:'Rooftop Radio',dur:199.1,v:'pop',ver:2},
+{id:'pop-150',bpm:150,t:'Polaroid Hearts',dur:204.8,v:'pop',ver:2},
+{id:'pop-165',bpm:165,t:'Midnight Arcade',dur:197.8,v:'pop',ver:2},
+{id:'pop-180',bpm:180,t:'Skyline Chase',dur:202.7,v:'pop',ver:2},
+{id:'pop-195',bpm:195,t:'Electric Weekend',dur:196.9,v:'pop',ver:2},
+{id:'pop-215',bpm:215,t:'Laser Tag',dur:196.5,v:'pop',ver:2},
+{id:'pop-240',bpm:240,t:'Hyper Heart',dur:200.0,v:'pop',ver:2},
+{id:'disco-100',bpm:100,t:'Velvet Stroll',dur:192.0,v:'disco',ver:2},
+{id:'disco-115',bpm:115,t:'Mirror Ball Walk',dur:200.3,v:'disco',ver:2},
+{id:'disco-135',bpm:135,t:'Platform Soles',dur:199.1,v:'disco',ver:2},
+{id:'disco-150',bpm:150,t:'Glitter Lane',dur:204.8,v:'disco',ver:2},
+{id:'disco-165',bpm:165,t:'Saturday Sprint',dur:197.8,v:'disco',ver:2},
+{id:'disco-180',bpm:180,t:'Boogie Bolt',dur:202.7,v:'disco',ver:2},
+{id:'disco-195',bpm:195,t:'Strobe Light',dur:196.9,v:'disco',ver:2},
+{id:'disco-215',bpm:215,t:'Roller Rink',dur:196.5,v:'disco',ver:2},
+{id:'disco-240',bpm:240,t:'Dancefloor Dash',dur:200.0,v:'disco',ver:2},
+{id:'cumbia-110a',bpm:110,t:'Rio Magdalena',dur:192.0,v:'cumbia'},
+{id:'cumbia-110b',bpm:110,t:'Patio de Abuela',dur:192.0,v:'cumbia'},
+{id:'cumbia-140a',bpm:140,t:'Barranquilla Bounce',dur:205.7,v:'cumbia'},
+{id:'cumbia-140b',bpm:140,t:'Noche de Sabado',dur:205.7,v:'cumbia'},
+{id:'cumbia-170a',bpm:170,t:'Sombrero',dur:203.3,v:'cumbia'},
+{id:'cumbia-170b',bpm:170,t:'Carnaval Costa',dur:203.3,v:'cumbia'},
+{id:'cumbia-212a',bpm:212,t:'Vuelta Rapida',dur:199.2,v:'cumbia'},
+{id:'cumbia-212b',bpm:212,t:'Candela',dur:199.2,v:'cumbia'},
+{id:'amapiano-110a',bpm:110,t:'Soweto Sunset',dur:192.0,v:'amapiano'},
+{id:'amapiano-110b',bpm:110,t:'Log Drum Lounge',dur:192.0,v:'amapiano'},
+{id:'amapiano-140a',bpm:140,t:'Durban Drift',dur:205.7,v:'amapiano'},
+{id:'amapiano-140b',bpm:140,t:'Joburg Nights',dur:205.7,v:'amapiano'},
+{id:'amapiano-170a',bpm:170,t:'Taxi Rank',dur:203.3,v:'amapiano'},
+{id:'amapiano-170b',bpm:170,t:'Shisa',dur:203.3,v:'amapiano'},
+{id:'amapiano-212a',bpm:212,t:'Table Mountain',dur:199.2,v:'amapiano'},
+{id:'amapiano-212b',bpm:212,t:'Sundown Dash',dur:199.2,v:'amapiano'},
+{id:'bollywood-110a',bpm:110,t:'Mumbai Monsoon',dur:192.0,v:'bollywood'},
+{id:'bollywood-110b',bpm:110,t:'Marigold',dur:192.0,v:'bollywood'},
+{id:'bollywood-140a',bpm:140,t:'Filmi Fever',dur:205.7,v:'bollywood'},
+{id:'bollywood-140b',bpm:140,t:'Rickshaw Boogie',dur:205.7,v:'bollywood'},
+{id:'bollywood-170a',bpm:170,t:'Bombay Bassline',dur:203.3,v:'bollywood'},
+{id:'bollywood-170b',bpm:170,t:'Silver Anklets',dur:203.3,v:'bollywood'},
+{id:'bollywood-212a',bpm:212,t:'Wedding Rush',dur:199.2,v:'bollywood'},
+{id:'bollywood-212b',bpm:212,t:'Bollywood Bolt',dur:199.2,v:'bollywood'},
+{id:'flamenco-110a',bpm:110,t:'Sevilla Stroll',dur:192.0,v:'flamenco'},
+{id:'flamenco-110b',bpm:110,t:'Orange Blossom',dur:192.0,v:'flamenco'},
+{id:'flamenco-140a',bpm:140,t:'Plaza de Luz',dur:205.7,v:'flamenco'},
+{id:'flamenco-140b',bpm:140,t:'Red Fan',dur:205.7,v:'flamenco'},
+{id:'flamenco-170a',bpm:170,t:'Andalusian Express',dur:203.3,v:'flamenco'},
+{id:'flamenco-170b',bpm:170,t:'Castanet',dur:203.3,v:'flamenco'},
+{id:'flamenco-212a',bpm:212,t:'Tablao',dur:199.2,v:'flamenco'},
+{id:'flamenco-212b',bpm:212,t:'Costa del Dash',dur:199.2,v:'flamenco'},
+{id:'balkan-110a',bpm:110,t:'Danube Walk',dur:192.0,v:'balkan'},
+{id:'balkan-110b',bpm:110,t:'Plum Orchard',dur:192.0,v:'balkan'},
+{id:'balkan-140a',bpm:140,t:'Brass Wagon',dur:205.7,v:'balkan'},
+{id:'balkan-140b',bpm:140,t:'Village Wedding',dur:205.7,v:'balkan'},
+{id:'balkan-170a',bpm:170,t:'Sarajevo Swing',dur:203.3,v:'balkan'},
+{id:'balkan-170b',bpm:170,t:'Copper Trumpet',dur:203.3,v:'balkan'},
+{id:'balkan-212a',bpm:212,t:'Mountain Kolo',dur:199.2,v:'balkan'},
+{id:'balkan-212b',bpm:212,t:'Runaway Tuba',dur:199.2,v:'balkan'},
+{id:'highlife-110a',bpm:110,t:'Accra Morning',dur:192.0,v:'highlife'},
+{id:'highlife-110b',bpm:110,t:'Palm Shade',dur:192.0,v:'highlife'},
+{id:'highlife-140a',bpm:140,t:'Cape Coast',dur:205.7,v:'highlife'},
+{id:'highlife-140b',bpm:140,t:'Sunday Kente',dur:205.7,v:'highlife'},
+{id:'highlife-170a',bpm:170,t:'Kumasi Groove',dur:203.3,v:'highlife'},
+{id:'highlife-170b',bpm:170,t:'Golden Trumpet',dur:203.3,v:'highlife'},
+{id:'highlife-212a',bpm:212,t:'Black Star Sprint',dur:199.2,v:'highlife'},
+{id:'highlife-212b',bpm:212,t:'Volta Rush',dur:199.2,v:'highlife'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,ver:x.ver||1,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
 let vibe='mix';const NOT_WORLD=['mix','party','pop','disco'];const pool=()=>PACERS.filter(s=>!s.again&&(vibe==='world'?!NOT_WORLD.includes(s.vibe):s.vibe===vibe));
 let target=160;const SLOW=100,FAST=240;const level=n=>n<113?'Walk':n<128?'Brisk walk':n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':n<203?'Very fast feet':n<222?'Sprint':'Flat out';
+const gear=n=>n<130?'Walk':n<155?'Jog':n<190?'Regular':'Sprint';
 const near=n=>pool().reduce((a,s)=>Math.abs(s.pace-n)<Math.abs(a-n)?s.pace:a,pool()[0].pace);
 
 // ---------- art ----------
@@ -215,7 +264,9 @@ const byId=id=>songs.find(s=>s.id===id)||PACERS.find(s=>s.id===id),cur=()=>byId(
 const urls=new Map(),busy=new Map();
 const url=s=>{if(urls.has(s.id))return Promise.resolve(urls.get(s.id));if(!busy.has(s.id))busy.set(s.id,(async()=>{try{let b;if(s.remote&&!s.offline){urls.set(s.id,s.remote.stream);return s.remote.stream}if(s.pace)b=await pacerBlob(s);else{const f=await get('files',s.id);if(!f)throw Error('missing');b=new Blob([f.buf],{type:f.type})}
  const u=URL.createObjectURL(b);urls.set(s.id,u);const mine=[...urls.keys()].filter(k=>k!==s.id&&k!==queue[pos]);if(mine.length>3){URL.revokeObjectURL(urls.get(mine[0]));urls.delete(mine[0])}return u}finally{busy.delete(s.id)}})());return busy.get(s.id)};
-async function pacerBlob(s){const f=await get('files','pace-'+s.file).catch(()=>null);if(f&&f.v===1)return new Blob([f.buf],{type:f.type});const x=await fetch(SKIN.root+'pacer/'+s.file+'.mp3');if(!x.ok)throw Error('missing');const buf=await x.arrayBuffer();if(idb)await put('files','pace-'+s.file,{buf,type:'audio/mpeg',v:1}).catch(()=>{});return new Blob([buf],{type:'audio/mpeg'})}
+async function pacerBlob(s){const f=await get('files','pace-'+s.file).catch(()=>null);if(f?.v===s.ver)return new Blob([f.buf],{type:f.type});
+ // a song that has been remade is fetched again; without a signal the old one still plays
+ const x=await fetch(SKIN.root+'pacer/'+s.file+'.mp3'+(s.ver>1?'?v='+s.ver:'')).catch(()=>null);if(!x?.ok){if(f)return new Blob([f.buf],{type:f.type});throw Error('missing')}const buf=await x.arrayBuffer();if(idb)await put('files','pace-'+s.file,{buf,type:'audio/mpeg',v:s.ver}).then(()=>s.ver>1&&put('kv','pace-v'+s.ver+'-'+s.file,1)).catch(()=>{});return new Blob([buf],{type:'audio/mpeg'})}
 // a pacer within 3 of the chosen number is nudged to match it exactly; the Speed control only affects other songs
 // pacer songs are picked to be within this range of your steps, and bent to match exactly, pitch unchanged
 const near1=s=>{const r=target/s.pace;return r>=.88&&r<=1.14};
@@ -232,7 +283,7 @@ const prefs=()=>{if(!ready)return;try{localStorage.setItem(KEY+'my-music',JSON.s
 
 // ---------- playing ----------
 const start=()=>audio.play().catch(e=>{if(e.name==='NotAllowedError')toast('Ready. Press play to start')});
-async function load(go,at=0){const s=cur(),k=++token;resume=at;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
+async function load(go,at=0){if(cur()?.pace)heard=[...heard.filter(x=>x!==queue[pos]),queue[pos]];const s=cur(),k=++token;resume=at;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
  if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;watch(s);setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
  if(urls.has(s.id))set(urls.get(s.id));else try{set(await url(s))}catch{if(k===token)toast(s.pace?'Could not get that pacer track. Check your connection':'That song could not be opened')}
  const n=byId(queue[pos+1]);if(n)url(n).catch(()=>{})}
@@ -290,7 +341,7 @@ function shown(){let a;if(view==='pace')a=pool();else if(view==='next')a=queue.s
 function render(){const l=list(),a=shown(),n=a.length,mins=Math.round(a.reduce((t,s)=>t+(s.dur||0),0)/60);
  const sc=$('tabs').scrollLeft;$('tabs').innerHTML=[['pace','Pacer'],['all','My songs'],['liked','Liked'],['next','Up next'],...lists.map(x=>['l-'+x.id,x.name])].map(([k,t])=>`<button data-v="${esc(k)}" aria-pressed="${view===k}">${esc(t)}</button>`).join('')+'<button data-new>New playlist</button>';$('tabs').scrollLeft=sc;$('pace').hidden=view!=='pace';
  $('head').innerHTML=`<span>${n} ${n===1?'song':'songs'}${mins?', '+mins+' min':''}</span>`+(l?'<button class="btn alt" data-h="ren">Rename</button><button class="btn alt" data-h="del">Delete</button>':view!=='next'&&view!=='pace'?`<select id="sort" aria-label="Sort songs">${[['added','Newest first'],['title','Title'],['artist','Artist'],['plays','Most played']].map(([k,t])=>`<option value="${k}"${sort===k?' selected':''}>${t}</option>`).join('')}</select>`:'');
- $('list').innerHTML=n?a.slice(0,limit).map(s=>`<li class="${s.id===queue[pos]?'cur':''}" data-id="${esc(s.id)}"><button class="song">${thumb(s)}<span><b>${esc(s.title)}</b><small>${esc(s.artist||'Unknown artist')}${s.remote&&!s.offline?' (needs signal)':''}</small></span><time>${s.dur?fmt(s.dur):''}</time></button>${s.pace?'':`<button class="ic like" aria-label="Like" aria-pressed="${!!s.liked}">${ico(I.like)}</button>`}<button class="ic more" aria-label="More options">${ico(I.more)}</button></li>`).join('')+(n>limit?'<li><button class="btn alt" data-all>Show more songs</button></li>':''):
+ $('list').innerHTML=n?a.slice(0,limit).map(s=>`<li class="${s.id===queue[pos]?'cur':''}" data-id="${esc(s.id)}"><button class="song">${thumb(s)}<span><b>${esc(s.title)}</b><small>${view==='pace'&&vibe!=='world'?`${gear(s.pace)}, ${s.pace} steps a minute`:esc(s.artist||'Unknown artist')}${s.remote&&!s.offline?' (needs signal)':''}</small></span><time>${s.dur?fmt(s.dur):''}</time></button>${s.pace?'':`<button class="ic like" aria-label="Like" aria-pressed="${!!s.liked}">${ico(I.like)}</button>`}<button class="ic more" aria-label="More options">${ico(I.more)}</button></li>`).join('')+(n>limit?'<li><button class="btn alt" data-all>Show more songs</button></li>':''):
  `<li class="empty">${query?'No songs match your search.':view==='liked'?'Tap the heart on a song and it will show up here.':view==='next'?'Nothing is queued after this song.':l?'This playlist is empty. Open a song’s menu to add it here.':'No songs of your own yet. Tap Add music to choose files from this device.'}</li>`}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){view=b.dataset.v;limit=200;render();prefs()}else ask('New playlist',[['name','Name','']],v=>{const l={id:uid(),name:v.name||'My playlist',ids:[]};lists.push(l);saveLists();view='l-'+l.id;render();prefs()})};
 $('head').onchange=e=>{sort=e.target.value;render();prefs()};
@@ -358,16 +409,19 @@ const paceBtn=()=>{const s=cur(),on=!!s?.pace&&!audio.paused;$('pgo').innerHTML=
 $('pprev').innerHTML=ico(I.prev);$('pnext').innerHTML=ico(I.next);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
 function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-SLOW)/(FAST-SLOW)*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
 function startQueue(ids){base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
-async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;if(first)stopBuild();target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
+// everything in this style that can bend to the chosen speed, the closest songs first, so it does not loop one song
+const around=()=>{const t=near(target),P=pool(),w=vibe==='world',a=P.filter(s=>s.pace===t),b=mix(P.filter(s=>s.pace!==t&&(w?Math.abs(s.pace/target-1)<.07:near1(s))));return(w?mix([...a,...b]):[...a,...b]).map(s=>s.id)};
+async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;if(first)stopBuild();target=n;drawPace();const ids=around();if(first)ids.sort((a,b)=>(b===first)-(a===first));
  // the old song keeps playing until the new one is ready
  if(!audio.paused&&!urls.has(ids[0])){waiting=true;toast('Getting '+byId(ids[0]).title);await url(byId(ids[0])).catch(()=>{});if(k!==swapN)return;waiting=false;if(audio.paused||cur()?.id!==was)return}
  waiting=false;startQueue(ids)}
 // what plays after this song, picked for the new pace
-function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
+let heard=[];
+function lineUp(){const id=queue[pos],ids=around().filter(x=>x!==id).sort((a,b)=>heard.indexOf(a)-heard.indexOf(b));queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
 function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;
  // only a song that has not really started is swapped for a closer one
- if(!waiting&&(near1(s)||!audio.paused||(resume||audio.currentTime)>1)){swapN++;bent=token;setRate(audio.paused?0:700);$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();const nx=byId(queue[(pos+1)%queue.length]);if(!queue.some(i=>byId(i)?.pace===near(target))||nx?.pace&&!near1(nx))swapT=setTimeout(lineUp,500);return}
- swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
+ if(!waiting&&(near1(s)||!audio.paused||(resume||audio.currentTime)>1)){swapN++;bent=token;setRate(audio.paused?0:700);$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();const nx=byId(queue[(pos+1)%queue.length]);if(!queue.some(i=>byId(i)?.pace===near(target))||nx?.pace&&(!near1(nx)||nx.pace!==near(target)&&nx.vibe===vibe))swapT=setTimeout(lineUp,500);return}
+ swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=around();base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
 function hold(id,f){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;f();t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)f();held=false}}
 // ---------- build up: speeds up in stages, then back down, on a clock that runs while music plays.
@@ -401,7 +455,9 @@ $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pac
  $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();if(cur()?.pace&&!audio.paused)setTarget(v);else playPace(Math.max(SLOW,Math.min(FAST,v)))};dlg.showModal()};
 let savingPace=false;
 $('psave').onclick=async()=>{if(savingPace)return;savingPace=true;const b=$('psave'),P=pool(),name=VIBES[vibe][0];b.disabled=true;try{navigator.storage?.persist?.()}catch{}let bad=0;for(const[i,s]of P.entries()){$('psl').textContent=`Saving ${i+1} of ${P.length}`;try{await pacerBlob(s)}catch{bad++}}savingPace=false;await savedPace();toast(bad?bad+' tracks could not be saved. Try again':name+' is saved for offline')};
-async function savedPace(){if(savingPace)return;const P=pool(),v=vibe;let n=0;if(idb)for(const s of P)if(await tx('files','readonly',o=>o.count('pace-'+s.file)).catch(()=>0))n++;if(v!==vibe||savingPace)return;const b=$('psave'),all=n===P.length;b.disabled=all||!idb;$('psl').textContent=all?'Saved offline':n?`Save ${P.length-n} more`:`Save, ${VIBES[vibe][2]} MB`}
+// the first version of a song has no key of its own; a remade one is marked in kv, so no song has to be read to find out
+const isSaved=s=>(s.ver>1?tx('kv','readonly',o=>o.count('pace-v'+s.ver+'-'+s.file)):tx('files','readonly',o=>o.count('pace-'+s.file))).catch(()=>0);
+async function savedPace(){if(savingPace)return;const P=pool(),v=vibe;let n=0;if(idb)for(const s of P)if(await isSaved(s))n++;if(v!==vibe||savingPace)return;const b=$('psave'),all=n===P.length;b.disabled=all||!idb;$('psl').textContent=all?'Saved offline':n?`Save ${P.length-n} more`:`Save, ${VIBES[vibe][2]} MB`}
 $('rpace').onclick=()=>{const s=cur();if(!(s?.pace&&!audio.paused))playPace(target)};
 
 // ---------- dialogs ----------
@@ -570,6 +626,6 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  if(!idb)$('note').hidden=false,$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
- const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;if(p.building&&pos>=0){queue=[id,...pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id)];base=[...queue];pos=0}if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
+ const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;if(p.building&&pos>=0){queue=[id,...pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id)];base=[...queue];pos=0}if(pos<0&&!queue.length){queue=around();base=[...queue]}if(pos<0&&queue.length)pos=0;
  drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();best();drawBuild();ready=true;document.fonts?.ready.then(animate);modes();render();if(p.bent)bent=token+1;await load(false,byId(id)?p.time:0);})();
 }

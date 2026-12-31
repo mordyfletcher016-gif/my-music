@@ -13,6 +13,6 @@ The tracks in `pacer/` are original. Their number is the steps per minute.
 
 `scene.js` draws the pixel runner. `tools/make_scenes.js` uses it to make the lock screen pictures in `art/` and the icons.
 
-Pacer music is made by `tools/make_pacers.py` (original mix) and `tools/make_world.py` (world styles) and `tools/make_catchy.py` (Party, Synth pop and Disco).
+Pacer music is made by `tools/make_pacers.py` (original mix), `tools/make_world.py` (ten world styles) and `tools/make_catchy.py` (Party, Synth pop, Disco and six more world styles).
 
 Fonts: Press Start 2P, VT323 and Saira, SIL Open Font License.

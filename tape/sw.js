@@ -1,5 +1,5 @@
 // Change VERSION whenever any file changes, so installed copies update.
-const VERSION = 'beat-tape-30';
+const VERSION = 'beat-tape-31';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'saira-big.woff2', 'saira.woff2', '../app.js', '../base.css', 'runner-180.png', 'runner-192.png', 'runner-512.png',
   ...[0, 1, 2].flatMap(p => Array.from({ length: 12 }, (_, i) => `art/${p}-${i}.jpg`))];
 self.addEventListener('install', e => e.waitUntil(
