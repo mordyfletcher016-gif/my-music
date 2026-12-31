@@ -9,8 +9,8 @@ Three tabs: Run (pacer and live run), Music, My runs. Runs can be backed up to a
 
 The tracks in `pacer/` are original. Their number is the steps per minute.
 
-The lock screen pictures in `art/` are drawn by `tools/make_scenes.js`.
+`scene.js` draws the pixel runner. `tools/make_scenes.js` uses it to make the lock screen pictures in `art/` and the icons.
 
 Pacer music is made by `tools/make_pacers.py` (original mix) and `tools/make_world.py` (styles).
 
-Fonts: Dela Gothic One and Figtree, SIL Open Font License.
+Fonts: Press Start 2P and VT323, SIL Open Font License.
