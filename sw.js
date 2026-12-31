@@ -1,6 +1,6 @@
 // Change VERSION whenever any file changes, so installed copies update.
-const VERSION = 'my-music-11';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'dela.woff2', 'figtree.woff2', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'tune-0.mp3', 'tune-1.mp3', 'tune-2.mp3', 'tune-3.mp3', 'tune-4.mp3', 'tune-5.mp3',
+const VERSION = 'my-music-12';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'dela.woff2', 'figtree.woff2', 'runner-180.png', 'runner-192.png', 'runner-512.png', 'tune-0.mp3', 'tune-1.mp3', 'tune-2.mp3', 'tune-3.mp3', 'tune-4.mp3', 'tune-5.mp3',
   ...[0, 1, 2].flatMap(p => Array.from({ length: 12 }, (_, i) => `art/${p}-${i}.jpg`))];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
