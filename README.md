@@ -9,4 +9,6 @@ Worldwide search uses the public Audius API and the Internet Archive.
 
 The tracks in `pacer/` are original. Their number is the steps per minute.
 
+The lock screen pictures in `art/` are drawn by `tools/make_scenes.js`.
+
 Fonts: Dela Gothic One and Figtree, SIL Open Font License.
