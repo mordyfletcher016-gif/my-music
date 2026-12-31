@@ -13,7 +13,8 @@ TRACKS = [  # bpm, title, style, root midi, progression, seed
  (170,'Clean Air','break',55,3,27),(170,'Rail Line','house',57,1,28),(175,'Negative Split','wave',53,3,29),(175,'Arcade Mile','chip',57,0,30),
  (180,'One Eighty','house',52,0,31),(180,'Fast Feet','break',50,2,32),(185,'Downhill','chip',55,3,33),(185,'Tailwind','wave',57,2,34),
  (190,'Bell Lap','break',53,1,35),(190,'Red Shoes','house',55,3,36),(195,'Last Hundred','chip',50,2,37),(195,'Finish Line','break',57,3,38),
- (210,'Final Kick','wave',52,3,39),(210,'Spikes On','chip',55,0,40),(225,'Photo Finish','break',52,1,41),(225,'Lane Four','house',57,2,42),(240,'Flat Out','chip',53,2,43),(240,'Starting Gun','wave',50,0,44)]
+ (210,'Final Kick','wave',52,3,39),(210,'Spikes On','chip',55,0,40),(225,'Photo Finish','break',52,1,41),(225,'Lane Four','house',57,2,42),(240,'Flat Out','chip',53,2,43),(240,'Starting Gun','wave',50,0,44),
+ (100,'Slow Morning','house',55,1,45),(100,'Park Bench','afro',53,3,46),(110,'Window Shopping','funk',57,2,47),(110,'Long Way Home','wave',52,3,48),(120,'Dog Walk','afro',55,1,49),(120,'Sunday Best','house',57,2,50)]
 PROG = [[(0,3,7,10),(8,12,15,19),(3,7,10,14),(10,14,17,20)],[(0,4,7,11),(9,12,16,19),(5,9,12,16),(7,11,14,17)],
         [(0,3,7,10),(5,8,12,15),(8,12,15,19),(7,10,14,17)],[(0,4,7,14),(7,11,14,17),(9,12,16,19),(5,9,12,16)]]
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -132,5 +133,5 @@ def render(job):
     return dict(id=slug, bpm=bpm, t=title, dur=round(N/SR, 1), style=style)
 if __name__ == '__main__':
     out, ff = sys.argv[1:3]
-    with Pool(max(1, min(4, os.cpu_count()))) as p: r = p.map(render, [(i, out, ff) for i, t in enumerate(TRACKS) if t[0] >= int(os.environ.get('FROM', 0))], chunksize=1)
+    with Pool(max(1, min(4, os.cpu_count()))) as p: r = p.map(render, [(i, out, ff) for i, t in enumerate(TRACKS) if int(os.environ.get('FROM', 0)) <= t[0] <= int(os.environ.get('TO', 999))], chunksize=1)
     json.dump(r, open(os.environ.get('LIST', 'tracks.json'), 'w')); print(len(r), 'tracks', sum(x['dur'] for x in r)/60, 'min')

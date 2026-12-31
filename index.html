@@ -59,7 +59,7 @@ ul{list-style:none;margin:0;padding:0}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ic[aria-pressed=true]{color:var(--hot)}.like[aria-pressed=true] svg{fill:currentColor}
 .sec{font:400 20px/1.2 "Dela Gothic One",Figtree,sans-serif;padding:18px 4px 6px!important}.plus{color:var(--hot)}.credit{font-size:14px;color:var(--dim)}dialog a.item{color:inherit}#pace{margin:0 auto 14px;max-width:560px;text-align:center}
-#pace p{margin:0 0 10px}#vibes{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 22px;padding:4px 16px;scrollbar-width:none}#vibes button{flex:none;min-height:54px;padding:6px 16px;border-radius:18px;background:var(--soft);text-align:start}#pace #vibes small{display:block;margin:0;font-size:13px}#vibes b{display:block;line-height:1.2}#vibes [aria-pressed=true]{background:#ff4a1c;color:#210d22}#pace #vibes [aria-pressed=true] small{color:inherit}#duo{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}#duo>*{padding:4px 0}#pkm{border-inline-start:2px solid var(--soft)}#pkl{color:var(--dim)}#pace .step{gap:14px}#pnum,#pk{display:block;font:400 clamp(44px,13.5vw,68px)/1.15 "Dela Gothic One",Figtree,sans-serif}.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}.step button{width:56px;height:56px;border-radius:50%;background:var(--soft);font-size:30px;font-weight:700}
+#pace p{margin:0 0 10px}#vibes{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 22px;padding:4px 16px;scrollbar-width:none}#vibes button{flex:none;min-height:54px;padding:6px 16px;border-radius:18px;background:var(--soft);text-align:start}#pace #vibes small{display:block;margin:0;font-size:13px}#vibes b{display:block;line-height:1.2}#vibes [aria-pressed=true]{background:#ff4a1c;color:#210d22}#pace #vibes [aria-pressed=true] small{color:inherit}#duo{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}#duo>*{padding:4px 0}#pk{letter-spacing:-.02em}#pkm{border-inline-start:2px solid var(--soft)}#pkl{color:var(--dim)}#pace .step{gap:14px}#pnum,#pk{display:block;font:400 clamp(36px,11.4vw,64px)/1.2 "Dela Gothic One",Figtree,sans-serif}.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}.step button{width:56px;height:56px;border-radius:50%;background:var(--soft);font-size:30px;font-weight:700}
 #pace input{width:100%;margin:8px 0}#pace input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff4a1c var(--p,0%),var(--soft) 0)}#pace small{color:var(--dim)}#pl{font-weight:700;color:var(--dim)}#ptr{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:18px}#ptr .ic{width:56px;height:56px}#ptr .ic svg{width:28px;height:28px}#pgo{width:92px;height:92px;display:grid;place-items:center;border-radius:50%;background:#ff4a1c;color:#210d22}#ptr.solo .ic{visibility:hidden}#pgo:active{transform:scale(.96)}#pgo svg{width:42px;height:42px;fill:currentColor}#pace #psong{margin:12px 0 0;min-height:1.45em;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pact{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}#pact button{min-height:64px;padding:8px 2px;font-size:14px;font-weight:600;border-radius:16px}#pact button:active{background:var(--soft)}#pact svg{width:24px;height:24px;margin:0 auto 6px;fill:none;stroke:var(--hot);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#pact button:disabled{color:var(--dim)}#pace input{height:48px}#pace input::-webkit-slider-runnable-track{height:16px;border-radius:8px}#pace input::-webkit-slider-thumb{width:36px;height:36px;margin-top:-10px;border-width:4px}#pace input::-moz-range-track{height:16px;border-radius:8px}#pace input::-moz-range-thumb{width:28px;height:28px}.step button{touch-action:manipulation}
 #tap{display:block;width:100%;min-height:150px;border-radius:16px;background:#ff4a1c;color:#210d22;font:400 30px "Dela Gothic One",Figtree,sans-serif;touch-action:manipulation}
 .empty{padding:34px 10px;text-align:center;color:var(--dim);max-width:44ch;margin:auto}
@@ -135,10 +135,10 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
 <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
 <div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="duo"><div><span id="pnum">160</span>steps a minute</div><button id="pkm"><span id="pk"></span><span id="pkl"></span></button></div>
-<div class="step"><button id="pm" aria-label="One step a minute slower">−</button><input id="pr" type="range" min="130" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div><p id="pl" aria-live="polite"></p>
+<div class="step"><button id="pm" aria-label="One step a minute slower">−</button><input id="pr" type="range" min="100" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div><p id="pl" aria-live="polite"></p>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button></div><p id="psong"></p>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Your location is used only to show your pace during a run, and it never leaves this device. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 16.</p>
+<p id="note">Songs you add stay on this device only. Your location is used only to show your pace during a run, and it never leaves this device. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 17.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -174,8 +174,14 @@ const saveLists=()=>put('kv','lists',lists).catch(()=>toast('Could not save your
 const TUNES=[{t: 'Tangerine Bus', dur: 75.8}, {t: 'Slow Laundry', dur: 77.8}, {t: 'Neon Goldfish', dur: 72.8}, {t: 'Window Seat', dur: 74.7}, {t: 'Corner Shop Disco', dur: 76.5}, {t: 'Last Train Lullaby', dur: 70.6}];
 // ---------- pacer music: original tracks where one beat is one footstep ----------
 // styles: name, where it comes from, download size in MB, then three colours for its record label
-const VIBES={mix:['Original mix','Electronic',53],world:['World mix','All ten styles',111],reggae:['Reggae','Jamaica',11,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',11,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',11,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',11,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',11,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',11,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',11,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',11,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',11,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',11,'#2b2b38','#8fd3ff','#210d22']};
+const VIBES={mix:['Original mix','Electronic',61],world:['World mix','All ten styles',136],reggae:['Reggae','Jamaica',14,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',14,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',14,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',14,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',14,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',14,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',14,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',14,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',14,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',14,'#2b2b38','#8fd3ff','#210d22']};
 const PACERS=[
+{id:'100-a',bpm:100,t:'Slow Morning',dur:153.6},
+{id:'100-b',bpm:100,t:'Park Bench',dur:153.6},
+{id:'110-a',bpm:110,t:'Window Shopping',dur:157.1},
+{id:'110-b',bpm:110,t:'Long Way Home',dur:157.1},
+{id:'120-a',bpm:120,t:'Dog Walk',dur:160.0},
+{id:'120-b',bpm:120,t:'Sunday Best',dur:160.0},
 {id:'130-a',bpm:130,t:'First Light',dur:162.5},
 {id:'130-b',bpm:130,t:'Porch Steps',dur:162.5},
 {id:'135-a',bpm:135,t:'Easy Does It',dur:156.4},
@@ -210,6 +216,8 @@ const PACERS=[
 {id:'225-b',bpm:225,t:'Lane Four',dur:162.1},
 {id:'240-a',bpm:240,t:'Flat Out',dur:160.0},
 {id:'240-b',bpm:240,t:'Starting Gun',dur:160.0},
+{id:'reggae-100',bpm:100,t:'Veranda',dur:192.0,v:'reggae'},
+{id:'reggae-115',bpm:115,t:'Easy Skanking Lane',dur:200.3,v:'reggae'},
 {id:'reggae-135',bpm:135,t:'Kingston Morning',dur:199.1,v:'reggae'},
 {id:'reggae-150',bpm:150,t:'One Drop Road',dur:192.0,v:'reggae'},
 {id:'reggae-165',bpm:165,t:'Blue Mountain',dur:197.8,v:'reggae'},
@@ -217,6 +225,8 @@ const PACERS=[
 {id:'reggae-195',bpm:195,t:'Hellshire Sunset',dur:196.9,v:'reggae'},
 {id:'reggae-215',bpm:215,t:'Negril Dash',dur:196.5,v:'reggae'},
 {id:'reggae-240',bpm:240,t:'Champs Day',dur:192.0,v:'reggae'},
+{id:'soca-100',bpm:100,t:'Beach Lime',dur:192.0,v:'soca'},
+{id:'soca-115',bpm:115,t:'Doubles and Sun',dur:200.3,v:'soca'},
 {id:'soca-135',bpm:135,t:'Savannah Sun',dur:199.1,v:'soca'},
 {id:'soca-150',bpm:150,t:'Road March',dur:192.0,v:'soca'},
 {id:'soca-165',bpm:165,t:'Pan Yard',dur:197.8,v:'soca'},
@@ -224,6 +234,8 @@ const PACERS=[
 {id:'soca-195',bpm:195,t:'Carnival Tuesday',dur:196.9,v:'soca'},
 {id:'soca-215',bpm:215,t:'Jump Up',dur:196.5,v:'soca'},
 {id:'soca-240',bpm:240,t:'Last Lap',dur:192.0,v:'soca'},
+{id:'afrobeats-100',bpm:100,t:'Evening Breeze',dur:192.0,v:'afrobeats'},
+{id:'afrobeats-115',bpm:115,t:'Bar Beach Stroll',dur:200.3,v:'afrobeats'},
 {id:'afrobeats-135',bpm:135,t:'Lagos Lights',dur:199.1,v:'afrobeats'},
 {id:'afrobeats-150',bpm:150,t:'Palm Wine Mile',dur:192.0,v:'afrobeats'},
 {id:'afrobeats-165',bpm:165,t:'Third Mainland',dur:197.8,v:'afrobeats'},
@@ -231,6 +243,8 @@ const PACERS=[
 {id:'afrobeats-195',bpm:195,t:'Danfo Dash',dur:196.9,v:'afrobeats'},
 {id:'afrobeats-215',bpm:215,t:'Eko Express',dur:196.5,v:'afrobeats'},
 {id:'afrobeats-240',bpm:240,t:'Full Throttle',dur:192.0,v:'afrobeats'},
+{id:'samba-100',bpm:100,t:'Cafezinho',dur:192.0,v:'samba'},
+{id:'samba-115',bpm:115,t:'Calcadao',dur:200.3,v:'samba'},
 {id:'samba-135',bpm:135,t:'Ladeira',dur:199.1,v:'samba'},
 {id:'samba-150',bpm:150,t:'Copacabana Steps',dur:192.0,v:'samba'},
 {id:'samba-165',bpm:165,t:'Bateria',dur:197.8,v:'samba'},
@@ -238,6 +252,8 @@ const PACERS=[
 {id:'samba-195',bpm:195,t:'Avenida',dur:196.9,v:'samba'},
 {id:'samba-215',bpm:215,t:'Passista',dur:196.5,v:'samba'},
 {id:'samba-240',bpm:240,t:'Apoteose',dur:192.0,v:'samba'},
+{id:'salsa-100',bpm:100,t:'Plaza Vieja',dur:192.0,v:'salsa'},
+{id:'salsa-115',bpm:115,t:'Paseo',dur:200.3,v:'salsa'},
 {id:'salsa-135',bpm:135,t:'Malecon',dur:199.1,v:'salsa'},
 {id:'salsa-150',bpm:150,t:'Son del Paso',dur:192.0,v:'salsa'},
 {id:'salsa-165',bpm:165,t:'Havana Heat',dur:197.8,v:'salsa'},
@@ -245,6 +261,8 @@ const PACERS=[
 {id:'salsa-195',bpm:195,t:'Azucar Run',dur:196.9,v:'salsa'},
 {id:'salsa-215',bpm:215,t:'Fuego',dur:196.5,v:'salsa'},
 {id:'salsa-240',bpm:240,t:'Descarga',dur:192.0,v:'salsa'},
+{id:'bhangra-100',bpm:100,t:'Chai Stop',dur:192.0,v:'bhangra'},
+{id:'bhangra-115',bpm:115,t:'Village Lane',dur:200.3,v:'bhangra'},
 {id:'bhangra-135',bpm:135,t:'Punjab Sunrise',dur:199.1,v:'bhangra'},
 {id:'bhangra-150',bpm:150,t:'Dhol Drive',dur:192.0,v:'bhangra'},
 {id:'bhangra-165',bpm:165,t:'Mustard Fields',dur:197.8,v:'bhangra'},
@@ -252,6 +270,8 @@ const PACERS=[
 {id:'bhangra-195',bpm:195,t:'Chaal',dur:196.9,v:'bhangra'},
 {id:'bhangra-215',bpm:215,t:'Kabaddi',dur:196.5,v:'bhangra'},
 {id:'bhangra-240',bpm:240,t:'Full Gallop',dur:192.0,v:'bhangra'},
+{id:'arabic-100',bpm:100,t:'Mint Tea',dur:192.0,v:'arabic'},
+{id:'arabic-115',bpm:115,t:'Old Town Walk',dur:200.3,v:'arabic'},
 {id:'arabic-135',bpm:135,t:'Cedar Road',dur:199.1,v:'arabic'},
 {id:'arabic-150',bpm:150,t:'Cairo Crossing',dur:192.0,v:'arabic'},
 {id:'arabic-165',bpm:165,t:'Desert Lantern',dur:197.8,v:'arabic'},
@@ -259,6 +279,8 @@ const PACERS=[
 {id:'arabic-195',bpm:195,t:'Night in Amman',dur:196.9,v:'arabic'},
 {id:'arabic-215',bpm:215,t:'Red Sand',dur:196.5,v:'arabic'},
 {id:'arabic-240',bpm:240,t:'Falcon',dur:192.0,v:'arabic'},
+{id:'celtic-100',bpm:100,t:'Harbour Mist',dur:192.0,v:'celtic'},
+{id:'celtic-115',bpm:115,t:'Turf Road',dur:200.3,v:'celtic'},
 {id:'celtic-135',bpm:135,t:'Cliffs of Clare',dur:199.1,v:'celtic'},
 {id:'celtic-150',bpm:150,t:'Galway Reel',dur:192.0,v:'celtic'},
 {id:'celtic-165',bpm:165,t:'Turf and Rain',dur:197.8,v:'celtic'},
@@ -266,6 +288,8 @@ const PACERS=[
 {id:'celtic-195',bpm:195,t:'Ceili Finish',dur:196.9,v:'celtic'},
 {id:'celtic-215',bpm:215,t:'Stag Leap',dur:196.5,v:'celtic'},
 {id:'celtic-240',bpm:240,t:'Wild Atlantic',dur:192.0,v:'celtic'},
+{id:'japan-100',bpm:100,t:'Tea Garden',dur:192.0,v:'japan'},
+{id:'japan-115',bpm:115,t:'Stone Path',dur:200.3,v:'japan'},
 {id:'japan-135',bpm:135,t:'Lantern Festival',dur:199.1,v:'japan'},
 {id:'japan-150',bpm:150,t:'River Drums',dur:192.0,v:'japan'},
 {id:'japan-165',bpm:165,t:'Red Gate',dur:197.8,v:'japan'},
@@ -273,6 +297,8 @@ const PACERS=[
 {id:'japan-195',bpm:195,t:'Bullet Train',dur:196.9,v:'japan'},
 {id:'japan-215',bpm:215,t:'Thunder Drums',dur:196.5,v:'japan'},
 {id:'japan-240',bpm:240,t:'Lightning Gate',dur:192.0,v:'japan'},
+{id:'hiphop-100',bpm:100,t:'Front Stoop',dur:192.0,v:'hiphop'},
+{id:'hiphop-115',bpm:115,t:'Sunday Stroll',dur:200.3,v:'hiphop'},
 {id:'hiphop-135',bpm:135,t:'Corner Cypher',dur:199.1,v:'hiphop'},
 {id:'hiphop-150',bpm:150,t:'Boombox',dur:192.0,v:'hiphop'},
 {id:'hiphop-165',bpm:165,t:'Brooklyn Steps',dur:197.8,v:'hiphop'},
@@ -281,13 +307,13 @@ const PACERS=[
 {id:'hiphop-215',bpm:215,t:'Subway Sprint',dur:196.5,v:'hiphop'},
 {id:'hiphop-240',bpm:240,t:'Express Track',dur:192.0,v:'hiphop'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
 let vibe='mix';const pool=()=>PACERS.filter(s=>!s.again&&(vibe==='world'?s.vibe!=='mix':s.vibe===vibe));
-let target=160;const FAST=240;const level=n=>n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':n<203?'Very fast feet':n<222?'Sprint':'Flat out';
+let target=160;const SLOW=100,FAST=240;const level=n=>n<113?'Walk':n<128?'Brisk walk':n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':n<203?'Very fast feet':n<222?'Sprint':'Flat out';
 const near=n=>pool().reduce((a,s)=>Math.abs(s.pace-n)<Math.abs(a-n)?s.pace:a,pool()[0].pace);
 
 // ---------- art ----------
 const PAL=[['#ff4a1c','#ffd23f','#210d22'],['#2b4bff','#ff9fc6','#fff'],['#ffd23f','#e0184f','#210d22'],['#7a1fa2','#ffb35c','#ffe6f0'],['#00a6a6','#ffe27a','#210d22'],['#e0184f','#9be3ff','#fff']];
 const hash=s=>{let h=7;for(const c of s)h=Math.imul(h^c.charCodeAt(),16777619)>>>0;return h};
-const drawn=(s,at='')=>{if(s.pace&&s.vibe!=='mix'){const[,,,a,b,t]=VIBES[s.vibe],m=/x=/.test(at);return`<svg ${at} viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><circle cx="50" cy="50" r="43" fill="${b}"/><text x="50" y="${m?36:62}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${m?26:36}" fill="${t}">${s.pace}</text></svg>`}if(s.pace){const[a,b]=PAL[[4,2,0,5,3][Math.min(4,Math.floor((s.pace-130)/14))]],i=s.file.endsWith('b');return`<svg ${at} viewBox="0 0 100 100"><rect width="100" height="100" fill="${i?b:a}"/><circle cx="50" cy="50" r="43" fill="${i?a:b}"/><text x="50" y="${/x=/.test(at)?36:62}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${/x=/.test(at)?26:36}" fill="${i&&a!=='#ffd23f'&&a!=='#00a6a6'&&a!=='#ff4a1c'?'#fff':'#210d22'}">${s.pace}</text></svg>`}const h=s.demo!=null?s.demo*7:hash(s.id),[a,b,c]=PAL[s.demo!=null?s.demo:h%6],k=(h>>4)%5,q=s.demo??k;
+const drawn=(s,at='')=>{if(s.pace&&s.vibe!=='mix'){const[,,,a,b,t]=VIBES[s.vibe],m=/x=/.test(at);return`<svg ${at} viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/><circle cx="50" cy="50" r="43" fill="${b}"/><text x="50" y="${m?36:62}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${m?26:36}" fill="${t}">${s.pace}</text></svg>`}if(s.pace){const[a,b]=PAL[[4,2,0,5,3][Math.max(0,Math.min(4,Math.floor((s.pace-130)/14)))]],i=s.file.endsWith('b');return`<svg ${at} viewBox="0 0 100 100"><rect width="100" height="100" fill="${i?b:a}"/><circle cx="50" cy="50" r="43" fill="${i?a:b}"/><text x="50" y="${/x=/.test(at)?36:62}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="${/x=/.test(at)?26:36}" fill="${i&&a!=='#ffd23f'&&a!=='#00a6a6'&&a!=='#ff4a1c'?'#fff':'#210d22'}">${s.pace}</text></svg>`}const h=s.demo!=null?s.demo*7:hash(s.id),[a,b,c]=PAL[s.demo!=null?s.demo:h%6],k=(h>>4)%5,q=s.demo??k;
  const m=[`<circle cx="50" cy="58" r="30" fill="${b}"/><path d="M0 70h100v30H0z" fill="${c}"/>`,`<path d="M0 100 50 10l50 90z" fill="${b}"/><circle cx="72" cy="28" r="14" fill="${c}"/>`,`<path d="M0 25q25-25 50 0t50 0v18q-25 25-50 0T0 43zM0 65q25-25 50 0t50 0v18q-25 25-50 0T0 83z" fill="${b}"/><circle cx="50" cy="50" r="12" fill="${c}"/>`,`<path d="M12 12h34v76H12zM54 12h34v34H54z" fill="${b}"/><circle cx="71" cy="71" r="17" fill="${c}"/>`,`<path d="M50 50 0 0h50zM50 50l50-50v50zM50 50l50 50H50zM50 50 0 100V50z" fill="${b}"/><circle cx="50" cy="50" r="16" fill="${c}"/>`,`<circle cx="50" cy="50" r="38" fill="${b}"/><circle cx="66" cy="42" r="32" fill="${a}"/><path d="M12 82h76v6H12z" fill="${c}"/>`][q%6];
  return`<svg ${at} viewBox="0 0 100 100"><rect width="100" height="100" fill="${a}"/>${m}</svg>`};
 const covers=new Map(),cover=s=>{if(!s.cover)return s.offline?null:s.art||null;if(!covers.has(s.id))covers.set(s.id,URL.createObjectURL(new Blob([s.cover],{type:s.coverType})));return covers.get(s.id)};
@@ -429,11 +455,10 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
 
 // ---------- pacer controls ----------
 // ---------- pace per km: worked out from steps and step length, or from GPS while a run is on ----------
-// your own point: seconds per km at so many steps a minute. Slower than that, steps stay the same length.
-// Faster, they get longer, the way runners speed up, until the top of the dial reads 1:00
+// your own point: seconds per km at so many steps a minute. The dial bends from 15:00 at the slow end, through it, to 1:00 at the fast end
 let mine={n:165,sec:404};try{const v=JSON.parse(localStorage.getItem('my-pace')),old=+localStorage.getItem('my-step');if(v?.n>0&&v.sec>=60)mine=v;else if(old>.4&&old<2)mine={n:165,sec:60000/(165*old)}}catch{}
 let fixes=[],gps=null,kmT=0;
-const guess=()=>target<=mine.n||mine.n>=FAST?mine.sec*mine.n/target:mine.sec*(60/mine.sec)**((target-mine.n)/(FAST-mine.n)),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
+const guess=()=>target===mine.n?mine.sec:target<mine.n?mine.sec*(900/mine.sec)**((mine.n-target)/(mine.n-SLOW)):mine.sec*(60/mine.sec)**((target-mine.n)/(FAST-mine.n)),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
 // average speed over the last 15 seconds; null when there is no fresh GPS
 function live(){const n=Date.now(),a=fixes.filter(f=>n-f.t<15000);if(gps===null||!a.length||n-a[a.length-1].t>10000)return null;const v=a.filter(f=>f.v>=0);if(v.length)return v.reduce((x,f)=>x+f.v,0)/v.length;const f=a[0],l=a[a.length-1];if(l.t-f.t<5000)return null;
  const q=Math.PI/180,x=(l.x-f.x)*q*Math.cos((l.y+f.y)/2*q),y=(l.y-f.y)*q;return Math.hypot(x,y)*6371000/((l.t-f.t)/1000)}
@@ -445,7 +470,7 @@ $('pkm').onclick=$('rkm').onclick=()=>{const v=live();let sec=Math.round((v>.6?1
 let swapT=0,swapN=0,waiting=false;
 const paceBtn=()=>{const s=cur(),on=!!s?.pace&&!audio.paused;$('pgo').innerHTML=ico(on?I.pause:I.play);$('pgo').ariaLabel=on?'Pause':'Play this pace';$('psong').textContent=s?.pace?s.title:'';$('pprev').disabled=$('pnext').disabled=!s?.pace;$('ptr').classList.toggle('solo',!s?.pace);document.body.classList.toggle('pacing',!!s?.pace)};
 $('pprev').innerHTML=ico(I.prev);$('pnext').innerHTML=ico(I.next);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
-function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/110*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
+function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-SLOW)/(FAST-SLOW)*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
 function startQueue(ids,build=false){building=build;base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
 async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;building=false;target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
  // the old song keeps playing until the new one is ready
@@ -453,7 +478,7 @@ async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.
  waiting=false;startQueue(ids)}
 // what plays after this song, picked for the new pace
 function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
-function setTarget(n){n=Math.max(130,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
+function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
  if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
@@ -465,7 +490,7 @@ function drawVibes(){$('vibes').innerHTML=Object.entries(VIBES).map(([k,[n,w]])=
 $('vibes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k===vibe)return;vibe=b.dataset.k;for(const x of $('vibes').children)x.ariaPressed=x===b;b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});render();savedPace();prefs();if(cur()?.pace&&!audio.paused)playPace(target)};
 for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,()=>setTarget(target-1));hold(b,()=>setTarget(target+1))}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused)audio.pause();else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
 $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pace</h2><p>Jog on the spot and tap once for every footstep, left and right. Your steps a minute can match another runner’s even when your speeds are different.</p><button id="tap">Tap</button><p class="empty" id="tapr" role="status">Tap at least 8 times</p><div class="row"><button class="btn alt" id="tapx">Cancel</button><button class="btn" id="tapok" disabled>Use this pace</button></div>';
- const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<130?'. The slowest pacer is 130':v>FAST?'. The fastest pacer is '+FAST:'');$('tapok').disabled=false}};
+ const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<SLOW?'. The slowest pacer is '+SLOW:v>FAST?'. The fastest pacer is '+FAST:'');$('tapok').disabled=false}};
  $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();playPace(Math.max(130,Math.min(195,v)))};dlg.showModal()};
 let savingPace=false;
 $('psave').onclick=async()=>{if(savingPace)return;savingPace=true;const b=$('psave'),P=pool(),name=VIBES[vibe][0];b.disabled=true;try{navigator.storage?.persist?.()}catch{}let bad=0;for(const[i,s]of P.entries()){$('psl').textContent=`Saving ${i+1} of ${P.length}`;try{await pacerBlob(s)}catch{bad++}}savingPace=false;await savedPace();toast(bad?bad+' tracks could not be saved. Try again':name+' is saved for offline')};
@@ -541,7 +566,7 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  if(!idb)$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  audio.volume=p.vol??.8;$('vol').value=audio.volume*100;fill($('vol'),audio.volume*100);if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
- const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=130&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
+ const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
  drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();ready=true;modes();render();await load(false,byId(id)?p.time:0);})();
 }
 </script></body></html>
