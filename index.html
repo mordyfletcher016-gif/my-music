@@ -4,7 +4,7 @@
 <meta name="description" content="A music player for your own songs that works offline, with a run screen and pacer music from 100 to 240 steps a minute.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="runner-192.png"><link rel="apple-touch-icon" href="runner-180.png">
+<link rel="icon" href="runner-192.png?v=26"><link rel="apple-touch-icon" href="runner-180.png?v=26">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="On Beat"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#050510">
 <link rel="stylesheet" href="base.css">
@@ -74,7 +74,7 @@ dialog{border:4px solid var(--blue);box-shadow:inset 0 0 0 4px #050510,inset 0 0
 <div class="step"><button id="pm" aria-label="One step a minute slower"><i class="mn"></i></button><input id="pr" type="range" min="100" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button><button id="psong" title="Show what is playing"></button></div><div id="plan"><button id="pgoal"><small>Goal</small><b></b></button><button id="pint"><small>Intervals</small><b></b></button><button id="pvoice" role="switch"><small>Voice</small><b></b></button></div><button id="pstart">Press start</button>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<button id="aboutb">About On Beat, Version 25</button><p id="note" hidden></p>
+<button id="aboutb">About On Beat, Version 26</button><p id="note" hidden></p>
 </section>
 <section id="runs" aria-label="My runs" hidden><div class="top"><button class="btn" id="rback">Back</button></div><input id="rfile" type="file" accept="application/json,.json,text/plain,.txt" hidden><div id="rbody"></div></section></main>
 <section id="bar" aria-label="Player controls">
