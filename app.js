@@ -21,7 +21,7 @@ const saveLists=()=>put('kv','lists',lists).catch(()=>toast('Could not save your
 
 // ---------- pacer music: original tracks where one beat is one footstep ----------
 // styles: name, where it comes from, download size in MB, then three colours for its record label
-const VIBES={mix:['Original mix','Electronic',61],world:['World mix','All ten styles',136],reggae:['Reggae','Jamaica',14,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',14,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',14,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',14,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',14,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',14,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',14,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',14,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',14,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',14,'#2b2b38','#8fd3ff','#210d22']};
+const VIBES={mix:['Original mix','Electronic',61],party:['Party','Big hooks',14,'#e6227a','#ffe600','#210d22'],pop:['Synth pop','80s style',14,'#7a1fa2','#7be9ff','#210d22'],disco:['Disco','70s style',14,'#ff8a1c','#4a148c','#fff'],world:['World mix','All ten styles',136],reggae:['Reggae','Jamaica',14,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',14,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',14,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',14,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',14,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',14,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',14,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',14,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',14,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',14,'#2b2b38','#8fd3ff','#210d22']};
 const PACERS=[
 {id:'100-a',bpm:100,t:'Slow Morning',dur:153.6},
 {id:'100-b',bpm:100,t:'Park Bench',dur:153.6},
@@ -152,8 +152,35 @@ const PACERS=[
 {id:'hiphop-180',bpm:180,t:'Backpack',dur:192.0,v:'hiphop'},
 {id:'hiphop-195',bpm:195,t:'Five Boroughs',dur:196.9,v:'hiphop'},
 {id:'hiphop-215',bpm:215,t:'Subway Sprint',dur:196.5,v:'hiphop'},
-{id:'hiphop-240',bpm:240,t:'Express Track',dur:192.0,v:'hiphop'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
-let vibe='mix';const pool=()=>PACERS.filter(s=>!s.again&&(vibe==='world'?s.vibe!=='mix':s.vibe===vibe));
+{id:'hiphop-240',bpm:240,t:'Express Track',dur:192.0,v:'hiphop'},
+{id:'party-100',bpm:100,t:'Block Party Stroll',dur:192.0,v:'party'},
+{id:'party-115',bpm:115,t:'Hands Up High',dur:200.3,v:'party'},
+{id:'party-135',bpm:135,t:'Make Some Noise',dur:199.1,v:'party'},
+{id:'party-150',bpm:150,t:'Big Grin',dur:192.0,v:'party'},
+{id:'party-165',bpm:165,t:'Lemonade Rush',dur:197.8,v:'party'},
+{id:'party-180',bpm:180,t:'Rocket Shoes',dur:192.0,v:'party'},
+{id:'party-195',bpm:195,t:'Confetti Cannon',dur:196.9,v:'party'},
+{id:'party-215',bpm:215,t:'Turbo Smile',dur:196.5,v:'party'},
+{id:'party-240',bpm:240,t:'Lightspeed Party',dur:192.0,v:'party'},
+{id:'pop-100',bpm:100,t:'Cassette Summer',dur:192.0,v:'pop'},
+{id:'pop-115',bpm:115,t:'Neon Postcard',dur:200.3,v:'pop'},
+{id:'pop-135',bpm:135,t:'Rooftop Radio',dur:199.1,v:'pop'},
+{id:'pop-150',bpm:150,t:'Polaroid Hearts',dur:192.0,v:'pop'},
+{id:'pop-165',bpm:165,t:'Midnight Arcade',dur:197.8,v:'pop'},
+{id:'pop-180',bpm:180,t:'Skyline Chase',dur:192.0,v:'pop'},
+{id:'pop-195',bpm:195,t:'Electric Weekend',dur:196.9,v:'pop'},
+{id:'pop-215',bpm:215,t:'Laser Tag',dur:196.5,v:'pop'},
+{id:'pop-240',bpm:240,t:'Hyper Heart',dur:192.0,v:'pop'},
+{id:'disco-100',bpm:100,t:'Velvet Stroll',dur:192.0,v:'disco'},
+{id:'disco-115',bpm:115,t:'Mirror Ball Walk',dur:200.3,v:'disco'},
+{id:'disco-135',bpm:135,t:'Platform Soles',dur:199.1,v:'disco'},
+{id:'disco-150',bpm:150,t:'Glitter Lane',dur:192.0,v:'disco'},
+{id:'disco-165',bpm:165,t:'Saturday Sprint',dur:197.8,v:'disco'},
+{id:'disco-180',bpm:180,t:'Boogie Bolt',dur:192.0,v:'disco'},
+{id:'disco-195',bpm:195,t:'Strobe Light',dur:196.9,v:'disco'},
+{id:'disco-215',bpm:215,t:'Roller Rink',dur:196.5,v:'disco'},
+{id:'disco-240',bpm:240,t:'Dancefloor Dash',dur:192.0,v:'disco'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
+let vibe='mix';const NOT_WORLD=['mix','party','pop','disco'];const pool=()=>PACERS.filter(s=>!s.again&&(vibe==='world'?!NOT_WORLD.includes(s.vibe):s.vibe===vibe));
 let target=160;const SLOW=100,FAST=240;const level=n=>n<113?'Walk':n<128?'Brisk walk':n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':n<203?'Very fast feet':n<222?'Sprint':'Flat out';
 const near=n=>pool().reduce((a,s)=>Math.abs(s.pace-n)<Math.abs(a-n)?s.pace:a,pool()[0].pace);
 
