@@ -31,7 +31,7 @@ input[type=range]::-webkit-slider-runnable-track{height:8px}input[type=range]::-
 #nav button{font-size:9px;gap:5px}#nav [aria-current=page]{color:var(--hot)}#nav{border-top-width:2px}
 /* run tab */
 #vibes{margin-bottom:12px}#vibes button{min-height:46px;padding:5px 12px;box-shadow:inset 0 0 0 2px #2b3170}#vibes b{font-size:10px;font-weight:400}#pace #vibes small{font-size:17px}#vibes [aria-pressed=true]{box-shadow:none}
-#hud{display:flex;justify-content:space-between;font-size:12px}#hud button{text-align:start;min-height:44px}#hud button:last-child{text-align:end}#hud small{display:block;color:var(--red)!important;font-size:11px}#pkm{border:0!important}#hud button{align-self:flex-start}#pkl{display:block;font:18px/1 VT,monospace;color:var(--dim)}#pk{display:inline;font:400 14px/1.5 var(--pix);letter-spacing:0}
+#hud{display:flex;justify-content:space-between;font-size:12px}#hud button{text-align:start;min-height:44px}#pbest,#bt{text-align:end!important}#bt span{font-size:20px;color:var(--hot)}#hud small{display:block;color:var(--red)!important;font-size:11px}#pkm{border:0!important}#hud button{align-self:flex-start}#pkl{display:block;font:18px/1 VT,monospace;color:var(--dim)}#pk{display:inline;font:400 14px/1.5 var(--pix);letter-spacing:0}
 #num{margin:-14px 0 10px;font-size:20px;color:var(--blue)}#pnum{color:var(--hot);font:400 clamp(44px,15.5vw,64px)/1.15 var(--pix);padding-left:.08em}
 #world{position:relative;margin:0 -16px 8px}#world canvas{height:clamp(132px,18vh,180px)}#pace #pl{position:absolute;left:12px;top:10px;margin:0;font-size:10px;color:#fff;text-shadow:2px 2px 0 #050510}
 .step{grid-template-columns:48px minmax(0,1fr) 48px}.step button{width:48px;height:48px;font:400 20px var(--pix);color:var(--hot);background:var(--soft);box-shadow:inset 0 0 0 2px var(--blue)}#pace .step{gap:10px}
@@ -53,8 +53,9 @@ input[type=range]::-webkit-slider-runnable-track{height:8px}input[type=range]::-
 /* dialogs */
 dialog{border:4px solid var(--blue);box-shadow:inset 0 0 0 4px #050510,inset 0 0 0 6px var(--blue);padding:22px}dialog .item{font-weight:400;font-size:22px}dialog label,.set{font-weight:400}#kv{font:400 20px var(--pix)}.set b{font:400 13px var(--pix);width:74px;color:var(--hot)}.set button{font:400 16px var(--pix)}#tap{font-size:20px}
 #toast{background:var(--hot);color:#050510;font-weight:400;font-size:20px;box-shadow:0 0 0 4px #050510}#aboutb{font-size:10px}#inst p{font-weight:400}
-@media(max-width:350px){#vibes b,#tabs button{font-size:9px}.btn{padding:0 11px}.set button{width:42px;height:42px}.set b{width:62px;font-size:11px}.set{gap:4px}dialog{padding:18px 16px}#rstep #rpace{font:20px VT,monospace}}
+@media(max-width:350px){dialog .row{gap:6px}dialog .row .btn{padding:0 9px}#vibes b,#tabs button{font-size:9px}.btn{padding:0 11px}.set button{width:42px;height:42px}.set b{width:62px;font-size:11px}.set{gap:4px}dialog{padding:18px 16px}#rstep #rpace{font:20px VT,monospace}}
 @media(prefers-reduced-motion:reduce){#disc::after{animation:none}}
+#dlg #bk{margin:10px 0 0}@media(max-width:350px){#dlg .row .btn{font-size:10px;padding:0 7px}}
 </style></head><body>
 <div id="app">
 <header>On Beat<span class="row"><button class="btn alt" id="hruns">My runs</button><button class="btn" id="run">Run mode</button></span></header>
@@ -69,12 +70,12 @@ dialog{border:4px solid var(--blue);box-shadow:inset 0 0 0 4px #050510,inset 0 0
 <section id="lib" aria-label="Your library">
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
 <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
-<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="hud"><button id="pkm"><small>Pace /km</small><span id="pk"></span><span id="pkl"></span></button><button id="pbest"><small>Best km</small><span></span></button></div><div id="num"><span id="pnum">160</span>steps a minute</div>
+<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="hud"><button id="pkm"><small>Pace /km</small><span id="pk"></span><span id="pkl"></span></button><button id="pbest"><small>Best km</small><span></span></button><button id="bt" hidden aria-label="Build up timer"><small></small><span></span></button></div><div id="num"><span id="pnum">160</span>steps a minute</div>
 <div id="world"><canvas id="pscene" aria-hidden="true"></canvas><p id="pl" aria-live="polite"></p></div>
 <div class="step"><button id="pm" aria-label="One step a minute slower"><i class="mn"></i></button><input id="pr" type="range" min="100" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button><button id="psong" title="Show what is playing"></button></div><div id="plan"><button id="pgoal"><small>Goal</small><b></b></button><button id="pint"><small>Intervals</small><b></b></button><button id="pvoice" role="switch"><small>Voice</small><b></b></button></div><button id="pstart">Press start</button>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<button id="aboutb">About On Beat, Version 27</button><p id="note" hidden></p>
+<button id="aboutb">About On Beat, Version 28</button><p id="note" hidden></p>
 </section>
 <section id="runs" aria-label="My runs" hidden><div class="top"><button class="btn" id="rback">Back</button></div><input id="rfile" type="file" accept="application/json,.json,text/plain,.txt" hidden><div id="rbody"></div></section></main>
 <section id="bar" aria-label="Player controls">

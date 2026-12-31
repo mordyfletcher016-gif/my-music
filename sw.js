@@ -1,5 +1,5 @@
 // Change VERSION whenever any file changes, so installed copies update.
-const VERSION = 'my-music-27';
+const VERSION = 'my-music-28';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'press.woff2', 'vt323.woff2', 'scene.js', 'app.js', 'base.css', 'runner-180.png', 'runner-192.png', 'runner-512.png',
   ...[0, 1, 2].flatMap(p => Array.from({ length: 12 }, (_, i) => `art/${p}-${i}.jpg`))];
 self.addEventListener('install', e => e.waitUntil(

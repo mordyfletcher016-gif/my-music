@@ -198,20 +198,19 @@ let bent=-1;const fits=s=>near1(s)||bent===token;
 const steps=s=>{const r=target/s.pace;return!fits(s)?1:r>1.75?2:r<.58?.5:1};
 const rate=()=>{const s=cur();return s?.pace?(fits(s)?target/s.pace/steps(s):1):speed};
 const by=s=>s?.pace?(s.vibe==='mix'?'':VIBES[s.vibe][0]+', ')+Math.round(s.pace*rate()*steps(s))+' steps a minute':s?.artist||'';
-let building=false,peak=160,glide=0;
+let glide=0;
 function setRate(ms=0,from=audio.playbackRate){clearInterval(glide);const to=rate();audio.defaultPlaybackRate=to;if(!ms||Math.abs(to-from)<.002){audio.playbackRate=to;return}
  const t=Date.now();audio.playbackRate=from;glide=setInterval(()=>{const k=Math.min(1,(Date.now()-t)/ms);audio.playbackRate=from+(to-from)*k;if(k===1)clearInterval(glide)},100)}
-const prefs=()=>{if(!ready)return;try{localStorage.setItem(KEY+'my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,rate:speed,target,vibe,building,peak,bent:bent===token,time:resume||audio.currentTime||0}))}catch{}};
+const prefs=()=>{if(!ready)return;try{localStorage.setItem(KEY+'my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,rate:speed,target,vibe,bent:bent===token,time:resume||audio.currentTime||0}))}catch{}};
 
 // ---------- playing ----------
 const start=()=>audio.play().catch(e=>{if(e.name==='NotAllowedError')toast('Ready. Press play to start')});
-let heard=0;
-async function load(go,at=0){const s=cur(),k=++token,before=heard;resume=at;if(building&&s?.pace){target=s.pace;drawPace()}heard=s?.pace?s.pace*rate()*steps(s):0;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
- if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;watch(s);const from=before/(s.pace||1);if(go&&building&&from>.88&&from<1.14)setRate(6000,from);else setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
+async function load(go,at=0){const s=cur(),k=++token;resume=at;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
+ if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;watch(s);setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
  if(urls.has(s.id))set(urls.get(s.id));else try{set(await url(s))}catch{if(k===token)toast(s.pace?'Could not get that pacer track. Check your connection':'That song could not be opened')}
  const n=byId(queue[pos+1]);if(n)url(n).catch(()=>{})}
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function playFrom(ids,id){building=false;base=[...ids];if(shuffle){queue=[id,...mix(ids.filter(x=>x!==id))];pos=0}else{queue=[...ids];pos=ids.indexOf(id)}load(true);render()}
+function playFrom(ids,id){base=[...ids];if(shuffle){queue=[id,...mix(ids.filter(x=>x!==id))];pos=0}else{queue=[...ids];pos=ids.indexOf(id)}load(true);render()}
 function step(d,auto){if(!queue.length)return;if(d<0&&audio.currentTime>4){audio.currentTime=0;return}
  // a song bent this far has had its turn; don't come back round to it
  const s=cur();if(d>0&&s?.pace&&bent===token&&!near1(s)&&queue.length>1){base=base.filter(x=>x!==s.id);queue.splice(pos,1);pos--}
@@ -328,25 +327,43 @@ let swapT=0,swapN=0,waiting=false;
 const paceBtn=()=>{const s=cur(),on=!!s?.pace&&!audio.paused;$('pgo').innerHTML=ico(on?I.pause:I.play);$('pgo').ariaLabel=on?'Pause':'Play this pace';$('psong').textContent=s?.pace?s.title:'';$('pprev').disabled=$('pnext').disabled=!s?.pace;$('ptr').classList.toggle('solo',!s?.pace);document.body.classList.toggle('pacing',!!s?.pace)};
 $('pprev').innerHTML=ico(I.prev);$('pnext').innerHTML=ico(I.next);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
 function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-SLOW)/(FAST-SLOW)*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
-function startQueue(ids,build=false){building=build;base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
-async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;building=false;target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
+function startQueue(ids){base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
+async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;if(first)stopBuild();target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
  // the old song keeps playing until the new one is ready
  if(!audio.paused&&!urls.has(ids[0])){waiting=true;toast('Getting '+byId(ids[0]).title);await url(byId(ids[0])).catch(()=>{});if(k!==swapN)return;waiting=false;if(audio.paused||cur()?.id!==was)return}
  waiting=false;startQueue(ids)}
 // what plays after this song, picked for the new pace
 function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
-function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
+function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;
  // only a song that has not really started is swapped for a closer one
- if(!waiting&&(near1(s)||!audio.paused||(resume||audio.currentTime)>1)){swapN++;bent=token;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();const nx=byId(queue[(pos+1)%queue.length]);if(was||!queue.some(i=>byId(i)?.pace===near(target))||nx?.pace&&!near1(nx))swapT=setTimeout(lineUp,500);return}
+ if(!waiting&&(near1(s)||!audio.paused||(resume||audio.currentTime)>1)){swapN++;bent=token;setRate(audio.paused?0:700);$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();const nx=byId(queue[(pos+1)%queue.length]);if(!queue.some(i=>byId(i)?.pace===near(target))||nx?.pace&&!near1(nx))swapT=setTimeout(lineUp,500);return}
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
 function hold(id,f){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;f();t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)f();held=false}}
-function buildUp(){const P=pool(),steps=[...new Set(P.map(s=>s.pace))],down=vibe==='mix'?3:2,at=Math.max(vibe==='mix'?3:1,steps.indexOf(near(building?peak:target))),top=steps[at],used=new Set(),ids=[];
- const up=steps.slice(Math.max(0,at-down),at+1);for(const n of[...up,...[...up].reverse()]){const c=P.filter(s=>s.pace===n),free=c.filter(s=>!used.has(s.id)),s=free.length?free[vibe==='world'?Math.floor(Math.random()*free.length):0]:PACERS.find(x=>x.id===c[0].id+'~2');used.add(s.id);ids.push(s.id)}
- clearTimeout(swapT);swapN++;waiting=false;peak=top;startQueue(ids,true);toast('About '+Math.round(ids.reduce((t,i)=>t+byId(i).dur,0)/60)+' minutes: up to '+top+', then back down')}
+// ---------- build up: speeds up in stages, then back down, on a clock that runs while music plays ----------
+let bu=null,buLast=null;try{const o=JSON.parse(localStorage.getItem(KEY+'my-build'))||{};buLast=o.last||null;if(o.bu&&Date.now()-o.seen<3*36e5)bu={...o.bu,on:0}}catch{}
+const buRan=()=>bu.ms+(bu.on?Date.now()-bu.on:0),keepBuild=()=>{try{localStorage.setItem(KEY+'my-build',JSON.stringify({last:buLast,bu:bu&&{...bu,ms:buRan(),on:0},seen:Date.now()}))}catch{}};
+const stages=v=>{const a=[];for(let x=v.from;x<v.top;x+=v.by)a.push(x);return[...a,v.top,...(v.down?a.reverse():[])]};
+const buSpeed=n=>Math.max(SLOW,Math.min(FAST,bu.s[n]+bu.off));
+function buInfo(){const n=bu.n+1,left=fmt(Math.max(0,Math.ceil(bu.every*n-buRan()/1000)));if(n>=bu.s.length)return['Ends in',left];const x=buSpeed(n);return[(x<target?'Down':'Up')+' to '+x,left]}
+function drawBuild(){$('bt').hidden=!bu;$('pbest').hidden=!!bu;if(!bu)return;const[a,b]=buInfo();if($('bt').firstChild.textContent!==a)$('bt').firstChild.textContent=a;$('bt').lastChild.textContent=b}
+function stopBuild(){if(!bu)return;bu=null;keepBuild();drawBuild();clock()}
+function buTick(){if(!bu)return;
+ if(target!==buSpeed(bu.n))bu.off=target-bu.s[bu.n];// speed changed by hand: the rest of the build up moves with it
+ const n=Math.floor(buRan()/1000/bu.every);if(n>=bu.s.length){stopBuild();say('Build up done.');toast('Build up done');return}
+ if(n!==bu.n){const x=buSpeed(n),up=x>target;bu.n=n;setTarget(x);keepBuild();say(`${up?'Speeding up':'Slowing down'} to ${x}.`)}else if(Date.now()-(buTick.at||0)>5000){buTick.at=Date.now();keepBuild()}
+ drawBuild();if(!$('runner').hidden)drawPlan()}
+audio.addEventListener('playing',()=>{if(bu&&!bu.on)bu.on=Date.now()});audio.addEventListener('pause',()=>{if(bu?.on){bu.ms=buRan();bu.on=0;keepBuild()}});audio.addEventListener('timeupdate',buTick);setInterval(buTick,500);
+function startBuild(v){buLast=v;if(plan.iv)setPlan({iv:null});if(cur()?.pace&&!audio.paused&&!waiting)setTarget(v.from);else playPace(v.from);bu={s:stages(v),every:v.every,off:0,n:0,ms:0,on:audio.paused?0:Date.now()};keepBuild();drawBuild();clock();toast(`Build up started at ${v.from}`)}
+function buildUp(){const t5=Math.round(target/5)*5,v={from:Math.max(SLOW,Math.min(210,t5-30)),top:Math.max(SLOW+30,t5),by:10,every:120,down:true,...buLast};
+ const R={from:['Start at',x=>{v.from=Math.max(SLOW,Math.min(FAST-5,v.from+x*5));v.top=Math.max(v.top,v.from+5)},x=>x],top:['Go up to',x=>{v.top=Math.max(SLOW+5,Math.min(FAST,v.top+x*5));v.from=Math.min(v.from,v.top-5)},x=>x],by:['Change by',x=>{v.by=Math.max(5,Math.min(60,v.by+x*5))},x=>'+'+x],every:['Change every',x=>{const q=v.every+(x<0?-1:0)>=120?30:10;v.every=Math.max(10,Math.min(1200,v.every+x*q))},fmt]};
+ dlg.innerHTML=`<h2>Build up</h2>${Object.entries(R).map(([k,x])=>setRow('b'+k,x[0])).join('')}${seg('bk',[['y','Up, then down'],['n','Only up']],'y')}<p class="credit" id="bi"></p><div class="row"><button class="btn alt" id="bx">${bu?'Close':'Cancel'}</button>${bu?'<button class="btn alt" id="bstop">Stop</button>':''}<button class="btn" id="bok">${bu?'Restart':'Start'}</button></div>`;
+ const d=()=>{for(const k in R)$('b'+k+'v').textContent=R[k][2](v[k]);for(const b of $('bk').children)b.ariaPressed=(b.dataset.k==='y')===v.down;const a=stages(v),m=a.length*v.every/60;$('bi').textContent=`${a.length>9?a.slice(0,4).join(', ')+' … '+a.slice(-3).join(', '):a.join(', ')} steps a minute. ${m<1?'Under a minute':'About '+Math.round(m)+(Math.round(m)===1?' minute':' minutes')} in all.${plan.iv?' Intervals will be switched off.':''}`};
+ for(const k in R){hold('b'+k+'m',()=>{R[k][1](-1);d()});hold('b'+k+'p',()=>{R[k][1](1);d()})}
+ $('bk').onclick=e=>{const b=e.target.closest('button');if(b){v.down=b.dataset.k==='y';d()}};$('bx').onclick=()=>dlg.close();if(bu)$('bstop').onclick=()=>{dlg.close();stopBuild()};$('bok').onclick=()=>{dlg.close();startBuild(v)};d();dlg.showModal()}
 function drawVibes(){$('vibes').innerHTML=Object.entries(VIBES).map(([k,[n,w]])=>`<button data-k="${k}" aria-pressed="${k===vibe}"><b>${n}</b><small>${w}</small></button>`).join('')}
 $('vibes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k===vibe)return;vibe=b.dataset.k;for(const x of $('vibes').children)x.ariaPressed=x===b;b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});render();savedPace();prefs();if(cur()?.pace&&!audio.paused)playPace(target)};
-for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,()=>setTarget(target-1));hold(b,()=>setTarget(target+1))}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused){talk=false;audio.pause()}else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
+for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,()=>setTarget(target-1));hold(b,()=>setTarget(target+1))}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused){talk=false;audio.pause()}else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=$('bt').onclick=buildUp;
 $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pace</h2><p>Jog on the spot and tap once for every footstep, left and right. Your steps a minute can match another runner’s even when your speeds are different.</p><button id="tap">Tap</button><p class="empty" id="tapr" role="status">Tap at least 8 times</p><div class="row"><button class="btn alt" id="tapx">Cancel</button><button class="btn" id="tapok" disabled>Use this pace</button></div>';
  const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<SLOW?'. The slowest pacer is '+SLOW:v>FAST?'. The fastest pacer is '+FAST:'');$('tapok').disabled=false}};
  $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();if(cur()?.pace&&!audio.paused)setTarget(v);else playPace(Math.max(SLOW,Math.min(FAST,v)))};dlg.showModal()};
@@ -411,7 +428,7 @@ $('run').onclick=()=>openRun(true);$('hruns').onclick=()=>showRuns();
 $('pstart').onclick=()=>{openRun(true);wakeVoice();if(R0.on||ran()>=1000)return;starting=audio.paused;if(starting)$('pgo').onclick();$('rgo').onclick();starting=false};
 $('rexit').onclick=()=>openRun(false);$('wake').onchange=awake;document.addEventListener('visibilitychange',()=>{clock();awake()});
 const pauseRun=()=>{settle();R0.ms=ran();R0.on=0;track(false);keep();clock();drawMap();drawDist()};
-$('rgo').onclick=()=>{if(R0.on){pauseRun();return}if(!ran()){route=[];saveRoute();R0={on:0,ms:0,goal:plan.goal,iv:plan.iv,base:target,ivAt:0};if(plan.iv&&building){building=false;lineUp()}}cut=true;say(ran()?'Carry on.':'Let’s go.');R0.start??=Date.now();R0.seen=R0.ms;R0.on=Date.now();if(!here)$('mmsg').textContent='Finding you…';track(true);drawMap();drawDist();if(audio.paused&&!starting)toggle();keep();clock();coach()};
+$('rgo').onclick=()=>{if(R0.on){pauseRun();return}if(!ran()){route=[];saveRoute();R0={on:0,ms:0,goal:plan.goal,iv:plan.iv,base:target,ivAt:0};if(plan.iv)stopBuild()}cut=true;say(ran()?'Carry on.':'Let’s go.');R0.start??=Date.now();R0.seen=R0.ms;R0.on=Date.now();if(!here)$('mmsg').textContent='Finding you…';track(true);drawMap();drawDist();if(audio.paused&&!starting)toggle();keep();clock();coach()};
 const clearRun=()=>{if(R0.iv&&R0.ph!=null)setTarget(R0.base);route=[];cut=true;saveRoute();R0={on:0,ms:0};keep();clock();drawMap();drawDist()};
 // ---------- coach: a goal, intervals and spoken updates. Worked out from the run clock, so a reload or a locked phone cannot confuse it ----------
 let plan={goal:null,iv:null,voice:true,last:{warm:5,fast:60,slow:120,rounds:8,up:15}};try{plan={...plan,...JSON.parse(localStorage.getItem(KEY+'my-plan'))}}catch{}
@@ -433,11 +450,11 @@ function coach(){if(!R0.on)return;const sec=ran()/1000,m=covered(),k=Math.floor(
   if(p.n!==R0.ph){R0.ph=p.n;keep();setTarget(wanted(p.n));const v=R0.iv;say(p.n===0?`Warm up. ${words(p.left)}.`:p.n<0?'Intervals done. Nice and easy now.':p.n%2?`Round ${p.round} of ${v.rounds}. Fast, ${words(v.fast)}.`:`Easy, ${words(v.slow)}.`)}}}
 setInterval(coach,1000);
 const goalText=g=>!g?'None':g.k==='km'?g.n+' km':g.n+' min';
-function drawPlan(){const g=R0.goal,p=ran()>0?phase():null;$('rplan').hidden=!g&&!p;$('riv').hidden=!p;$('rgbar').hidden=$('rgt').hidden=!g;if(p)$('riv').textContent=p.n<0?'Intervals done':`${p.n?p.n%2?'Fast':'Easy':'Warm up'} ${fmt(Math.ceil(p.left))}${p.round?', round '+p.round+' of '+R0.iv.rounds:''}`;
+function drawPlan(){const g=R0.goal,p=ran()>0?phase():null;$('rplan').hidden=!g&&!p&&!bu;$('riv').hidden=!p&&!bu;if(bu&&!p)$('riv').textContent=buInfo().join(bu.n+1<bu.s.length?' in ':' ');$('rgbar').hidden=$('rgt').hidden=!g;if(p)$('riv').textContent=p.n<0?'Intervals done':`${p.n?p.n%2?'Fast':'Easy':'Warm up'} ${fmt(Math.ceil(p.left))}${p.round?', round '+p.round+' of '+R0.iv.rounds:''}`;
  if(g){const v=g.k==='km'?covered()/1000:ran()/6e4;$('rgbar').firstChild.style.width=Math.min(100,v/g.n*100)+'%';$('rgt').textContent=v>=g.n?`Goal reached: ${goalText(g)}`:`${g.k==='km'?v.toFixed(2):Math.floor(v)} of ${goalText(g)}`}
  $('voice').checked=plan.voice;$('pvoice').ariaChecked=plan.voice;$('pvoice').lastChild.textContent=plan.voice?'On':'Off';$('pgoal').lastChild.textContent=goalText(plan.goal);$('pint').lastChild.textContent=plan.iv?`${plan.iv.rounds} × ${fmt(plan.iv.fast)}`:'Off'}
 // a change made in the middle of a run counts from that moment
-function setPlan(o){Object.assign(plan,o);savePlan();if(ran()>=1000){if('goal'in o){R0.goal=o.goal;R0.won=R0.half=0}if('iv'in o){if(R0.iv&&R0.ph!=null)setTarget(R0.base);R0.iv=o.iv;R0.base=target;R0.ivAt=ran();R0.ph=null}keep()}clock()}
+function setPlan(o){if(o.iv)stopBuild();Object.assign(plan,o);savePlan();if(ran()>=1000){if('goal'in o){R0.goal=o.goal;R0.won=R0.half=0}if('iv'in o){if(R0.iv&&R0.ph!=null)setTarget(R0.base);R0.iv=o.iv;R0.base=target;R0.ivAt=ran();R0.ph=null}keep()}clock()}
 const seg=(id,a,on)=>`<div class="seg" id="${id}">${a.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k===on}">${t}</button>`).join('')}</div>`,setRow=(id,t)=>`<div class="set"><span>${t}</span><button type="button" id="${id}m" aria-label="${t}, less"><i class="mn"></i></button><b id="${id}v" role="status"></b><button type="button" id="${id}p" aria-label="${t}, more">+</button></div>`;
 $('pgoal').onclick=()=>{let k=plan.goal?.k||'none';const n={km:5,min:30};if(plan.goal)n[k]=plan.goal.n;dlg.innerHTML=`<h2>Goal</h2>${seg('gk',[['none','None'],['km','Distance'],['min','Time']],k)}<div id="gs">${setRow('g','Run for')}</div><div class="row"><button class="btn alt" id="gx">Cancel</button><button class="btn" id="gok">Save</button></div>`;
  const d=()=>{$('gs').hidden=k==='none';if(k!=='none')$('gv').textContent=goalText({k,n:n[k]});for(const b of $('gk').children)b.ariaPressed=b.dataset.k===k},add=x=>{n[k]=k==='km'?Math.max(.5,Math.min(100,n.km+x*.5)):Math.max(5,Math.min(600,n.min+x*5));d()};
@@ -521,6 +538,6 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  if(!idb)$('note').hidden=false,$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
- const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
- drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();best();ready=true;document.fonts?.ready.then(animate);modes();render();if(p.bent)bent=token+1;await load(false,byId(id)?p.time:0);})();
+ const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;if(p.building&&pos>=0){queue=[id,...pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id)];base=[...queue];pos=0}if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
+ drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();best();drawBuild();ready=true;document.fonts?.ready.then(animate);modes();render();if(p.bent)bent=token+1;await load(false,byId(id)?p.time:0);})();
 }
