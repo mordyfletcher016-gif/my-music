@@ -6,31 +6,31 @@ import numpy as np
 from multiprocessing import Pool
 from scipy.signal import fftconvolve
 from make_pacers import SR, hz, lp, hp, tone
-BPMS = (135, 150, 165, 180, 195)
+BPMS = (135, 150, 165, 180, 195, 215, 240)
 MIN, MAJ, DOR, MIX, HIJ, JAP = (0,2,3,5,7,8,10), (0,2,4,5,7,9,11), (0,2,3,5,7,9,10), (0,2,4,5,7,9,10), (0,1,4,5,7,8,10), (0,2,3,7,8)
 m3, M3 = (0,3,7), (0,4,7)
 ALL = '7.5.6.5.7.5.6.5.'
 STYLES = {
  'reggae': dict(root=57, scale=MIN, swing=.56, prog=[(0,m3),(0,m3),(5,m3),(0,m3),(8,M3),(10,M3),(0,m3),(0,m3)], drums={'kick':('........9.......',1,0),'rim':('....5...9...5...',.9,.1),'hat':('5.3.6.3.5.3.6.33',.55,.3),'shaker':(ALL,.3,-.4)},
-   bass=[(0,0,3),(3,0,1),(4,7,2),(6,12,2),(10,0,2),(12,3,1),(13,5,1),(14,7,2)], comp=('skank','..9...9...9...9.',.5), comp2=('organ','.4.6.4.6.4.6.4.6',.35), lead='melodica', rhythm=['7..6..7.8.......','..7.7..6..8.....'], names=['Kingston Morning','One Drop Road','Blue Mountain','Yard to Yard','Hellshire Sunset']),
+   bass=[(0,0,3),(3,0,1),(4,7,2),(6,12,2),(10,0,2),(12,3,1),(13,5,1),(14,7,2)], comp=('skank','..9...9...9...9.',.5), comp2=('organ','.4.6.4.6.4.6.4.6',.35), lead='melodica', rhythm=['7..6..7.8.......','..7.7..6..8.....'], names=['Kingston Morning','One Drop Road','Blue Mountain','Yard to Yard','Hellshire Sunset','Negril Dash','Champs Day']),
  'soca': dict(root=60, scale=MAJ, swing=.5, prog=[(0,M3),(5,M3),(7,M3),(0,M3),(9,m3),(5,M3),(7,M3),(7,M3)], drums={'snare':('...7..7....7..77',.6,0),'hat':('.6.6.6.6.6.6.6.6',.6,.3),'cowbell':('8..6..6.8..6..6.',.35,-.4),'shaker':('5454545454545454',.3,.4)},
-   bass=[(0,0,2),(3,0,2),(6,7,2),(8,0,2),(11,12,2),(14,7,2)], comp=('brass','7..7..7.........',.4), comp2=('pluck','..5..5....5..5..',.4), lead='pan', rhythm=['8..7..7.8.7.7...','7.7.7..8..7..8..'], names=['Savannah Sun','Road March','Pan Yard','Maracas Bay','Carnival Tuesday']),
+   bass=[(0,0,2),(3,0,2),(6,7,2),(8,0,2),(11,12,2),(14,7,2)], comp=('brass','7..7..7.........',.4), comp2=('pluck','..5..5....5..5..',.4), lead='pan', rhythm=['8..7..7.8.7.7...','7.7.7..8..7..8..'], names=['Savannah Sun','Road March','Pan Yard','Maracas Bay','Carnival Tuesday','Jump Up','Last Lap']),
  'afrobeats': dict(root=54, scale=MIN, swing=.53, prog=[(0,m3),(8,M3),(3,M3),(10,M3)], drums={'rim':('8..7..7...7.7...',.7,.2),'shaker':('7455745574557455',.45,-.4),'snare':('......5.......5.',.4,0),'conga':('....6..7....6.57',.45,.45)},
-   bass=[(0,0,2),(3,0,2),(6,0,1),(7,7,1),(10,0,2),(12,10,2)], comp=('pluck','7..5.6..7..5.6.5',.5), comp2=('organ','8.......6.......',.35), lead='marimba', rhythm=['7.7..7..8..7....','..7.7.7...8.7...'], names=['Lagos Lights','Palm Wine Mile','Third Mainland','Harmattan','Danfo Dash']),
+   bass=[(0,0,2),(3,0,2),(6,0,1),(7,7,1),(10,0,2),(12,10,2)], comp=('pluck','7..5.6..7..5.6.5',.5), comp2=('organ','8.......6.......',.35), lead='marimba', rhythm=['7.7..7..8..7....','..7.7.7...8.7...'], names=['Lagos Lights','Palm Wine Mile','Third Mainland','Harmattan','Danfo Dash','Eko Express','Full Throttle']),
  'samba': dict(root=55, scale=MAJ, swing=.52, prog=[(0,(0,4,7,9)),(9,(0,3,7,10)),(2,(0,3,7,10)),(7,(0,4,7,10))], drums={'surdo':('6...9...6...9..5',1,0),'tamborim':('7.7.77.7.7.7.77.',.5,.45),'shaker':('8446844684468446',.5,-.3),'agogo':('7..5..7.5..7..5.',.3,-.5),'snare':('4354435443544355',.25,.1)},
-   bass=[(0,0,3),(3,7,1),(4,7,3),(8,0,3),(11,7,1),(12,7,3)], comp=('cavaco','7.67.76.7.67.7.6',.45), comp2=None, lead='flute', rhythm=['8.7.77..8.7.7...','.7.77.8..7.7.8..'], names=['Ladeira','Copacabana Steps','Bateria','Sunday in Rio','Avenida']),
+   bass=[(0,0,3),(3,7,1),(4,7,3),(8,0,3),(11,7,1),(12,7,3)], comp=('cavaco','7.67.76.7.67.7.6',.45), comp2=None, lead='flute', rhythm=['8.7.77..8.7.7...','.7.77.8..7.7.8..'], names=['Ladeira','Copacabana Steps','Bateria','Sunday in Rio','Avenida','Passista','Apoteose']),
  'salsa': dict(root=57, scale=MIN, swing=.5, prog=[(0,m3),(5,m3),(7,(0,4,7,10)),(0,m3)], drums={'clave':('9..9..9...9.9...',.6,.4),'conga':('4.7.4.994.7.4.99',.6,-.3),'cowbell':('8.5.8.558.5.8.55',.3,.2),'guiro':('8.448.448.448.44',.25,-.5)},
-   bass=[(3,7,3),(6,12,2),(11,7,3),(14,12,2)], comp=('montuno','8.66.66.66.66.66',.5), comp2=None, lead='brass', rhythm=['8..8..8...7.8...','..7.7.8.8.......'], names=['Malecon','Son del Paso','Havana Heat','Tumbao Express','Azucar Run']),
+   bass=[(3,7,3),(6,12,2),(11,7,3),(14,12,2)], comp=('montuno','8.66.66.66.66.66',.5), comp2=None, lead='brass', rhythm=['8..8..8...7.8...','..7.7.8.8.......'], names=['Malecon','Son del Paso','Havana Heat','Tumbao Express','Azucar Run','Fuego','Descarga']),
  'bhangra': dict(root=50, scale=MIX, swing=.64, prog=[(0,M3),(0,M3),(10,M3),(0,M3),(5,M3),(5,M3),(10,M3),(0,M3)], drums={'dholbass':('9....77.9....77.',1,0),'dholtop':('7676767676767676',.55,.25),'clap':('....7.......7...',.5,0),'chimta':('..6...6...6...6.',.4,-.4)},
-   bass=[(0,0,3),(5,0,1),(6,0,2),(8,0,3),(13,0,1),(14,7,2)], comp=('tumbi','8.786.8.8.786.86',.5), comp2=('organ','6.......6.......',.3), lead='harmonium', rhythm=['8.7.7.8.7.7.8...','7.7.8...7.7.8...'], names=['Punjab Sunrise','Dhol Drive','Mustard Fields','Baisakhi','Chaal']),
+   bass=[(0,0,3),(5,0,1),(6,0,2),(8,0,3),(13,0,1),(14,7,2)], comp=('tumbi','8.786.8.8.786.86',.5), comp2=('organ','6.......6.......',.3), lead='harmonium', rhythm=['8.7.7.8.7.7.8...','7.7.8...7.7.8...'], names=['Punjab Sunrise','Dhol Drive','Mustard Fields','Baisakhi','Chaal','Kabaddi','Full Gallop']),
  'arabic': dict(root=50, scale=HIJ, swing=.5, prog=[(0,M3),(0,M3),(5,m3),(0,M3),(1,M3),(0,M3),(10,m3),(0,M3)], drums={'dum':('9...8...9...8...',1,0),'tek':('.7.7..7..7.7..75',.7,.25),'riq':('6354635463546354',.45,-.35)},
-   bass=[(0,0,3),(4,0,2),(6,7,1),(8,0,3),(12,0,2),(14,7,1)], comp=('oud','7..77.7.7..77.75',.5), comp2=('strings','........6..6..6.',.3), lead='strings', rhythm=['8.777.7.8.......','7.7.777.8..7....'], names=['Cedar Road','Cairo Crossing','Desert Lantern','Souk Sprint','Night in Amman']),
+   bass=[(0,0,3),(4,0,2),(6,7,1),(8,0,3),(12,0,2),(14,7,1)], comp=('oud','7..77.7.7..77.75',.5), comp2=('strings','........6..6..6.',.3), lead='strings', rhythm=['8.777.7.8.......','7.7.777.8..7....'], names=['Cedar Road','Cairo Crossing','Desert Lantern','Souk Sprint','Night in Amman','Red Sand','Falcon']),
  'celtic': dict(root=62, scale=DOR, swing=.55, prog=[(0,m3),(10,M3),(0,m3),(10,M3),(3,M3),(10,M3),(0,m3),(0,m3)], drums={'bodhran':('9465846594658466',1,0),'spoons':('..6...6...6...66',.4,.4)},
-   bass=[(0,0,4),(4,7,3),(8,0,4),(12,7,3)], comp=('guitar','8.568.568.568.56',.4), comp2=('pipes','7...............',.3), lead='fiddle', rhythm=['8666766686667666','866676668.8.8...'], names=['Cliffs of Clare','Galway Reel','Turf and Rain','The Quick Hare','Ceili Finish']),
+   bass=[(0,0,4),(4,7,3),(8,0,4),(12,7,3)], comp=('guitar','8.568.568.568.56',.4), comp2=('pipes','7...............',.3), lead='fiddle', rhythm=['8666766686667666','866676668.8.8...'], names=['Cliffs of Clare','Galway Reel','Turf and Rain','The Quick Hare','Ceili Finish','Stag Leap','Wild Atlantic']),
  'japan': dict(root=57, scale=JAP, swing=.5, prog=[(0,(0,7)),(0,(0,7)),(8,(0,4,7)),(7,(0,5,7))], drums={'taiko':('9..5..8.9..56.8.',1,0),'taikolow':('9.......7.......',1,-.1),'ka':('..6.66....6.6666',.5,.4),'bell':('7.......5.......',.25,-.4)},
-   bass=[(0,0,6),(8,0,4),(12,7,3)], comp=('koto','7.6.7.6676.6.7.6',.5), comp2=None, lead='shakuhachi', rhythm=['8...7...8.7.....','7.7.8.....7.8...'], names=['Lantern Festival','River Drums','Red Gate','Matsuri','Bullet Train']),
+   bass=[(0,0,6),(8,0,4),(12,7,3)], comp=('koto','7.6.7.6676.6.7.6',.5), comp2=None, lead='shakuhachi', rhythm=['8...7...8.7.....','7.7.8.....7.8...'], names=['Lantern Festival','River Drums','Red Gate','Matsuri','Bullet Train','Thunder Drums','Lightning Gate']),
  'hiphop': dict(root=53, scale=MIN, swing=.6, prog=[(0,(0,3,7,10)),(8,(0,4,7,11)),(5,(0,3,7,10)),(7,(0,3,7,10))], drums={'boom':('9.....78..7.....',1,0),'snare':('....9.......9..3',.95,0),'hat':('7475747574757476',.5,.25)},
-   bass=[(0,0,3),(6,0,1),(7,0,2),(10,7,2),(13,10,2)], comp=('keys','8......6..6.....',.55), comp2=None, lead='bellkeys', rhythm=['7..7.7..8.......','..7.7.7...8.7...'], names=['Corner Cypher','Boombox','Brooklyn Steps','Backpack','Five Boroughs'])}
+   bass=[(0,0,3),(6,0,1),(7,0,2),(10,7,2),(13,10,2)], comp=('keys','8......6..6.....',.55), comp2=None, lead='bellkeys', rhythm=['7..7.7..8.......','..7.7.7...8.7...'], names=['Corner Cypher','Boombox','Brooklyn Steps','Backpack','Five Boroughs','Subway Sprint','Express Track'])}
 T1 = np.arange(SR)/SR
 def cutoff(x, n): x = x[:n].copy(); x[-200:] *= np.linspace(1, 0, 200); return x
 def drumkit(R):
@@ -152,6 +152,6 @@ def render(job):
     return dict(id=slug, bpm=bpm, t=title, dur=round(N/SR, 1), style=style)
 if __name__ == '__main__':
     out, ff = sys.argv[1:3]; only = sys.argv[3:]
-    jobs = [(s, k, out, ff) for s in STYLES if not only or s in only for k in range(5)]
+    jobs = [(s, k, out, ff) for s in STYLES if not only or s in only for k in range(len(BPMS)) if BPMS[k] >= int(os.environ.get('FROM', 0))]
     with Pool(max(1, min(4, os.cpu_count()))) as p: r = p.map(render, jobs, chunksize=1)
     json.dump(r, open(os.environ.get('LIST', 'world.json'), 'w')); print(len(r), 'tracks', round(sum(x['dur'] for x in r)/60), 'min')

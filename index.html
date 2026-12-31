@@ -135,10 +135,10 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
 <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
 <div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="duo"><div><span id="pnum">160</span>steps a minute</div><button id="pkm"><span id="pk"></span><span id="pkl"></span></button></div>
-<div class="step"><button id="pm" aria-label="One step a minute slower">−</button><input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div><p id="pl" aria-live="polite"></p>
+<div class="step"><button id="pm" aria-label="One step a minute slower">−</button><input id="pr" type="range" min="130" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div><p id="pl" aria-live="polite"></p>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button></div><p id="psong"></p>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Your location is used only to show your pace during a run, and it never leaves this device. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 15.</p>
+<p id="note">Songs you add stay on this device only. Your location is used only to show your pace during a run, and it never leaves this device. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 16.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -174,7 +174,7 @@ const saveLists=()=>put('kv','lists',lists).catch(()=>toast('Could not save your
 const TUNES=[{t: 'Tangerine Bus', dur: 75.8}, {t: 'Slow Laundry', dur: 77.8}, {t: 'Neon Goldfish', dur: 72.8}, {t: 'Window Seat', dur: 74.7}, {t: 'Corner Shop Disco', dur: 76.5}, {t: 'Last Train Lullaby', dur: 70.6}];
 // ---------- pacer music: original tracks where one beat is one footstep ----------
 // styles: name, where it comes from, download size in MB, then three colours for its record label
-const VIBES={mix:['Original mix','Electronic',43],world:['World mix','All ten styles',75],reggae:['Reggae','Jamaica',8,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',8,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',8,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',8,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',8,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',8,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',8,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',8,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',8,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',8,'#2b2b38','#8fd3ff','#210d22']};
+const VIBES={mix:['Original mix','Electronic',53],world:['World mix','All ten styles',111],reggae:['Reggae','Jamaica',11,'#0b7a3b','#ffd23f','#210d22'],soca:['Soca','Trinidad',11,'#d8112f','#fff','#210d22'],afrobeats:['Afrobeats','Nigeria',11,'#ffd23f','#0a6b43','#fff'],samba:['Samba','Brazil',11,'#12924a','#ffe14d','#17307a'],salsa:['Salsa','Cuba',11,'#17479e','#ff8fa8','#210d22'],bhangra:['Bhangra','Punjab',11,'#ff8a1f','#c2185b','#fff'],arabic:['Arabic pop','Middle East',11,'#0f6e78','#f2cf8d','#210d22'],celtic:['Celtic reel','Ireland',11,'#0f5a3c','#ff9a3c','#210d22'],japan:['Festival drums','Japan',11,'#fff','#d0142c','#fff'],hiphop:['Hip-hop','United States',11,'#2b2b38','#8fd3ff','#210d22']};
 const PACERS=[
 {id:'130-a',bpm:130,t:'First Light',dur:162.5},
 {id:'130-b',bpm:130,t:'Porch Steps',dur:162.5},
@@ -204,58 +204,84 @@ const PACERS=[
 {id:'190-b',bpm:190,t:'Red Shoes',dur:161.7},
 {id:'195-a',bpm:195,t:'Last Hundred',dur:157.5},
 {id:'195-b',bpm:195,t:'Finish Line',dur:157.5},
+{id:'210-a',bpm:210,t:'Final Kick',dur:164.6},
+{id:'210-b',bpm:210,t:'Spikes On',dur:164.6},
+{id:'225-a',bpm:225,t:'Photo Finish',dur:162.1},
+{id:'225-b',bpm:225,t:'Lane Four',dur:162.1},
+{id:'240-a',bpm:240,t:'Flat Out',dur:160.0},
+{id:'240-b',bpm:240,t:'Starting Gun',dur:160.0},
 {id:'reggae-135',bpm:135,t:'Kingston Morning',dur:199.1,v:'reggae'},
 {id:'reggae-150',bpm:150,t:'One Drop Road',dur:192.0,v:'reggae'},
 {id:'reggae-165',bpm:165,t:'Blue Mountain',dur:197.8,v:'reggae'},
 {id:'reggae-180',bpm:180,t:'Yard to Yard',dur:192.0,v:'reggae'},
 {id:'reggae-195',bpm:195,t:'Hellshire Sunset',dur:196.9,v:'reggae'},
+{id:'reggae-215',bpm:215,t:'Negril Dash',dur:196.5,v:'reggae'},
+{id:'reggae-240',bpm:240,t:'Champs Day',dur:192.0,v:'reggae'},
 {id:'soca-135',bpm:135,t:'Savannah Sun',dur:199.1,v:'soca'},
 {id:'soca-150',bpm:150,t:'Road March',dur:192.0,v:'soca'},
 {id:'soca-165',bpm:165,t:'Pan Yard',dur:197.8,v:'soca'},
 {id:'soca-180',bpm:180,t:'Maracas Bay',dur:192.0,v:'soca'},
 {id:'soca-195',bpm:195,t:'Carnival Tuesday',dur:196.9,v:'soca'},
+{id:'soca-215',bpm:215,t:'Jump Up',dur:196.5,v:'soca'},
+{id:'soca-240',bpm:240,t:'Last Lap',dur:192.0,v:'soca'},
 {id:'afrobeats-135',bpm:135,t:'Lagos Lights',dur:199.1,v:'afrobeats'},
 {id:'afrobeats-150',bpm:150,t:'Palm Wine Mile',dur:192.0,v:'afrobeats'},
 {id:'afrobeats-165',bpm:165,t:'Third Mainland',dur:197.8,v:'afrobeats'},
 {id:'afrobeats-180',bpm:180,t:'Harmattan',dur:192.0,v:'afrobeats'},
 {id:'afrobeats-195',bpm:195,t:'Danfo Dash',dur:196.9,v:'afrobeats'},
+{id:'afrobeats-215',bpm:215,t:'Eko Express',dur:196.5,v:'afrobeats'},
+{id:'afrobeats-240',bpm:240,t:'Full Throttle',dur:192.0,v:'afrobeats'},
 {id:'samba-135',bpm:135,t:'Ladeira',dur:199.1,v:'samba'},
 {id:'samba-150',bpm:150,t:'Copacabana Steps',dur:192.0,v:'samba'},
 {id:'samba-165',bpm:165,t:'Bateria',dur:197.8,v:'samba'},
 {id:'samba-180',bpm:180,t:'Sunday in Rio',dur:192.0,v:'samba'},
 {id:'samba-195',bpm:195,t:'Avenida',dur:196.9,v:'samba'},
+{id:'samba-215',bpm:215,t:'Passista',dur:196.5,v:'samba'},
+{id:'samba-240',bpm:240,t:'Apoteose',dur:192.0,v:'samba'},
 {id:'salsa-135',bpm:135,t:'Malecon',dur:199.1,v:'salsa'},
 {id:'salsa-150',bpm:150,t:'Son del Paso',dur:192.0,v:'salsa'},
 {id:'salsa-165',bpm:165,t:'Havana Heat',dur:197.8,v:'salsa'},
 {id:'salsa-180',bpm:180,t:'Tumbao Express',dur:192.0,v:'salsa'},
 {id:'salsa-195',bpm:195,t:'Azucar Run',dur:196.9,v:'salsa'},
+{id:'salsa-215',bpm:215,t:'Fuego',dur:196.5,v:'salsa'},
+{id:'salsa-240',bpm:240,t:'Descarga',dur:192.0,v:'salsa'},
 {id:'bhangra-135',bpm:135,t:'Punjab Sunrise',dur:199.1,v:'bhangra'},
 {id:'bhangra-150',bpm:150,t:'Dhol Drive',dur:192.0,v:'bhangra'},
 {id:'bhangra-165',bpm:165,t:'Mustard Fields',dur:197.8,v:'bhangra'},
 {id:'bhangra-180',bpm:180,t:'Baisakhi',dur:192.0,v:'bhangra'},
 {id:'bhangra-195',bpm:195,t:'Chaal',dur:196.9,v:'bhangra'},
+{id:'bhangra-215',bpm:215,t:'Kabaddi',dur:196.5,v:'bhangra'},
+{id:'bhangra-240',bpm:240,t:'Full Gallop',dur:192.0,v:'bhangra'},
 {id:'arabic-135',bpm:135,t:'Cedar Road',dur:199.1,v:'arabic'},
 {id:'arabic-150',bpm:150,t:'Cairo Crossing',dur:192.0,v:'arabic'},
 {id:'arabic-165',bpm:165,t:'Desert Lantern',dur:197.8,v:'arabic'},
 {id:'arabic-180',bpm:180,t:'Souk Sprint',dur:192.0,v:'arabic'},
 {id:'arabic-195',bpm:195,t:'Night in Amman',dur:196.9,v:'arabic'},
+{id:'arabic-215',bpm:215,t:'Red Sand',dur:196.5,v:'arabic'},
+{id:'arabic-240',bpm:240,t:'Falcon',dur:192.0,v:'arabic'},
 {id:'celtic-135',bpm:135,t:'Cliffs of Clare',dur:199.1,v:'celtic'},
 {id:'celtic-150',bpm:150,t:'Galway Reel',dur:192.0,v:'celtic'},
 {id:'celtic-165',bpm:165,t:'Turf and Rain',dur:197.8,v:'celtic'},
 {id:'celtic-180',bpm:180,t:'The Quick Hare',dur:192.0,v:'celtic'},
 {id:'celtic-195',bpm:195,t:'Ceili Finish',dur:196.9,v:'celtic'},
+{id:'celtic-215',bpm:215,t:'Stag Leap',dur:196.5,v:'celtic'},
+{id:'celtic-240',bpm:240,t:'Wild Atlantic',dur:192.0,v:'celtic'},
 {id:'japan-135',bpm:135,t:'Lantern Festival',dur:199.1,v:'japan'},
 {id:'japan-150',bpm:150,t:'River Drums',dur:192.0,v:'japan'},
 {id:'japan-165',bpm:165,t:'Red Gate',dur:197.8,v:'japan'},
 {id:'japan-180',bpm:180,t:'Matsuri',dur:192.0,v:'japan'},
 {id:'japan-195',bpm:195,t:'Bullet Train',dur:196.9,v:'japan'},
+{id:'japan-215',bpm:215,t:'Thunder Drums',dur:196.5,v:'japan'},
+{id:'japan-240',bpm:240,t:'Lightning Gate',dur:192.0,v:'japan'},
 {id:'hiphop-135',bpm:135,t:'Corner Cypher',dur:199.1,v:'hiphop'},
 {id:'hiphop-150',bpm:150,t:'Boombox',dur:192.0,v:'hiphop'},
 {id:'hiphop-165',bpm:165,t:'Brooklyn Steps',dur:197.8,v:'hiphop'},
 {id:'hiphop-180',bpm:180,t:'Backpack',dur:192.0,v:'hiphop'},
-{id:'hiphop-195',bpm:195,t:'Five Boroughs',dur:196.9,v:'hiphop'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
+{id:'hiphop-195',bpm:195,t:'Five Boroughs',dur:196.9,v:'hiphop'},
+{id:'hiphop-215',bpm:215,t:'Subway Sprint',dur:196.5,v:'hiphop'},
+{id:'hiphop-240',bpm:240,t:'Express Track',dur:192.0,v:'hiphop'}].flatMap(x=>{const v=x.v||'mix',s={id:'pace-'+x.id,pace:x.bpm,file:x.id,vibe:v,title:x.t,artist:(v==='mix'?'':VIBES[v][0]+', ')+x.bpm+' steps a minute',album:'',dur:x.dur,added:0};return v==='mix'?[s]:[s,{...s,id:s.id+'~2',again:true}]});
 let vibe='mix';const pool=()=>PACERS.filter(s=>!s.again&&(vibe==='world'?s.vibe!=='mix':s.vibe===vibe));
-let target=160;const level=n=>n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':'Very fast feet';
+let target=160;const FAST=240;const level=n=>n<142?'Gentle jog':n<157?'Easy run':n<172?'Steady run':n<187?'Quick run':n<203?'Very fast feet':n<222?'Sprint':'Flat out';
 const near=n=>pool().reduce((a,s)=>Math.abs(s.pace-n)<Math.abs(a-n)?s.pace:a,pool()[0].pace);
 
 // ---------- art ----------
@@ -403,9 +429,11 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
 
 // ---------- pacer controls ----------
 // ---------- pace per km: worked out from steps and step length, or from GPS while a run is on ----------
-let stepLen=.9;try{const v=+localStorage.getItem('my-step');if(v>.4&&v<2)stepLen=v}catch{}
+// your own point: seconds per km at so many steps a minute. Slower than that, steps stay the same length.
+// Faster, they get longer, the way runners speed up, until the top of the dial reads 1:00
+let mine={n:165,sec:404};try{const v=JSON.parse(localStorage.getItem('my-pace')),old=+localStorage.getItem('my-step');if(v?.n>0&&v.sec>=60)mine=v;else if(old>.4&&old<2)mine={n:165,sec:60000/(165*old)}}catch{}
 let fixes=[],gps=null,kmT=0;
-const guess=()=>60000/(target*stepLen),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
+const guess=()=>target<=mine.n||mine.n>=FAST?mine.sec*mine.n/target:mine.sec*(60/mine.sec)**((target-mine.n)/(FAST-mine.n)),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
 // average speed over the last 15 seconds; null when there is no fresh GPS
 function live(){const n=Date.now(),a=fixes.filter(f=>n-f.t<15000);if(gps===null||!a.length||n-a[a.length-1].t>10000)return null;const v=a.filter(f=>f.v>=0);if(v.length)return v.reduce((x,f)=>x+f.v,0)/v.length;const f=a[0],l=a[a.length-1];if(l.t-f.t<5000)return null;
  const q=Math.PI/180,x=(l.x-f.x)*q*Math.cos((l.y+f.y)/2*q),y=(l.y-f.y)*q;return Math.hypot(x,y)*6371000/((l.t-f.t)/1000)}
@@ -413,11 +441,11 @@ function drawKm(){const v=live(),on=v!==null,t=kmText(on?(v>.6?1000/v:0):guess()
 function track(on){if(!on){if(gps!==null)navigator.geolocation.clearWatch(gps);gps=null;fixes=[];clearInterval(kmT);drawKm();return}
  if(gps!==null||!navigator.geolocation)return;gps=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>35)return;fixes.push({t:Date.now(),x:c.longitude,y:c.latitude,v:c.speed??-1});if(fixes.length>60)fixes.shift();drawKm()},e=>{if(e.code===1){track(false);toast('Location is off, so your pace per km is an estimate')}},{enableHighAccuracy:true,maximumAge:0});kmT=setInterval(drawKm,2000)}
 $('pkm').onclick=$('rkm').onclick=()=>{const v=live();let sec=Math.round((v>.6?1000/v:guess())/5)*5;dlg.innerHTML=`<h2>Set your pace</h2><p>When you run at ${target} steps a minute, how long does a kilometre take you? Copy it from your watch or running app.</p><div class="step"><button type="button" id="ka" aria-label="5 seconds faster">−</button><b id="kv" role="status"></b><button type="button" id="kb" aria-label="5 seconds slower">+</button></div><div class="row"><button class="btn alt" id="kx">Cancel</button><button class="btn" id="ks">Save</button></div>`;
- const d=n=>{sec=Math.max(150,Math.min(900,sec+n));$('kv').textContent=fmt(sec)+' /km'};d(0);$('ka').onclick=()=>d(-5);$('kb').onclick=()=>d(5);$('kx').onclick=()=>dlg.close();$('ks').onclick=()=>{stepLen=60000/(target*sec);try{localStorage.setItem('my-step',stepLen)}catch{}dlg.close();drawKm();toast('Saved. The estimate now matches you')};dlg.showModal()};
+ const d=n=>{sec=Math.max(60,Math.min(900,sec+n));$('kv').textContent=fmt(sec)+' /km'};d(0);hold('ka',()=>d(-5));hold('kb',()=>d(5));$('kx').onclick=()=>dlg.close();$('ks').onclick=()=>{mine={n:target,sec};try{localStorage.setItem('my-pace',JSON.stringify(mine))}catch{}dlg.close();drawKm();toast('Saved. The estimate now matches you')};dlg.showModal()};
 let swapT=0,swapN=0,waiting=false;
 const paceBtn=()=>{const s=cur(),on=!!s?.pace&&!audio.paused;$('pgo').innerHTML=ico(on?I.pause:I.play);$('pgo').ariaLabel=on?'Pause':'Play this pace';$('psong').textContent=s?.pace?s.title:'';$('pprev').disabled=$('pnext').disabled=!s?.pace;$('ptr').classList.toggle('solo',!s?.pace);document.body.classList.toggle('pacing',!!s?.pace)};
 $('pprev').innerHTML=ico(I.prev);$('pnext').innerHTML=ico(I.next);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
-function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
+function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/110*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
 function startQueue(ids,build=false){building=build;base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
 async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;building=false;target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
  // the old song keeps playing until the new one is ready
@@ -425,19 +453,19 @@ async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.
  waiting=false;startQueue(ids)}
 // what plays after this song, picked for the new pace
 function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
-function setTarget(n){n=Math.max(130,Math.min(195,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
+function setTarget(n){n=Math.max(130,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
  if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
-function hold(id,d){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;setTarget(target+d);t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)setTarget(target+d);held=false}}
-function buildUp(){const P=pool(),steps=[...new Set(P.map(s=>s.pace))],gap=steps[1]-steps[0],down=gap===5?3:2,top=Math.max(steps[down===3?3:1],near(building?peak:target)),used=new Set(),ids=[];
- const up=steps.filter(n=>n<=top&&n>=top-gap*down);for(const n of[...up,...[...up].reverse()]){const c=P.filter(s=>s.pace===n),free=c.filter(s=>!used.has(s.id)),s=free.length?free[vibe==='world'?Math.floor(Math.random()*free.length):0]:PACERS.find(x=>x.id===c[0].id+'~2');used.add(s.id);ids.push(s.id)}
+function hold(id,f){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;f();t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)f();held=false}}
+function buildUp(){const P=pool(),steps=[...new Set(P.map(s=>s.pace))],down=vibe==='mix'?3:2,at=Math.max(vibe==='mix'?3:1,steps.indexOf(near(building?peak:target))),top=steps[at],used=new Set(),ids=[];
+ const up=steps.slice(Math.max(0,at-down),at+1);for(const n of[...up,...[...up].reverse()]){const c=P.filter(s=>s.pace===n),free=c.filter(s=>!used.has(s.id)),s=free.length?free[vibe==='world'?Math.floor(Math.random()*free.length):0]:PACERS.find(x=>x.id===c[0].id+'~2');used.add(s.id);ids.push(s.id)}
  clearTimeout(swapT);swapN++;waiting=false;peak=top;startQueue(ids,true);toast('About '+Math.round(ids.reduce((t,i)=>t+byId(i).dur,0)/60)+' minutes: up to '+top+', then back down')}
 function drawVibes(){$('vibes').innerHTML=Object.entries(VIBES).map(([k,[n,w]])=>`<button data-k="${k}" aria-pressed="${k===vibe}"><b>${n}</b><small>${w}</small></button>`).join('')}
 $('vibes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k===vibe)return;vibe=b.dataset.k;for(const x of $('vibes').children)x.ariaPressed=x===b;b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});render();savedPace();prefs();if(cur()?.pace&&!audio.paused)playPace(target)};
-for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,-1);hold(b,1)}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused)audio.pause();else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
+for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,()=>setTarget(target-1));hold(b,()=>setTarget(target+1))}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused)audio.pause();else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
 $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pace</h2><p>Jog on the spot and tap once for every footstep, left and right. Your steps a minute can match another runner’s even when your speeds are different.</p><button id="tap">Tap</button><p class="empty" id="tapr" role="status">Tap at least 8 times</p><div class="row"><button class="btn alt" id="tapx">Cancel</button><button class="btn" id="tapok" disabled>Use this pace</button></div>';
- const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<130?'. The slowest pacer is 130':v>195?'. The fastest pacer is 195':'');$('tapok').disabled=false}};
+ const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<130?'. The slowest pacer is 130':v>FAST?'. The fastest pacer is '+FAST:'');$('tapok').disabled=false}};
  $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();playPace(Math.max(130,Math.min(195,v)))};dlg.showModal()};
 let savingPace=false;
 $('psave').onclick=async()=>{if(savingPace)return;savingPace=true;const b=$('psave'),P=pool(),name=VIBES[vibe][0];b.disabled=true;try{navigator.storage?.persist?.()}catch{}let bad=0;for(const[i,s]of P.entries()){$('psl').textContent=`Saving ${i+1} of ${P.length}`;try{await pacerBlob(s)}catch{bad++}}savingPace=false;await savedPace();toast(bad?bad+' tracks could not be saved. Try again':name+' is saved for offline')};
@@ -513,7 +541,7 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  if(!idb)$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  audio.volume=p.vol??.8;$('vol').value=audio.volume*100;fill($('vol'),audio.volume*100);if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
- const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=130&&p.target<=195)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
+ const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=130&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
  drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();ready=true;modes();render();await load(false,byId(id)?p.time:0);})();
 }
 </script></body></html>
