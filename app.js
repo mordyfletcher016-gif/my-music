@@ -190,25 +190,31 @@ const url=s=>{if(urls.has(s.id))return Promise.resolve(urls.get(s.id));if(!busy.
  const u=URL.createObjectURL(b);urls.set(s.id,u);const mine=[...urls.keys()].filter(k=>k!==s.id&&k!==queue[pos]);if(mine.length>3){URL.revokeObjectURL(urls.get(mine[0]));urls.delete(mine[0])}return u}finally{busy.delete(s.id)}})());return busy.get(s.id)};
 async function pacerBlob(s){const f=await get('files','pace-'+s.file).catch(()=>null);if(f&&f.v===1)return new Blob([f.buf],{type:f.type});const x=await fetch(SKIN.root+'pacer/'+s.file+'.mp3');if(!x.ok)throw Error('missing');const buf=await x.arrayBuffer();if(idb)await put('files','pace-'+s.file,{buf,type:'audio/mpeg',v:1}).catch(()=>{});return new Blob([buf],{type:'audio/mpeg'})}
 // a pacer within 3 of the chosen number is nudged to match it exactly; the Speed control only affects other songs
-// a pacer song bends to your steps, pitch unchanged, as long as it is within this range; past it, another song fits better
-const fits=s=>{const r=target/s.pace;return r>=.88&&r<=1.14};
-const rate=()=>{const s=cur();return s?.pace?(fits(s)?target/s.pace:1):speed};
-const by=s=>s?.pace?(s.vibe==='mix'?'':VIBES[s.vibe][0]+', ')+Math.round(s.pace*rate())+' steps a minute':s?.artist||'';
+// pacer songs are picked to be within this range of your steps, and bent to match exactly, pitch unchanged
+const near1=s=>{const r=target/s.pace;return r>=.88&&r<=1.14};
+// if you change speed during a song, that song (its load number is held) carries on however far it has to bend. Past these limits
+// it counts two steps to a beat, or two beats to a step, so a foot still lands on the beat
+let bent=-1;const fits=s=>near1(s)||bent===token;
+const steps=s=>{const r=target/s.pace;return!fits(s)?1:r>1.75?2:r<.58?.5:1};
+const rate=()=>{const s=cur();return s?.pace?(fits(s)?target/s.pace/steps(s):1):speed};
+const by=s=>s?.pace?(s.vibe==='mix'?'':VIBES[s.vibe][0]+', ')+Math.round(s.pace*rate()*steps(s))+' steps a minute':s?.artist||'';
 let building=false,peak=160,glide=0;
 function setRate(ms=0,from=audio.playbackRate){clearInterval(glide);const to=rate();audio.defaultPlaybackRate=to;if(!ms||Math.abs(to-from)<.002){audio.playbackRate=to;return}
  const t=Date.now();audio.playbackRate=from;glide=setInterval(()=>{const k=Math.min(1,(Date.now()-t)/ms);audio.playbackRate=from+(to-from)*k;if(k===1)clearInterval(glide)},100)}
-const prefs=()=>{if(!ready)return;try{localStorage.setItem(KEY+'my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,rate:speed,target,vibe,building,peak,time:resume||audio.currentTime||0}))}catch{}};
+const prefs=()=>{if(!ready)return;try{localStorage.setItem(KEY+'my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,rate:speed,target,vibe,building,peak,bent:bent===token,time:resume||audio.currentTime||0}))}catch{}};
 
 // ---------- playing ----------
 const start=()=>audio.play().catch(e=>{if(e.name==='NotAllowedError')toast('Ready. Press play to start')});
 let heard=0;
-async function load(go,at=0){const s=cur(),k=++token,before=heard;resume=at;if(building&&s?.pace){target=s.pace;drawPace()}heard=s?.pace?s.pace*rate():0;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
+async function load(go,at=0){const s=cur(),k=++token,before=heard;resume=at;if(building&&s?.pace){target=s.pace;drawPace()}heard=s?.pace?s.pace*rate()*steps(s):0;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
  if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;watch(s);const from=before/(s.pace||1);if(go&&building&&from>.88&&from<1.14)setRate(6000,from);else setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
  if(urls.has(s.id))set(urls.get(s.id));else try{set(await url(s))}catch{if(k===token)toast(s.pace?'Could not get that pacer track. Check your connection':'That song could not be opened')}
  const n=byId(queue[pos+1]);if(n)url(n).catch(()=>{})}
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function playFrom(ids,id){building=false;base=[...ids];if(shuffle){queue=[id,...mix(ids.filter(x=>x!==id))];pos=0}else{queue=[...ids];pos=ids.indexOf(id)}load(true);render()}
 function step(d,auto){if(!queue.length)return;if(d<0&&audio.currentTime>4){audio.currentTime=0;return}
+ // a song bent this far has had its turn; don't come back round to it
+ const s=cur();if(d>0&&s?.pace&&bent===token&&!near1(s)&&queue.length>1){base=base.filter(x=>x!==s.id);queue.splice(pos,1);pos--}
  let n=pos+d;if(n>=queue.length){if(repeat==='off'&&auto){pos=0;load(false);render();return}n=0}if(n<0)n=queue.length-1;pos=n;load(auto||!audio.paused||d!==0);render()}
 function toggle(){if(!cur()){const v=shown();if(v.length)playFrom(v.map(s=>s.id),v[0].id);return}if(!audio.src){load(true);return}if(audio.paused)start();else{talk=false;audio.pause()}}
 audio.onended=()=>{if(repeat==='one'){audio.currentTime=0;start()}else step(1,true)};
@@ -236,7 +242,7 @@ $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];modes();pre
 function modes(){$('shuf').ariaPressed=shuffle;$('rep').ariaPressed=repeat!=='off';$('rep').innerHTML=ico(I.rep+(repeat==='one'?I.one:''));$('rep').ariaLabel={off:'Repeat off',all:'Repeat all',one:'Repeat this song'}[repeat]}
 // ---------- the runner: his feet land on the beat of the song, and each song has its own place ----------
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:680px)');let raf=0,seen='',ct=0,ctAt=0;
-function beatNow(){const s=cur(),t=audio.currentTime||0,n=performance.now();if(t!==ct){ct=t;ctAt=n}const x=audio.paused?t:t+Math.min(.3,(n-ctAt)/1000)*audio.playbackRate;return x*(s?.pace||target)/60}
+function beatNow(){const s=cur(),t=audio.currentTime||0,n=performance.now();if(t!==ct){ct=t;ctAt=n}const x=audio.paused?t:t+Math.min(.3,(n-ctAt)/1000)*audio.playbackRate;return x*(s?.pace?s.pace*steps(s):target)/60}
 function paint(){raf=0;if(document.hidden||!$('runner').hidden)return;const tab=document.body.dataset.tab,s=cur(),go=!audio.paused&&audio.readyState>1,b=beatNow(),place=s?hash(s.id)%3:0,step=calm.matches?0:Math.floor(b*13),key=[tab,step,go,place,innerWidth,innerHeight].join();
  if(key!==seen){seen=key;for(const[id,on,size]of[['pscene',tab==='pace',1],['dscene',tab==='play'||wide.matches,2]]){const c=$(id);if(!on||!c?.clientWidth)continue;const k=id==='pscene'?3:Math.max(2,Math.round(c.clientWidth/120)),w=Math.round(c.clientWidth/k),h=id==='pscene'?Math.round(c.clientHeight/k):Math.round(w*.72);if(c.width!==w||c.height!==h){c.width=w;c.height=h}Arcade.draw(c.getContext('2d'),w,h,calm.matches?0:b,{place,sky:[2,1,0][place],run:go,size:size>1?w/76:1})}}
  if(!audio.paused&&!calm.matches&&$('dscene'))raf=requestAnimationFrame(paint)}
@@ -330,7 +336,8 @@ async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.
 // what plays after this song, picked for the new pace
 function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
 function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
- if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
+ // only a song that has not really started is swapped for a closer one
+ if(!waiting&&(near1(s)||!audio.paused||(resume||audio.currentTime)>1)){swapN++;bent=token;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();const nx=byId(queue[(pos+1)%queue.length]);if(was||!queue.some(i=>byId(i)?.pace===near(target))||nx?.pace&&!near1(nx))swapT=setTimeout(lineUp,500);return}
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
 function hold(id,f){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;f();t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)f();held=false}}
@@ -342,7 +349,7 @@ $('vibes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k===v
 for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,()=>setTarget(target-1));hold(b,()=>setTarget(target+1))}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused){talk=false;audio.pause()}else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
 $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pace</h2><p>Jog on the spot and tap once for every footstep, left and right. Your steps a minute can match another runner’s even when your speeds are different.</p><button id="tap">Tap</button><p class="empty" id="tapr" role="status">Tap at least 8 times</p><div class="row"><button class="btn alt" id="tapx">Cancel</button><button class="btn" id="tapok" disabled>Use this pace</button></div>';
  const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<SLOW?'. The slowest pacer is '+SLOW:v>FAST?'. The fastest pacer is '+FAST:'');$('tapok').disabled=false}};
- $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();playPace(Math.max(SLOW,Math.min(FAST,v)))};dlg.showModal()};
+ $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();if(cur()?.pace&&!audio.paused)setTarget(v);else playPace(Math.max(SLOW,Math.min(FAST,v)))};dlg.showModal()};
 let savingPace=false;
 $('psave').onclick=async()=>{if(savingPace)return;savingPace=true;const b=$('psave'),P=pool(),name=VIBES[vibe][0];b.disabled=true;try{navigator.storage?.persist?.()}catch{}let bad=0;for(const[i,s]of P.entries()){$('psl').textContent=`Saving ${i+1} of ${P.length}`;try{await pacerBlob(s)}catch{bad++}}savingPace=false;await savedPace();toast(bad?bad+' tracks could not be saved. Try again':name+' is saved for offline')};
 async function savedPace(){if(savingPace)return;const P=pool(),v=vibe;let n=0;if(idb)for(const s of P)if(await tx('files','readonly',o=>o.count('pace-'+s.file)).catch(()=>0))n++;if(v!==vibe||savingPace)return;const b=$('psave'),all=n===P.length;b.disabled=all||!idb;$('psl').textContent=all?'Saved offline':n?`Save ${P.length-n} more`:`Save, ${VIBES[vibe][2]} MB`}
@@ -515,5 +522,5 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
  const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=SLOW&&p.target<=FAST)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
- drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();best();ready=true;document.fonts?.ready.then(animate);modes();render();await load(false,byId(id)?p.time:0);})();
+ drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();best();ready=true;document.fonts?.ready.then(animate);modes();render();if(p.bent)bent=token+1;await load(false,byId(id)?p.time:0);})();
 }
