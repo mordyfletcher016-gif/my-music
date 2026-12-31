@@ -59,7 +59,7 @@ ul{list-style:none;margin:0;padding:0}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ic[aria-pressed=true]{color:var(--hot)}.like[aria-pressed=true] svg{fill:currentColor}
 .sec{font:400 20px/1.2 "Dela Gothic One",Figtree,sans-serif;padding:18px 4px 6px!important}.plus{color:var(--hot)}.credit{font-size:14px;color:var(--dim)}dialog a.item{color:inherit}#pace{margin:0 auto 14px;max-width:560px;text-align:center}
-#pace p{margin:0 0 10px}#vibes{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 22px;padding:4px 16px;scrollbar-width:none}#vibes button{flex:none;min-height:54px;padding:6px 16px;border-radius:18px;background:var(--soft);text-align:start}#pace #vibes small{display:block;margin:0;font-size:13px}#vibes b{display:block;line-height:1.2}#vibes [aria-pressed=true]{background:#ff4a1c;color:#210d22}#pace #vibes [aria-pressed=true] small{color:inherit}#pnum{display:block;font:400 clamp(72px,24vw,112px)/1 "Dela Gothic One",Figtree,sans-serif}.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}.step button{width:56px;height:56px;border-radius:50%;background:var(--soft);font-size:30px;font-weight:700}
+#pace p{margin:0 0 10px}#vibes{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 22px;padding:4px 16px;scrollbar-width:none}#vibes button{flex:none;min-height:54px;padding:6px 16px;border-radius:18px;background:var(--soft);text-align:start}#pace #vibes small{display:block;margin:0;font-size:13px}#vibes b{display:block;line-height:1.2}#vibes [aria-pressed=true]{background:#ff4a1c;color:#210d22}#pace #vibes [aria-pressed=true] small{color:inherit}#duo{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}#duo>*{padding:4px 0}#pkm{border-inline-start:2px solid var(--soft)}#pkl{color:var(--dim)}#pace .step{gap:14px}#pnum,#pk{display:block;font:400 clamp(44px,13.5vw,68px)/1.15 "Dela Gothic One",Figtree,sans-serif}.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}.step button{width:56px;height:56px;border-radius:50%;background:var(--soft);font-size:30px;font-weight:700}
 #pace input{width:100%;margin:8px 0}#pace input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff4a1c var(--p,0%),var(--soft) 0)}#pace small{color:var(--dim)}#pl{font-weight:700;color:var(--dim)}#ptr{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:18px}#ptr .ic{width:56px;height:56px}#ptr .ic svg{width:28px;height:28px}#pgo{width:92px;height:92px;display:grid;place-items:center;border-radius:50%;background:#ff4a1c;color:#210d22}#ptr.solo .ic{visibility:hidden}#pgo:active{transform:scale(.96)}#pgo svg{width:42px;height:42px;fill:currentColor}#pace #psong{margin:12px 0 0;min-height:1.45em;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pact{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}#pact button{min-height:64px;padding:8px 2px;font-size:14px;font-weight:600;border-radius:16px}#pact button:active{background:var(--soft)}#pact svg{width:24px;height:24px;margin:0 auto 6px;fill:none;stroke:var(--hot);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#pact button:disabled{color:var(--dim)}#pace input{height:48px}#pace input::-webkit-slider-runnable-track{height:16px;border-radius:8px}#pace input::-webkit-slider-thumb{width:36px;height:36px;margin-top:-10px;border-width:4px}#pace input::-moz-range-track{height:16px;border-radius:8px}#pace input::-moz-range-thumb{width:28px;height:28px}.step button{touch-action:manipulation}
 #tap{display:block;width:100%;min-height:150px;border-radius:16px;background:#ff4a1c;color:#210d22;font:400 30px "Dela Gothic One",Figtree,sans-serif;touch-action:manipulation}
 .empty{padding:34px 10px;text-align:center;color:var(--dim);max-width:44ch;margin:auto}
@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 #vol{flex:none;width:110px}
 dialog{border:0;border-radius:16px;background:var(--panel);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:18px;max-height:80vh;overflow:auto}
 dialog::backdrop{background:#210d22b0}
-dialog h2{font:400 22px/1.15 "Dela Gothic One",Figtree,sans-serif;margin:0 0 12px;overflow-wrap:anywhere}
+#kv{font-size:28px;text-align:center}dialog h2{font:400 22px/1.15 "Dela Gothic One",Figtree,sans-serif;margin:0 0 12px;overflow-wrap:anywhere}
 dialog .item{display:block;width:100%;min-height:44px;text-align:start;padding:8px 12px;border-radius:8px;font-weight:600;overflow-wrap:anywhere}
 dialog .item:hover{background:var(--soft)}
 dialog label{display:block;font-weight:600;margin-bottom:10px}dialog input{width:100%;display:block}
@@ -90,7 +90,7 @@ body.drop::after{content:"Drop to add your music";position:fixed;inset:0;backgro
 #runner .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#runner .top label{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}#runner input{width:24px;height:24px;accent-color:#210d22}
 #clock{font:400 clamp(56px,20vw,130px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums;margin:auto 0 0}#rsong{font-size:20px;font-weight:700;margin:0 0 auto;overflow-wrap:anywhere}
 #runner .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}#runner .big button{min-height:clamp(72px,14vh,120px);border-radius:18px;background:#210d22;color:#fff;font-size:22px;font-weight:700}#runner #rplay{grid-column:1/3;background:#ffd23f;color:#210d22;font-size:28px}#runner .big .lite{background:#ff9fc6;color:#210d22}
-#rstep{gap:10px}#rstep button{background:#210d22;color:#fff}#rstep #rpace{width:100%;border-radius:18px;font-size:19px;background:#fff;color:#210d22}
+#rkm{min-height:60px}#rk{font:400 clamp(34px,11vw,56px)/1 "Dela Gothic One",Figtree,sans-serif}#rkl{font-size:18px;font-weight:700}#rstep{gap:10px}#rstep button{background:#210d22;color:#fff}#rstep #rpace{width:100%;border-radius:18px;font-size:19px;background:#fff;color:#210d22}
 #nav,#mini{display:none}
 #app{display:contents}
 /* Installed on an iPhone, the app starts one status bar short. A 100vh root makes iOS grow it to the full screen
@@ -134,11 +134,11 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <section id="lib" aria-label="Your library">
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
 <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
-<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div class="step"><button id="pm" aria-label="One step a minute slower">−</button><span><span id="pnum">160</span>steps a minute</span><button id="pp" aria-label="One step a minute faster">+</button></div>
-<input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
+<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="duo"><div><span id="pnum">160</span>steps a minute</div><button id="pkm"><span id="pk"></span><span id="pkl"></span></button></div>
+<div class="step"><button id="pm" aria-label="One step a minute slower">−</button><input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div><p id="pl" aria-live="polite"></p>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button></div><p id="psong"></p>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 14.</p>
+<p id="note">Songs you add stay on this device only. Your location is used only to show your pace during a run, and it never leaves this device. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app, played by computer-made instruments. The world styles are inspired by each tradition. Version 15.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -147,7 +147,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 </div>
 <section id="runner" aria-label="Run mode" hidden><div class="top"><button class="btn" id="rexit">Close</button><label id="wakel"><input type="checkbox" id="wake" checked>Keep screen on</label></div>
 <div id="clock" role="timer">0:00</div><p id="rsong"></p>
-<div class="step" id="rstep"><button id="rm" aria-label="One step a minute slower">−</button><button id="rpace" class="btn" title="Play pacer music">160 steps a minute</button><button id="rp" aria-label="One step a minute faster">+</button></div>
+<div class="step" id="rstep"><button id="rm" aria-label="One step a minute slower">−</button><button id="rpace" class="btn" title="Play pacer music">160 steps a minute</button><button id="rp" aria-label="One step a minute faster">+</button></div><button id="rkm"><span id="rk"></span> <span id="rkl"></span></button>
 <div class="big"><button id="rplay">Play</button><button id="rprev">Previous</button><button id="rnext">Next</button><button class="lite" id="rgo">Start run</button><button class="lite" id="rend">Reset</button></div></section>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script>
@@ -324,7 +324,7 @@ audio.onplaying=()=>{misses=0;clearTimeout(slow)};
 audio.onerror=()=>{if(!audio.getAttribute('src'))return;if(cur()?.remote&&!cur().offline)rescue();else toast('This browser cannot play that file')};
 audio.onplay=audio.onpause=()=>{const p=!audio.paused;document.body.classList.toggle('on',p);$('play').innerHTML=ico(p?I.pause:I.play);$('play').ariaLabel=$('disc').ariaLabel=p?'Pause':'Play';paceBtn();$('lamp').setAttribute('fill',p?'#ffd23f':'#6d4a66');tick();prefs();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
 let drag=false;const fill=(e,p)=>e.style.setProperty('--p',p+'%');
-function tick(){const s=cur(),d=audio.duration||s?.dur||0,t=audio.currentTime||0,f=d?Math.min(1,t/d):0;if(!drag){$('seek').value=f*1000;fill($('seek'),f*100);$('t0').textContent=fmt(t)}$('t1').textContent=fmt(d);$('rsong').textContent=s?s.title+(s.artist?', '+s.artist:''):'';$('rplay').textContent=audio.paused?'Play':'Pause';$('arm').style.transform=`rotate(${audio.paused&&!t?0:22.500+f*21}deg)`}
+function tick(){const s=cur(),d=audio.duration||s?.dur||0,t=audio.currentTime||0,f=d?Math.min(1,t/d):0;if(!drag){$('seek').value=f*1000;fill($('seek'),f*100);$('t0').textContent=fmt(t)}$('t1').textContent=fmt(d);$('rsong').textContent=s?s.title+(by(s)?', '+by(s):''):'';$('rplay').textContent=audio.paused?'Play':'Pause';$('arm').style.transform=`rotate(${audio.paused&&!t?0:22.500+f*21}deg)`}
 let last=0;audio.ontimeupdate=()=>{tick();lockScreen();if(Date.now()-last>4000){last=Date.now();prefs()}};audio.onloadedmetadata=audio.onseeked=tick;
 $('seek').oninput=e=>{drag=true;fill(e.target,e.target.value/10);$('t0').textContent=fmt((audio.duration||0)*e.target.value/1000)};
 $('seek').onchange=e=>{drag=false;if(audio.duration)audio.currentTime=audio.duration*e.target.value/1000;tick()};
@@ -402,10 +402,22 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
  catch{toast('Could not save that song')}finally{saving.delete(s.id);render()}}
 
 // ---------- pacer controls ----------
+// ---------- pace per km: worked out from steps and step length, or from GPS while a run is on ----------
+let stepLen=.9;try{const v=+localStorage.getItem('my-step');if(v>.4&&v<2)stepLen=v}catch{}
+let fixes=[],gps=null,kmT=0;
+const guess=()=>60000/(target*stepLen),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
+// average speed over the last 15 seconds; null when there is no fresh GPS
+function live(){const n=Date.now(),a=fixes.filter(f=>n-f.t<15000);if(gps===null||!a.length||n-a[a.length-1].t>10000)return null;const v=a.filter(f=>f.v>=0);if(v.length)return v.reduce((x,f)=>x+f.v,0)/v.length;const f=a[0],l=a[a.length-1];if(l.t-f.t<5000)return null;
+ const q=Math.PI/180,x=(l.x-f.x)*q*Math.cos((l.y+f.y)/2*q),y=(l.y-f.y)*q;return Math.hypot(x,y)*6371000/((l.t-f.t)/1000)}
+function drawKm(){const v=live(),on=v!==null,t=kmText(on?(v>.6?1000/v:0):guess());$('pk').textContent=$('rk').textContent=t;$('pkl').textContent=on?'per km, live':'per km, estimate';$('rkl').textContent=on?'/km live':'/km estimate'}
+function track(on){if(!on){if(gps!==null)navigator.geolocation.clearWatch(gps);gps=null;fixes=[];clearInterval(kmT);drawKm();return}
+ if(gps!==null||!navigator.geolocation)return;gps=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(c.accuracy>35)return;fixes.push({t:Date.now(),x:c.longitude,y:c.latitude,v:c.speed??-1});if(fixes.length>60)fixes.shift();drawKm()},e=>{if(e.code===1){track(false);toast('Location is off, so your pace per km is an estimate')}},{enableHighAccuracy:true,maximumAge:0});kmT=setInterval(drawKm,2000)}
+$('pkm').onclick=$('rkm').onclick=()=>{const v=live();let sec=Math.round((v>.6?1000/v:guess())/5)*5;dlg.innerHTML=`<h2>Set your pace</h2><p>When you run at ${target} steps a minute, how long does a kilometre take you? Copy it from your watch or running app.</p><div class="step"><button type="button" id="ka" aria-label="5 seconds faster">−</button><b id="kv" role="status"></b><button type="button" id="kb" aria-label="5 seconds slower">+</button></div><div class="row"><button class="btn alt" id="kx">Cancel</button><button class="btn" id="ks">Save</button></div>`;
+ const d=n=>{sec=Math.max(150,Math.min(900,sec+n));$('kv').textContent=fmt(sec)+' /km'};d(0);$('ka').onclick=()=>d(-5);$('kb').onclick=()=>d(5);$('kx').onclick=()=>dlg.close();$('ks').onclick=()=>{stepLen=60000/(target*sec);try{localStorage.setItem('my-step',stepLen)}catch{}dlg.close();drawKm();toast('Saved. The estimate now matches you')};dlg.showModal()};
 let swapT=0,swapN=0,waiting=false;
 const paceBtn=()=>{const s=cur(),on=!!s?.pace&&!audio.paused;$('pgo').innerHTML=ico(on?I.pause:I.play);$('pgo').ariaLabel=on?'Pause':'Play this pace';$('psong').textContent=s?.pace?s.title:'';$('pprev').disabled=$('pnext').disabled=!s?.pace;$('ptr').classList.toggle('solo',!s?.pace);document.body.classList.toggle('pacing',!!s?.pace)};
 $('pprev').innerHTML=ico(I.prev);$('pnext').innerHTML=ico(I.next);$('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
-function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute'}
+function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute';drawKm()}
 function startQueue(ids,build=false){building=build;base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
 async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;building=false;target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
  // the old song keeps playing until the new one is ready
@@ -414,7 +426,7 @@ async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.
 // what plays after this song, picked for the new pace
 function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
 function setTarget(n){n=Math.max(130,Math.min(195,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
- if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
+ if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);tick();lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
 function hold(id,d){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;setTarget(target+d);t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)setTarget(target+d);held=false}}
@@ -476,10 +488,10 @@ const ran=()=>R0.ms+(R0.on?Date.now()-R0.on:0),keep=()=>{try{localStorage.setIte
 function clock(){const t=Math.floor(ran()/1000),h=Math.floor(t/3600),p=n=>String(n).padStart(2,'0');$('clock').textContent=h?h+':'+p(Math.floor(t/60)%60)+':'+p(t%60):Math.floor(t/60)+':'+p(t%60);$('rgo').textContent=R0.on?'Pause run':t?'Resume run':'Start run';$('run').textContent=R0.on?'Run in progress':'Run mode'}
 async function awake(){const want=!$('runner').hidden&&$('wake').checked&&document.visibilityState==='visible';if(!want){lock?.release();lock=null;return}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch{}}
 if(!navigator.wakeLock)$('wakel').hidden=true;
-const openRun=o=>{$('runner').hidden=!o;document.documentElement.classList.toggle('running',o);document.body.style.overflow=o?'hidden':'';clearInterval(tickT);if(o){tickT=setInterval(clock,500);$('rexit').focus()}else document.activeElement?.blur();clock();tick();awake()};
+const openRun=o=>{$('runner').hidden=!o;document.documentElement.classList.toggle('running',o);document.body.style.overflow=o?'hidden':'';clearInterval(tickT);if(o){if(R0.on)track(true);tickT=setInterval(clock,500);$('rexit').focus()}else document.activeElement?.blur();clock();tick();awake()};
 $('run').onclick=()=>openRun(true);$('rexit').onclick=()=>openRun(false);$('wake').onchange=awake;document.addEventListener('visibilitychange',()=>{clock();awake()});
-$('rgo').onclick=()=>{if(R0.on)R0={on:0,ms:ran()};else{R0.on=Date.now();if(audio.paused)toggle()}keep();clock()};
-$('rend').onclick=()=>{const was=R0;if(!ran())return;R0={on:0,ms:0};keep();clock();toast('Timer reset',()=>{R0=was;keep();clock()})};
+$('rgo').onclick=()=>{if(R0.on){R0={on:0,ms:ran()};track(false)}else{R0.on=Date.now();track(true);if(audio.paused)toggle()}keep();clock()};
+$('rend').onclick=()=>{const was=R0;if(!ran())return;track(false);R0={on:0,ms:0};keep();clock();toast('Timer reset',()=>{R0=was;if(R0.on)track(true);keep();clock()})};
 $('rplay').onclick=toggle;$('rnext').onclick=()=>step(1);$('rprev').onclick=()=>step(-1);clock();
 
 // ---------- install and offline ----------
