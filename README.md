@@ -11,4 +11,6 @@ The tracks in `pacer/` are original. Their number is the steps per minute.
 
 The lock screen pictures in `art/` are drawn by `tools/make_scenes.js`.
 
+Pacer music is made by `tools/make_pacers.py` (original mix) and `tools/make_world.py` (styles).
+
 Fonts: Dela Gothic One and Figtree, SIL Open Font License.
