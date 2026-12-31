@@ -60,7 +60,7 @@ ul{list-style:none;margin:0;padding:0}
 .ic[aria-pressed=true]{color:var(--hot)}.like[aria-pressed=true] svg{fill:currentColor}
 .sec{font:400 20px/1.2 "Dela Gothic One",Figtree,sans-serif;padding:18px 4px 6px!important}.plus{color:var(--hot)}.credit{font-size:14px;color:var(--dim)}dialog a.item{color:inherit}#pace{background:var(--soft);border-radius:16px;padding:16px;margin:10px 0 4px;text-align:center}
 #pace p{margin:0 0 10px}#vibes{display:flex;gap:8px;overflow-x:auto;margin:-4px -16px 14px;padding:4px 16px 8px;scrollbar-width:none}#vibes button{flex:none;min-height:54px;padding:6px 16px;border-radius:14px;background:var(--panel);text-align:start}#pace #vibes small{display:block;margin:0;font-size:13px}#vibes b{display:block;line-height:1.2}#vibes [aria-pressed=true]{background:#ff4a1c;color:#210d22}#pace #vibes [aria-pressed=true] small{color:inherit}#pnum{display:block;font:400 clamp(52px,12vw,84px)/1 "Dela Gothic One",Figtree,sans-serif}.step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}.step button{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:28px;font-weight:700}
-#pace input{width:100%;margin:8px 0}#pace input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff4a1c var(--p,0%),#a98ba0 0)}#pace .row{justify-content:center}#pace small{display:block;font-size:14px;color:var(--dim);margin-top:12px;text-align:start}#pl{font-weight:700}
+#pace input{width:100%;margin:8px 0}#pace input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff4a1c var(--p,0%),#a98ba0 0)}#pace .row{justify-content:center}#pace small{display:block;font-size:14px;color:var(--dim);margin-top:12px;text-align:start}#pl{font-weight:700}#pgo{flex:1 0 100%;min-height:60px;font-size:20px}#pace input{height:48px}#pace input::-webkit-slider-runnable-track{height:16px;border-radius:8px}#pace input::-webkit-slider-thumb{width:36px;height:36px;margin-top:-10px;border-width:4px}#pace input::-moz-range-track{height:16px;border-radius:8px}#pace input::-moz-range-thumb{width:28px;height:28px}.step button{touch-action:manipulation}
 #tap{display:block;width:100%;min-height:150px;border-radius:16px;background:#ff4a1c;color:#210d22;font:400 30px "Dela Gothic One",Figtree,sans-serif;touch-action:manipulation}
 .empty{padding:34px 10px;text-align:center;color:var(--dim);max-width:44ch;margin:auto}
 #note{font-size:14px;color:var(--dim);margin:18px 0 0}
@@ -138,7 +138,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
 <div class="row"><button class="btn hot" id="pgo">Play this pace</button><button class="btn" id="pup">Build up, then ease</button><button class="btn" id="ptap">Find my pace</button><button class="btn" id="psave">Save for offline (43 MB)</button></div>
 <small>Every beat is one footstep, left or right. Two runners at the same steps a minute can be at very different speeds, because stride length differs, so pick what feels comfortable. The styles are original tunes inspired by each tradition, played by computer-made instruments.</small></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 10.</p>
+<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 11.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -291,24 +291,30 @@ const url=s=>{if(urls.has(s.id))return Promise.resolve(urls.get(s.id));if(!busy.
  const u=URL.createObjectURL(b);urls.set(s.id,u);const mine=[...urls.keys()].filter(k=>byId(k)?.demo==null&&k!==s.id&&k!==queue[pos]);if(mine.length>3){URL.revokeObjectURL(urls.get(mine[0]));urls.delete(mine[0])}return u}finally{busy.delete(s.id)}})());return busy.get(s.id)};
 async function pacerBlob(s){const f=await get('files','pace-'+s.file).catch(()=>null);if(f&&f.v===1)return new Blob([f.buf],{type:f.type});const x=await fetch('pacer/'+s.file+'.mp3');if(!x.ok)throw Error('missing');const buf=await x.arrayBuffer();if(idb)await put('files','pace-'+s.file,{buf,type:'audio/mpeg',v:1}).catch(()=>{});return new Blob([buf],{type:'audio/mpeg'})}
 // a pacer within 3 of the chosen number is nudged to match it exactly; the Speed control only affects other songs
-const rate=()=>{const s=cur();return s?.pace?(Math.abs(target-s.pace)<=(s.vibe==='mix'?3:8)?target/s.pace:1):speed};
-const setRate=()=>{audio.playbackRate=audio.defaultPlaybackRate=rate()};
-const prefs=()=>{if(!ready)return;try{localStorage.setItem('my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,vol:audio.volume,rate:speed,target,vibe,time:resume||audio.currentTime||0}))}catch{}};
+// a pacer song bends to your steps, pitch unchanged, as long as it is within this range; past it, another song fits better
+const fits=s=>{const r=target/s.pace;return r>=.88&&r<=1.14};
+const rate=()=>{const s=cur();return s?.pace?(fits(s)?target/s.pace:1):speed};
+const by=s=>s?.pace?(s.vibe==='mix'?'':VIBES[s.vibe][0]+', ')+Math.round(s.pace*rate())+' steps a minute':s?.artist||'';
+let building=false,peak=160,glide=0;
+function setRate(ms=0,from=audio.playbackRate){clearInterval(glide);const to=rate();audio.defaultPlaybackRate=to;if(!ms||Math.abs(to-from)<.002){audio.playbackRate=to;return}
+ const t=Date.now();audio.playbackRate=from;glide=setInterval(()=>{const k=Math.min(1,(Date.now()-t)/ms);audio.playbackRate=from+(to-from)*k;if(k===1)clearInterval(glide)},100)}
+const prefs=()=>{if(!ready)return;try{localStorage.setItem('my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,vol:audio.volume,rate:speed,target,vibe,building,peak,time:resume||audio.currentTime||0}))}catch{}};
 
 // ---------- playing ----------
 const start=()=>audio.play().catch(e=>{if(e.name==='NotAllowedError')toast('Ready. Press play to start')});
-async function load(go,at=0){const s=cur(),k=++token;resume=at;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
- if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
+let heard=0;
+async function load(go,at=0){const s=cur(),k=++token,before=heard;resume=at;if(building&&s?.pace){target=s.pace;drawPace()}heard=s?.pace?s.pace*rate():0;now();if(!s){audio.pause();audio.removeAttribute('src');audio.load();return}
+ if(!urls.has(s.id)||!go)audio.pause();const set=u=>{if(k!==token)return;audio.src=u;const from=before/(s.pace||1);if(go&&building&&from>.88&&from<1.14)setRate(6000,from);else setRate();if(at)audio.addEventListener('loadedmetadata',()=>{if(k===token){audio.currentTime=at;resume=0}},{once:true});if(go){start();s.plays=(s.plays||0)+1;s.last=Date.now();saveSong(s)}prefs()};
  if(urls.has(s.id))set(urls.get(s.id));else try{set(await url(s))}catch{if(k===token)toast(s.pace?'Could not get that pacer track. Check your connection':'That song could not be opened')}
  const n=byId(queue[pos+1]);if(n)url(n).catch(()=>{})}
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function playFrom(ids,id){base=[...ids];if(shuffle){queue=[id,...mix(ids.filter(x=>x!==id))];pos=0}else{queue=[...ids];pos=ids.indexOf(id)}load(true);render()}
+function playFrom(ids,id){building=false;base=[...ids];if(shuffle){queue=[id,...mix(ids.filter(x=>x!==id))];pos=0}else{queue=[...ids];pos=ids.indexOf(id)}load(true);render()}
 function step(d,auto){if(!queue.length)return;if(d<0&&audio.currentTime>4){audio.currentTime=0;return}
  let n=pos+d;if(n>=queue.length){if(repeat==='off'&&auto){pos=0;load(false);render();return}n=0}if(n<0)n=queue.length-1;pos=n;load(auto||!audio.paused||d!==0);render()}
 function toggle(){if(!cur()){const v=shown();if(v.length)playFrom(v.map(s=>s.id),v[0].id);return}if(!audio.src){load(true);return}audio.paused?start():audio.pause()}
 audio.onended=()=>{if(repeat==='one'){audio.currentTime=0;start()}else step(1,true)};
 audio.onerror=()=>{if(audio.getAttribute('src')){toast(cur()?.remote&&!cur().offline?'Could not stream that song. Check your connection or try another':'This browser cannot play that file')}};
-audio.onplay=audio.onpause=()=>{const p=!audio.paused;document.body.classList.toggle('on',p);$('play').innerHTML=ico(p?I.pause:I.play);$('play').ariaLabel=$('disc').ariaLabel=p?'Pause':'Play';$('lamp').setAttribute('fill',p?'#ffd23f':'#6d4a66');tick();prefs();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
+audio.onplay=audio.onpause=()=>{const p=!audio.paused;document.body.classList.toggle('on',p);$('play').innerHTML=ico(p?I.pause:I.play);$('play').ariaLabel=$('disc').ariaLabel=p?'Pause':'Play';paceBtn();$('lamp').setAttribute('fill',p?'#ffd23f':'#6d4a66');tick();prefs();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
 let drag=false;const fill=(e,p)=>e.style.setProperty('--p',p+'%');
 function tick(){const s=cur(),d=audio.duration||s?.dur||0,t=audio.currentTime||0,f=d?Math.min(1,t/d):0;if(!drag){$('seek').value=f*1000;fill($('seek'),f*100);$('t0').textContent=fmt(t)}$('t1').textContent=fmt(d);$('rsong').textContent=s?s.title+(s.artist?', '+s.artist:''):'';$('rplay').textContent=audio.paused?'Play':'Pause';$('arm').style.transform=`rotate(${audio.paused&&!t?0:22.500+f*21}deg)`}
 let last=0;audio.ontimeupdate=()=>{tick();lockScreen();if(Date.now()-last>4000){last=Date.now();prefs()}};audio.onloadedmetadata=audio.onseeked=tick;
@@ -317,7 +323,7 @@ $('seek').onchange=e=>{drag=false;if(audio.duration)audio.currentTime=audio.dura
 $('vol').oninput=e=>{audio.volume=e.target.value/100;fill(e.target,e.target.value);prefs()};
 const SPEEDS=[.75,1,1.25,1.5,2],drawSpeed=()=>{$('speed').innerHTML=SPEEDS.map(v=>`<button data-s="${v}" aria-pressed="${v===speed}">${v}×</button>`).join('')};
 $('speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;for(const x of $('speed').children)x.ariaPressed=x===b;setRate();prefs()};
-$('km').onclick=()=>setTarget(target-1);$('kp').onclick=()=>setTarget(target+1);$('disc').onclick=toggle;
+$('disc').onclick=toggle;
 $('play').onclick=toggle;$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('shuf').onclick=()=>{shuffle=!shuffle;const id=queue[pos];if(id){if(shuffle){queue=[id,...mix(queue.filter(x=>x!==id))];pos=0}else{queue=base.filter(byId);if(!queue.includes(id))queue.unshift(id);pos=queue.indexOf(id)}}modes();render();prefs()};
 $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];modes();prefs()};
@@ -325,9 +331,9 @@ function modes(){$('shuf').ariaPressed=shuffle;$('rep').ariaPressed=repeat!=='of
 // ---------- lock screen: real picture files, because iPhones ignore ones made in the page. A new one every 8 seconds of music ----------
 let shot='';
 function lockScreen(){const s=cur();if(!s||!('mediaSession'in navigator)||!window.MediaMetadata)return;
- const src=new URL(`art/${hash(s.id)%3}-${Math.floor((audio.currentTime||0)/8)%12}.jpg`,location.href).href,key=s.id+s.title+s.artist+src;if(key===shot)return;shot=key;
- navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'',album:s.album||'',artwork:[{src,sizes:'768x768',type:'image/jpeg'}]})}
-function now(){const s=cur();$('nt').textContent=s?s.title:'Pick a song';$('na').textContent=s?[s.artist,s.album].filter(Boolean).join(', '):'';$('mt').textContent=$('nt').textContent;$('ma').textContent=s?.artist||'';$('speed').hidden=!!s?.pace;$('kstep').hidden=!s?.pace;
+ const src=new URL(`art/${hash(s.id)%3}-${Math.floor((audio.currentTime||0)/8)%12}.jpg`,location.href).href,key=s.id+s.title+by(s)+src;if(key===shot)return;shot=key;
+ navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:by(s),album:s.album||'',artwork:[{src,sizes:'768x768',type:'image/jpeg'}]})}
+function now(){const s=cur();$('nt').textContent=s?s.title:'Pick a song';$('na').textContent=s?[by(s),s.album].filter(Boolean).join(', '):'';paceBtn();$('mt').textContent=$('nt').textContent;$('ma').textContent=by(s);$('speed').hidden=!!s?.pace;$('kstep').hidden=!s?.pace;
  $('label').innerHTML=s?(cover(s)?`<image href="${cover(s)}" x="156" y="156" width="128" height="128" preserveAspectRatio="xMidYMid slice"/>`:drawn(s,'x="156" y="156" width="128" height="128"')):'<circle cx="220" cy="220" r="64" fill="#ff9fc6"/>';
  lockScreen();tick()}
 if('mediaSession'in navigator)for(const[k,f]of Object.entries({play:()=>audio.paused&&toggle(),pause:()=>audio.pause(),nexttrack:()=>step(1),previoustrack:()=>step(-1),seekto:d=>{audio.currentTime=d.seekTime}}))try{navigator.mediaSession.setActionHandler(k,f)}catch{}
@@ -388,25 +394,34 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
  catch{toast('Could not save that song')}finally{saving.delete(s.id);render()}}
 
 // ---------- pacer controls ----------
-let swapT=0;
+let swapT=0,swapN=0,waiting=false;
+const paceBtn=()=>{$('pgo').textContent=cur()?.pace&&!audio.paused?'Pause':'Play this pace'};
 function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute'}
-function startQueue(ids){base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
-function playPace(n,first){clearTimeout(swapT);target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));startQueue(ids)}
-function setTarget(n){target=Math.max(130,Math.min(195,Math.round(n)));drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;if(near(target)===s.pace&&queue.every(i=>byId(i)?.pace===s.pace)){setRate();return}
- swapT=setTimeout(()=>{const go=!audio.paused;if(go)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},700)}
-function buildUp(){const P=pool(),steps=[...new Set(P.map(s=>s.pace))],gap=steps[1]-steps[0],down=gap===5?3:2,top=Math.max(steps[down===3?3:1],near(target)),used=new Set(),ids=[];
+function startQueue(ids,build=false){building=build;base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
+async function playPace(n,first){clearTimeout(swapT);const k=++swapN,was=cur()?.id;building=false;target=n;drawPace();const t=first?byId(first).pace:near(n),ids=pool().filter(s=>s.pace===t).map(s=>s.id);if(vibe==='world'&&!first)mix(ids);if(first)ids.sort((a,b)=>(b===first)-(a===first));
+ // the old song keeps playing until the new one is ready
+ if(!audio.paused&&!urls.has(ids[0])){waiting=true;toast('Getting '+byId(ids[0]).title);await url(byId(ids[0])).catch(()=>{});if(k!==swapN)return;waiting=false;if(audio.paused||cur()?.id!==was)return}
+ waiting=false;startQueue(ids)}
+// what plays after this song, picked for the new pace
+function lineUp(){const id=queue[pos],ids=pool().filter(s=>s.pace===near(target)&&s.id!==id).map(s=>s.id);if(vibe==='world')mix(ids);queue=[id,...ids];base=[...queue];pos=0;if(ids[0])url(byId(ids[0])).catch(()=>{});if(view==='next')render();prefs()}
+function setTarget(n){n=Math.max(130,Math.min(195,Math.round(n)));if(n===target)return;target=n;drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;const was=building;building=false;
+ if(fits(s)&&!waiting){swapN++;setRate(audio.paused?0:700);heard=target;$('na').textContent=$('ma').textContent=by(s);lockScreen();if(was||!queue.some(i=>byId(i)?.pace===near(target)))swapT=setTimeout(lineUp,500);return}
+ swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
+// one tap is one step; holding keeps going
+function hold(id,d){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;setTarget(target+d);t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)setTarget(target+d);held=false}}
+function buildUp(){const P=pool(),steps=[...new Set(P.map(s=>s.pace))],gap=steps[1]-steps[0],down=gap===5?3:2,top=Math.max(steps[down===3?3:1],near(building?peak:target)),used=new Set(),ids=[];
  const up=steps.filter(n=>n<=top&&n>=top-gap*down);for(const n of[...up,...[...up].reverse()]){const c=P.filter(s=>s.pace===n),free=c.filter(s=>!used.has(s.id)),s=free.length?free[vibe==='world'?Math.floor(Math.random()*free.length):0]:PACERS.find(x=>x.id===c[0].id+'~2');used.add(s.id);ids.push(s.id)}
- clearTimeout(swapT);target=top;drawPace();startQueue(ids);toast('About '+Math.round(ids.reduce((t,i)=>t+byId(i).dur,0)/60)+' minutes: up to '+top+', then back down')}
+ clearTimeout(swapT);swapN++;waiting=false;peak=top;startQueue(ids,true);toast('About '+Math.round(ids.reduce((t,i)=>t+byId(i).dur,0)/60)+' minutes: up to '+top+', then back down')}
 function drawVibes(){$('vibes').innerHTML=Object.entries(VIBES).map(([k,[n,w]])=>`<button data-k="${k}" aria-pressed="${k===vibe}"><b>${n}</b><small>${w}</small></button>`).join('')}
 $('vibes').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.k===vibe)return;vibe=b.dataset.k;for(const x of $('vibes').children)x.ariaPressed=x===b;b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});render();savedPace();prefs();if(cur()?.pace&&!audio.paused)playPace(target)};
-$('pm').onclick=()=>setTarget(target-1);$('pp').onclick=()=>setTarget(target+1);$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>playPace(target);$('pup').onclick=buildUp;
+for(const[a,b]of['pm pp','km kp','rm rp'].map(x=>x.split(' '))){hold(a,-1);hold(b,1)}$('pr').oninput=e=>setTarget(+e.target.value);$('pgo').onclick=()=>{const s=cur();if(s?.pace&&!audio.paused)audio.pause();else if(s?.pace&&audio.src&&fits(s)&&pool().some(x=>x.file===s.file))start();else playPace(target)};$('pup').onclick=buildUp;
 $('ptap').onclick=()=>{let t=[],v=0;audio.pause();dlg.innerHTML='<h2>Find my pace</h2><p>Jog on the spot and tap once for every footstep, left and right.</p><button id="tap">Tap</button><p class="empty" id="tapr" role="status">Tap at least 8 times</p><div class="row"><button class="btn alt" id="tapx">Cancel</button><button class="btn" id="tapok" disabled>Use this pace</button></div>';
  const hit=()=>{const n=performance.now();if(t.length&&n-t.at(-1)>1500)t=[];t.push(n);t=t.slice(-17);$('tap').textContent=t.length<8?'Keep tapping':'Tap';if(t.length>=8){v=Math.round(6e4*(t.length-1)/(t.at(-1)-t[0]));$('tapr').textContent=v+' steps a minute'+(v<130?'. The slowest pacer is 130':v>195?'. The fastest pacer is 195':'');$('tapok').disabled=false}};
  $('tap').onpointerdown=hit;$('tap').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};$('tapx').onclick=()=>dlg.close();$('tapok').onclick=()=>{dlg.close();playPace(Math.max(130,Math.min(195,v)))};dlg.showModal()};
 let savingPace=false;
 $('psave').onclick=async()=>{if(savingPace)return;savingPace=true;const b=$('psave'),P=pool(),name=VIBES[vibe][0];b.disabled=true;try{navigator.storage?.persist?.()}catch{}let bad=0;for(const[i,s]of P.entries()){b.textContent=`Saving ${i+1} of ${P.length}`;try{await pacerBlob(s)}catch{bad++}}savingPace=false;await savedPace();toast(bad?bad+' tracks could not be saved. Try again':name+' is saved for offline')};
 async function savedPace(){if(savingPace)return;const P=pool(),v=vibe;let n=0;if(idb)for(const s of P)if(await tx('files','readonly',o=>o.count('pace-'+s.file)).catch(()=>0))n++;if(v!==vibe||savingPace)return;const b=$('psave'),all=n===P.length;b.disabled=all||!idb;b.textContent=all?'Saved for offline':n?`Save the other ${P.length-n} for offline`:`Save for offline (${VIBES[vibe][2]} MB)`}
-$('rm').onclick=()=>setTarget(target-1);$('rp').onclick=()=>setTarget(target+1);$('rpace').onclick=()=>playPace(target);
+$('rpace').onclick=()=>{const s=cur();if(!(s?.pace&&!audio.paused))playPace(target)};
 
 // ---------- dialogs ----------
 const dlg=$('dlg');dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
@@ -477,7 +492,7 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
  if(!idb)$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view='pace';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';shuffle=!!p.shuffle;repeat=p.repeat||'all';
  audio.volume=p.vol??.8;$('vol').value=audio.volume*100;fill($('vol'),audio.volume*100);if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
- const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=130&&p.target<=195)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
+ const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(p.target>=130&&p.target<=195)target=p.target;if(VIBES[p.vibe])vibe=p.vibe;building=!!p.building;peak=p.peak||160;if(pos<0&&!queue.length){queue=pool().filter(s=>s.pace===near(target)).map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
  drawVibes();$('vibes').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});drawPace();savedPace();ready=true;modes();render();await load(false,byId(id)?p.time:0);})();
 }
 </script></body></html>
