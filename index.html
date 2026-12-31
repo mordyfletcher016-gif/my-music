@@ -27,8 +27,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #deck svg.tt{width:min(100%,520px,58vh);height:auto;margin:auto}
 #deck h1{font:400 clamp(28px,4.4vw,44px)/1.05 "Dela Gothic One",Figtree,sans-serif;margin:14px auto 0;padding-bottom:.2em;max-width:16em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #deck p{margin:0;font-weight:600}
-.knobs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px}
-.knobs label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;height:44px}
+.seg{display:flex;max-width:380px;height:56px;margin:18px auto 0;padding:4px;border-radius:28px;background:light-dark(#ffffff8c,#0000004d)}
+.seg button{flex:1;border-radius:24px;font-weight:700;font-size:16px;transition:background .15s}.seg button:active{background:light-dark(#fff,#ffffff26)}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg span{flex:3;align-self:center;font-weight:700}#kstep button{font-size:26px}
+#disc{display:block;width:100%;border-radius:24px;transition:transform .12s}#disc:active{transform:scale(.98)}
 select,input[type=text],input[type=search]{height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);padding:0 10px;font-size:16px}
 #spin{transform-box:view-box;transform-origin:220px 220px;animation:spin 1.8s linear infinite;animation-play-state:paused}
 .on #spin{animation-play-state:running}
@@ -113,7 +115,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <div id="inst" hidden><p id="itext"></p><button class="btn" id="ibtn" hidden>Install</button><button class="btn alt" id="iclose">Not now</button></div>
 <main>
 <section id="deck" aria-label="Now playing"><div>
-<svg class="tt" viewBox="0 0 520 440" aria-hidden="true">
+<button id="disc" aria-label="Play"><svg class="tt" viewBox="0 0 520 440" aria-hidden="true">
 <defs><clipPath id="lab"><circle cx="220" cy="220" r="64"/></clipPath><linearGradient id="met" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9aebb"/></linearGradient></defs>
 <rect x="6" y="14" width="508" height="424" rx="26" fill="#a82505"/><rect x="6" y="4" width="508" height="422" rx="26" fill="#ff4a1c"/><rect x="10" y="7" width="500" height="6" rx="3" fill="#ff8a66"/>
 <circle cx="226" cy="228" r="194" fill="#c93208"/><circle cx="220" cy="220" r="194" fill="url(#met)"/><circle cx="220" cy="220" r="189" fill="#3a2a3c"/>
@@ -124,10 +126,10 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <g id="arm" style="transform-origin:455px 90px"><rect x="444" y="34" width="22" height="34" rx="5" fill="#8d7d90"/><rect x="450" y="60" width="10" height="258" rx="5" fill="url(#met)"/><rect x="444" y="306" width="22" height="38" rx="4" fill="#210d22"/><rect x="448" y="311" width="14" height="5" fill="#ff9fc6"/></g>
 <circle cx="455" cy="90" r="15" fill="url(#met)"/>
 <circle cx="455" cy="392" r="16" fill="#210d22"/><circle id="lamp" cx="455" cy="392" r="7" fill="#6d4a66"/>
-</svg>
+</svg></button>
 <h1 id="nt">Pick a song</h1><p id="na"></p>
-<div class="knobs"><label>Speed <select id="speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
-<label>Sleep timer <select id="sleep"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 hour</option></select></label><label>Live lock screen <select id="live"><option value="1">On</option><option value="0">Off</option></select></label></div>
+<div id="speed" class="seg" role="group" aria-label="Playback speed"></div>
+<div id="kstep" class="seg" role="group" aria-label="Pace" hidden><button id="km" aria-label="One step a minute slower">−</button><span id="kn"></span><button id="kp" aria-label="One step a minute faster">+</button></div>
 </div></section>
 <section id="lib" aria-label="Your library">
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
@@ -136,7 +138,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
 <div class="row"><button class="btn hot" id="pgo">Play this pace</button><button class="btn" id="pup">Build up, then ease</button><button class="btn" id="ptap">Find my pace</button><button class="btn" id="psave">Save for offline (43 MB)</button></div>
 <small>Every beat is one footstep, left or right. Two runners at the same steps a minute can be at very different speeds, because stride length differs, so pick what feels comfortable.</small></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 7.</p>
+<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 8.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -228,7 +230,7 @@ function tags(buf){const u=new Uint8Array(buf),o={};if(u[0]!==73||u[1]!==68||u[2
 const length=blob=>new Promise(r=>{const a=new Audio(),u=URL.createObjectURL(blob),end=v=>{clearTimeout(t);URL.revokeObjectURL(u);r(v)},t=setTimeout(()=>end(0),8000);a.preload='metadata';a.onloadedmetadata=()=>end(isFinite(a.duration)?a.duration:0);a.onerror=()=>end(-1);a.src=u});
 
 // ---------- state ----------
-let songs=[],lists=[],view='all',sort='added',query='',queue=[],base=[],pos=-1,shuffle=false,repeat='all',limit=200,ready=false,resume=0,token=0,sleepT=0;
+let songs=[],lists=[],view='all',sort='added',query='',queue=[],base=[],pos=-1,shuffle=false,repeat='all',limit=200,ready=false,resume=0,token=0,speed=1;
 const audio=new Audio();audio.preload='auto';
 const web=new Map(),byId=id=>songs.find(s=>s.id===id)||PACERS.find(s=>s.id===id)||web.get(id),cur=()=>byId(queue[pos]);
 const urls=new Map(),busy=new Map();
@@ -236,9 +238,9 @@ const url=s=>{if(urls.has(s.id))return Promise.resolve(urls.get(s.id));if(!busy.
  const u=URL.createObjectURL(b);urls.set(s.id,u);const mine=[...urls.keys()].filter(k=>byId(k)?.demo==null&&k!==s.id&&k!==queue[pos]);if(mine.length>3){URL.revokeObjectURL(urls.get(mine[0]));urls.delete(mine[0])}return u}finally{busy.delete(s.id)}})());return busy.get(s.id)};
 async function pacerBlob(s){const f=await get('files',s.id).catch(()=>null);if(f&&f.v===1)return new Blob([f.buf],{type:f.type});const x=await fetch('pacer/'+s.file+'.mp3');if(!x.ok)throw Error('missing');const buf=await x.arrayBuffer();if(idb)await put('files',s.id,{buf,type:'audio/mpeg',v:1}).catch(()=>{});return new Blob([buf],{type:'audio/mpeg'})}
 // a pacer within 3 of the chosen number is nudged to match it exactly; the Speed control only affects other songs
-const rate=()=>{const s=cur();return s?.pace?(Math.abs(target-s.pace)<=3?target/s.pace:1):+$('speed').value};
+const rate=()=>{const s=cur();return s?.pace?(Math.abs(target-s.pace)<=3?target/s.pace:1):speed};
 const setRate=()=>{audio.playbackRate=audio.defaultPlaybackRate=rate()};
-const prefs=()=>{if(!ready)return;try{localStorage.setItem('my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,vol:audio.volume,rate:+$('speed').value,target,live,time:resume||audio.currentTime||0}))}catch{}};
+const prefs=()=>{if(!ready)return;try{localStorage.setItem('my-music',JSON.stringify({view,sort,query,queue,base,pos,shuffle,repeat,vol:audio.volume,rate:speed,target,time:resume||audio.currentTime||0}))}catch{}};
 
 // ---------- playing ----------
 const start=()=>audio.play().catch(e=>{if(e.name==='NotAllowedError')toast('Ready. Press play to start')});
@@ -253,26 +255,26 @@ function step(d,auto){if(!queue.length)return;if(d<0&&audio.currentTime>4){audio
 function toggle(){if(!cur()){const v=shown();if(v.length)playFrom(v.map(s=>s.id),v[0].id);return}if(!audio.src){load(true);return}audio.paused?start():audio.pause()}
 audio.onended=()=>{if(repeat==='one'){audio.currentTime=0;start()}else step(1,true)};
 audio.onerror=()=>{if(audio.getAttribute('src')){toast(cur()?.remote&&!cur().offline?'Could not stream that song. Check your connection or try another':'This browser cannot play that file')}};
-audio.onplay=audio.onpause=()=>{const p=!audio.paused;document.body.classList.toggle('on',p);$('play').innerHTML=ico(p?I.pause:I.play);$('play').ariaLabel=p?'Pause':'Play';$('lamp').setAttribute('fill',p?'#ffd23f':'#6d4a66');tick();prefs();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
+audio.onplay=audio.onpause=()=>{const p=!audio.paused;document.body.classList.toggle('on',p);$('play').innerHTML=ico(p?I.pause:I.play);$('play').ariaLabel=$('disc').ariaLabel=p?'Pause':'Play';$('lamp').setAttribute('fill',p?'#ffd23f':'#6d4a66');tick();prefs();if('mediaSession'in navigator)navigator.mediaSession.playbackState=p?'playing':'paused'};
 let drag=false;const fill=(e,p)=>e.style.setProperty('--p',p+'%');
 function tick(){const s=cur(),d=audio.duration||s?.dur||0,t=audio.currentTime||0,f=d?Math.min(1,t/d):0;if(!drag){$('seek').value=f*1000;fill($('seek'),f*100);$('t0').textContent=fmt(t)}$('t1').textContent=fmt(d);$('rsong').textContent=s?s.title+(s.artist?', '+s.artist:''):'';$('rplay').textContent=audio.paused?'Play':'Pause';$('arm').style.transform=`rotate(${audio.paused&&!t?0:22.500+f*21}deg)`}
 let last=0;audio.ontimeupdate=()=>{tick();lockScreen();if(Date.now()-last>4000){last=Date.now();prefs()}};audio.onloadedmetadata=audio.onseeked=tick;
 $('seek').oninput=e=>{drag=true;fill(e.target,e.target.value/10);$('t0').textContent=fmt((audio.duration||0)*e.target.value/1000)};
 $('seek').onchange=e=>{drag=false;if(audio.duration)audio.currentTime=audio.duration*e.target.value/1000;tick()};
 $('vol').oninput=e=>{audio.volume=e.target.value/100;fill(e.target,e.target.value);prefs()};
-$('speed').onchange=()=>{setRate();prefs();if(cur()?.pace)toast('Pacer music uses steps a minute instead')};
-$('sleep').onchange=e=>{clearTimeout(sleepT);const m=+e.target.value;if(m){sleepT=setTimeout(()=>{audio.pause();$('sleep').value='0'},m*6e4);toast('Music stops in '+(m===60?'1 hour':m+' minutes'))}};
-$('live').onchange=e=>{live=e.target.value==='1';lockScreen();prefs()};
+const SPEEDS=[.75,1,1.25,1.5,2],drawSpeed=()=>{$('speed').innerHTML=SPEEDS.map(v=>`<button data-s="${v}" aria-pressed="${v===speed}">${v}×</button>`).join('')};
+$('speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;for(const x of $('speed').children)x.ariaPressed=x===b;setRate();prefs()};
+$('km').onclick=()=>setTarget(target-1);$('kp').onclick=()=>setTarget(target+1);$('disc').onclick=toggle;
 $('play').onclick=toggle;$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 $('shuf').onclick=()=>{shuffle=!shuffle;const id=queue[pos];if(id){if(shuffle){queue=[id,...mix(queue.filter(x=>x!==id))];pos=0}else{queue=base.filter(byId);if(!queue.includes(id))queue.unshift(id);pos=queue.indexOf(id)}}modes();render();prefs()};
 $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];modes();prefs()};
 function modes(){$('shuf').ariaPressed=shuffle;$('rep').ariaPressed=repeat!=='off';$('rep').innerHTML=ico(I.rep+(repeat==='one'?I.one:''));$('rep').ariaLabel={off:'Repeat off',all:'Repeat all',one:'Repeat this song'}[repeat]}
 // ---------- lock screen: real picture files, because iPhones ignore ones made in the page. A new one every 8 seconds of music ----------
-let live=true,shot='';
+let shot='';
 function lockScreen(){const s=cur();if(!s||!('mediaSession'in navigator)||!window.MediaMetadata)return;
- const src=live?new URL(`art/${hash(s.id)%3}-${Math.floor((audio.currentTime||0)/8)%12}.jpg`,location.href).href:cover(s)||new URL('icon-512.png',location.href).href,key=s.id+s.title+s.artist+src;if(key===shot)return;shot=key;
- navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'',album:s.album||'',artwork:[{src,...(live?{sizes:'768x768',type:'image/jpeg'}:{})}]})}
-function now(){const s=cur();$('nt').textContent=s?s.title:'Pick a song';$('na').textContent=s?[s.artist,s.album].filter(Boolean).join(', '):'';$('mt').textContent=$('nt').textContent;$('ma').textContent=s?.artist||'';
+ const src=new URL(`art/${hash(s.id)%3}-${Math.floor((audio.currentTime||0)/8)%12}.jpg`,location.href).href,key=s.id+s.title+s.artist+src;if(key===shot)return;shot=key;
+ navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:s.artist||'',album:s.album||'',artwork:[{src,sizes:'768x768',type:'image/jpeg'}]})}
+function now(){const s=cur();$('nt').textContent=s?s.title:'Pick a song';$('na').textContent=s?[s.artist,s.album].filter(Boolean).join(', '):'';$('mt').textContent=$('nt').textContent;$('ma').textContent=s?.artist||'';$('speed').hidden=!!s?.pace;$('kstep').hidden=!s?.pace;
  $('label').innerHTML=s?(cover(s)?`<image href="${cover(s)}" x="156" y="156" width="128" height="128" preserveAspectRatio="xMidYMid slice"/>`:drawn(s,'x="156" y="156" width="128" height="128"')):'<circle cx="220" cy="220" r="64" fill="#ff9fc6"/>';
  lockScreen();tick()}
 if('mediaSession'in navigator)for(const[k,f]of Object.entries({play:()=>audio.paused&&toggle(),pause:()=>audio.pause(),nexttrack:()=>step(1),previoustrack:()=>step(-1),seekto:d=>{audio.currentTime=d.seekTime}}))try{navigator.mediaSession.setActionHandler(k,f)}catch{}
@@ -334,7 +336,7 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
 
 // ---------- pacer controls ----------
 let swapT=0;
-function drawPace(){$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute'}
+function drawPace(){$('kn').textContent=target+' steps a minute';$('pnum').textContent=target;$('pr').value=target;fill($('pr'),(target-130)/65*100);$('pl').textContent=level(target);const r=$('rpace');if(r)r.textContent=target+' steps a minute'}
 function startQueue(ids){base=[...ids];queue=[...ids];pos=0;if(repeat==='off'){repeat='all';modes()}load(true);render()}
 function playPace(n,first){clearTimeout(swapT);target=n;drawPace();const ids=PACERS.filter(s=>s.pace===near(n)).map(s=>s.id);if(first)ids.sort((a,b)=>(b===first)-(a===first));startQueue(ids)}
 function setTarget(n){target=Math.max(130,Math.min(195,Math.round(n)));drawPace();prefs();const s=cur();clearTimeout(swapT);if(!s?.pace)return;if(near(target)===s.pace&&queue.every(i=>byId(i)?.pace===s.pace)){setRate();return}
@@ -416,8 +418,8 @@ if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!na
   if(!await get('kv','seeded')){songs.push(...TUNES.map((u,i)=>({id:'demo-'+i,demo:i,title:u.t,artist:'House Band',album:'',dur:u.dur,added:Date.now()-i})));for(const s of songs)await put('songs',s.id,s);await put('kv','seeded',1)}}catch{toast('Your saved library could not be read')}
  if(!idb)$('note').textContent='This browser is blocking storage, so songs you add will be gone when you close the page.';
  view=p.view||'all';if(view.startsWith('l-')&&!list())view='all';sort=['added','title','artist','plays'].includes(p.sort)?p.sort:'added';query=p.query||'';$('q').value=query;shuffle=!!p.shuffle;repeat=p.repeat||'all';
- audio.volume=p.vol??.8;$('vol').value=audio.volume*100;fill($('vol'),audio.volume*100);if(p.rate)$('speed').value=String(p.rate).replace(/^0/,'');
+ audio.volume=p.vol??.8;$('vol').value=audio.volume*100;fill($('vol'),audio.volume*100);if(SPEEDS.includes(p.rate))speed=p.rate;drawSpeed();
  const id=p.queue?.[p.pos];queue=(p.queue||[]).filter(byId);base=(p.base||[]).filter(byId);pos=queue.indexOf(id);if(pos<0&&!queue.length){queue=shown().map(s=>s.id);base=[...queue]}if(pos<0&&queue.length)pos=0;
- if(p.target>=130&&p.target<=195)target=p.target;drawPace();savedPace();live=p.live!==false;$('live').value=live?'1':'0';ready=true;modes();render();if(view==='world')findWorld();await load(false,byId(id)?p.time:0);})();
+ if(p.target>=130&&p.target<=195)target=p.target;drawPace();savedPace();ready=true;modes();render();if(view==='world')findWorld();await load(false,byId(id)?p.time:0);})();
 }
 </script></body></html>
