@@ -5,7 +5,7 @@ Plays your own audio files in the browser, installs to a phone's home screen and
 Host it with GitHub Pages: Settings, Pages, Deploy from a branch, `main`, `/ (root)`.
 Songs are stored on the phone and never uploaded. After changing any file, change `VERSION` in `sw.js`.
 
-Worldwide search uses the public Audius API and the Internet Archive.
+Three tabs: Run (pacer and live run), Music, My runs. Runs can be backed up to a file and restored from it.
 
 The tracks in `pacer/` are original. Their number is the steps per minute.
 
