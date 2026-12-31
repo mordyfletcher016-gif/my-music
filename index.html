@@ -130,7 +130,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
 <div class="row"><button class="btn hot" id="pgo">Play this pace</button><button class="btn" id="pup">Build up, then ease</button><button class="btn" id="ptap">Find my pace</button><button class="btn" id="psave">Save for offline (43 MB)</button></div>
 <small>Every beat is one footstep, left or right. Two runners at the same steps a minute can be at very different speeds, because stride length differs, so pick what feels comfortable.</small></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app.</p>
+<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 6.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
@@ -394,12 +394,14 @@ $('rplay').onclick=toggle;$('rnext').onclick=()=>step(1);$('rprev').onclick=()=>
 // ---------- install and offline ----------
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 // installed on an iPhone, the page can be reported shorter than the screen by the height of the clock area; fill the rest
-const fit=()=>{const d=screen.height-innerHeight,up=innerHeight>innerWidth;document.documentElement.style.setProperty('--gap',(standalone&&iOS&&up&&d>0&&d<=100?d:0)+'px')};fit();for(const x of['resize','orientationchange','pageshow'])addEventListener(x,fit);
+const probe=document.createElement('div');probe.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.append(probe);
+const fit=()=>{const up=matchMedia('(orientation:portrait)').matches,d=Math.round(Math.max(screen.height,screen.width)-probe.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--gap',(standalone&&iOS&&up&&d>0&&d<=110?d:0)+'px')};
+fit();for(const x of['resize','orientationchange','pageshow'])addEventListener(x,()=>{fit();setTimeout(fit,400)});setTimeout(fit,600);
 let hush=0,offer=null;try{hush=localStorage.getItem('no-install')}catch{}
 if(!standalone&&!hush&&iOS){$('itext').textContent='Install before adding songs: in Safari, tap Share, then Add to Home Screen. Then open the app from its icon and add your music there.';$('inst').hidden=false}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(hush)return;$('itext').textContent='Install the app to open it from your home screen, even with no signal.';$('ibtn').hidden=false;$('inst').hidden=false});
 $('ibtn').onclick=()=>{offer?.prompt();$('inst').hidden=true};$('iclose').onclick=()=>{$('inst').hidden=true;try{localStorage.setItem('no-install','1')}catch{}};addEventListener('appinstalled',()=>$('inst').hidden=true);
-if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!navigator.serviceWorker.controller;let fresh=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!first&&!fresh&&audio.paused&&!dlg.open&&$('runner').hidden){fresh=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>first&&toast('Ready to use offline')).catch(()=>toast('Offline mode could not be set up'))}
+if('serviceWorker'in navigator&&/^http/.test(location.protocol)){const first=!navigator.serviceWorker.controller;let fresh=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!first&&!fresh&&audio.paused&&!dlg.open&&$('runner').hidden){fresh=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(g=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')g.update().catch(()=>{})})}).then(()=>navigator.serviceWorker.ready).then(()=>first&&toast('Ready to use offline')).catch(()=>toast('Offline mode could not be set up'))}
 
 // ---------- boot ----------
 (async()=>{modes();idb=await openDB();let p={};try{p=JSON.parse(localStorage.getItem('my-music'))||{}}catch{}
