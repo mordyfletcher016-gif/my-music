@@ -288,7 +288,10 @@ async function grab(s){if(saving.has(s.id)||s.offline)return;const had=songs.inc
 // your own point: seconds per km at so many steps a minute. The dial bends from 15:00 at the slow end, through it, to 1:00 at the fast end
 let mine={n:165,sec:404};try{const v=JSON.parse(localStorage.getItem(KEY+'my-pace')),old=+localStorage.getItem(KEY+'my-step');if(v?.n>0&&v.sec>=60)mine=v;else if(old>.4&&old<2)mine={n:165,sec:60000/(165*old)}}catch{}
 let fixes=[],gps=null,kmT=0;
-const guess=()=>target===mine.n?mine.sec:target<mine.n?mine.sec*(900/mine.sec)**((mine.n-target)/(mine.n-SLOW)):mine.sec*(60/mine.sec)**((target-mine.n)/(FAST-mine.n)),kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
+const paceAt=n=>n===mine.n?mine.sec:n<mine.n?mine.sec*(900/mine.sec)**((mine.n-n)/(mine.n-SLOW)):mine.sec*(60/mine.sec)**((n-mine.n)/(FAST-mine.n)),guess=()=>paceAt(target);
+// the steps a minute that come closest to a pace
+const stepsAt=sec=>{let b=SLOW;for(let n=SLOW;n<=FAST;n++)if(Math.abs(paceAt(n)-sec)<Math.abs(paceAt(b)-sec))b=n;return b};
+const kmText=x=>x>0&&x<1200?fmt(Math.round(x)):'–:––';
 // average speed over the last 15 seconds; null when there is no fresh GPS
 function live(){const n=Date.now(),a=fixes.filter(f=>n-f.t<15000);if(gps===null||!a.length||n-a[a.length-1].t>10000)return null;const v=a.filter(f=>f.v>=0);if(v.length)return v.reduce((x,f)=>x+f.v,0)/v.length;const f=a[0],l=a[a.length-1];if(l.t-f.t<5000)return null;
  const q=Math.PI/180,x=(l.x-f.x)*q*Math.cos((l.y+f.y)/2*q),y=(l.y-f.y)*q;return Math.hypot(x,y)*6371000/((l.t-f.t)/1000)}
@@ -340,25 +343,27 @@ function setTarget(n){n=Math.max(SLOW,Math.min(FAST,Math.round(n)));if(n===targe
  swapT=setTimeout(()=>{if(!audio.paused)playPace(target);else{queue=pool().filter(x=>x.pace===near(target)).map(x=>x.id);base=[...queue];pos=0;load(false);render()}},400)}
 // one tap is one step; holding keeps going
 function hold(id,f){const b=$(id);let t=0,held=false;const stop=()=>{clearTimeout(t);t=0},go=()=>{held=true;f();t=setTimeout(go,90)};b.onpointerdown=()=>{held=false;stop();t=setTimeout(go,400)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onclick=()=>{if(!held)f();held=false}}
-// ---------- build up: speeds up in stages, then back down, on a clock that runs while music plays ----------
-let bu=null,buLast=null;try{const o=JSON.parse(localStorage.getItem(KEY+'my-build'))||{};buLast=o.last||null;if(o.bu&&Date.now()-o.seen<3*36e5)bu={...o.bu,on:0}}catch{}
+// ---------- build up: speeds up in stages, then back down, on a clock that runs while music plays.
+// Set in seconds per km (p); s holds the matching steps a minute ----------
+let bu=null,buLast=null;try{const o=JSON.parse(localStorage.getItem(KEY+'my-build'))||{};buLast=o.last?.fast?o.last:null;if(o.bu?.p&&Date.now()-o.seen<3*36e5)bu={...o.bu,on:0}}catch{}
 const buRan=()=>bu.ms+(bu.on?Date.now()-bu.on:0),keepBuild=()=>{try{localStorage.setItem(KEY+'my-build',JSON.stringify({last:buLast,bu:bu&&{...bu,ms:buRan(),on:0},seen:Date.now()}))}catch{}};
-const stages=v=>{const a=[];for(let x=v.from;x<v.top;x+=v.by)a.push(x);return[...a,v.top,...(v.down?a.reverse():[])]};
+const stages=v=>{const a=[];for(let x=v.start;x>v.fast;x-=v.diff)a.push(x);return[...a,v.fast,...(v.down?a.reverse():[])]};
 const buSpeed=n=>Math.max(SLOW,Math.min(FAST,bu.s[n]+bu.off));
-function buInfo(){const n=bu.n+1,left=fmt(Math.max(0,Math.ceil(bu.every*n-buRan()/1000)));if(n>=bu.s.length)return['Ends in',left];const x=buSpeed(n);return[(x<target?'Down':'Up')+' to '+x,left]}
+const buPace=n=>bu.off?Math.round(paceAt(buSpeed(n))/5)*5:bu.p[n];
+function buInfo(){const n=bu.n+1,left=fmt(Math.max(0,Math.ceil(bu.every*n-buRan()/1000)));if(n>=bu.s.length)return['Ends in',left];return[`${buSpeed(n)<target?'Down':'Up'} to ${fmt(buPace(n))} /km`,'in '+left]}
 function drawBuild(){$('bt').hidden=!bu;$('pbest').hidden=!!bu;if(!bu)return;const[a,b]=buInfo();if($('bt').firstChild.textContent!==a)$('bt').firstChild.textContent=a;$('bt').lastChild.textContent=b}
 function stopBuild(){if(!bu)return;bu=null;keepBuild();drawBuild();clock()}
 function buTick(){if(!bu)return;
  if(target!==buSpeed(bu.n))bu.off=target-bu.s[bu.n];// speed changed by hand: the rest of the build up moves with it
  const n=Math.floor(buRan()/1000/bu.every);if(n>=bu.s.length){stopBuild();say('Build up done.');toast('Build up done');return}
- if(n!==bu.n){const x=buSpeed(n),up=x>target;bu.n=n;setTarget(x);keepBuild();say(`${up?'Speeding up':'Slowing down'} to ${x}.`)}else if(Date.now()-(buTick.at||0)>5000){buTick.at=Date.now();keepBuild()}
+ if(n!==bu.n){const x=buSpeed(n),up=x>target;bu.n=n;setTarget(x);keepBuild();say(`${up?'Speeding up':'Slowing down'} to ${words(buPace(n))} a kilometre.`)}else if(Date.now()-(buTick.at||0)>5000){buTick.at=Date.now();keepBuild()}
  drawBuild();if(!$('runner').hidden)drawPlan()}
 audio.addEventListener('playing',()=>{if(bu&&!bu.on)bu.on=Date.now()});audio.addEventListener('pause',()=>{if(bu?.on){bu.ms=buRan();bu.on=0;keepBuild()}});audio.addEventListener('timeupdate',buTick);setInterval(buTick,500);
-function startBuild(v){buLast=v;if(plan.iv)setPlan({iv:null});if(cur()?.pace&&!audio.paused&&!waiting)setTarget(v.from);else playPace(v.from);bu={s:stages(v),every:v.every,off:0,n:0,ms:0,on:audio.paused?0:Date.now()};keepBuild();drawBuild();clock();toast(`Build up started at ${v.from}`)}
-function buildUp(){const t5=Math.round(target/5)*5,v={from:Math.max(SLOW,Math.min(210,t5-30)),top:Math.max(SLOW+30,t5),by:10,every:120,down:true,...buLast};
- const R={from:['Start at',x=>{v.from=Math.max(SLOW,Math.min(FAST-5,v.from+x*5));v.top=Math.max(v.top,v.from+5)},x=>x],top:['Go up to',x=>{v.top=Math.max(SLOW+5,Math.min(FAST,v.top+x*5));v.from=Math.min(v.from,v.top-5)},x=>x],by:['Change by',x=>{v.by=Math.max(5,Math.min(60,v.by+x*5))},x=>'+'+x],every:['Change every',x=>{const q=v.every+(x<0?-1:0)>=120?30:10;v.every=Math.max(10,Math.min(1200,v.every+x*q))},fmt]};
- dlg.innerHTML=`<h2>Build up</h2>${Object.entries(R).map(([k,x])=>setRow('b'+k,x[0])).join('')}${seg('bk',[['y','Up, then down'],['n','Only up']],'y')}<p class="credit" id="bi"></p><div class="row"><button class="btn alt" id="bx">${bu?'Close':'Cancel'}</button>${bu?'<button class="btn alt" id="bstop">Stop</button>':''}<button class="btn" id="bok">${bu?'Restart':'Start'}</button></div>`;
- const d=()=>{for(const k in R)$('b'+k+'v').textContent=R[k][2](v[k]);for(const b of $('bk').children)b.ariaPressed=(b.dataset.k==='y')===v.down;const a=stages(v),m=a.length*v.every/60;$('bi').textContent=`${a.length>9?a.slice(0,4).join(', ')+' … '+a.slice(-3).join(', '):a.join(', ')} steps a minute. ${m<1?'Under a minute':'About '+Math.round(m)+(Math.round(m)===1?' minute':' minutes')} in all.${plan.iv?' Intervals will be switched off.':''}`};
+function startBuild(v){buLast=v;const p=stages(v),s=p.map(stepsAt);if(plan.iv)setPlan({iv:null});if(cur()?.pace&&!audio.paused&&!waiting)setTarget(s[0]);else playPace(s[0]);bu={p,s,every:v.every,off:0,n:0,ms:0,on:audio.paused?0:Date.now()};keepBuild();drawBuild();clock();toast(`Build up started at ${fmt(p[0])} /km`)}
+function buildUp(){const f0=Math.max(60,Math.min(870,Math.round(guess()/15)*15)),v={fast:f0,start:Math.min(900,f0+90),diff:30,every:120,down:true,...buLast};
+ const R={start:['Start at',x=>{v.start=Math.max(75,Math.min(900,v.start+x*15));v.fast=Math.min(v.fast,v.start-15)},fmt],fast:['Speed up to',x=>{v.fast=Math.max(60,Math.min(885,v.fast+x*15));v.start=Math.max(v.start,v.fast+15)},fmt],diff:['Change by',x=>{v.diff=Math.max(15,Math.min(300,v.diff+x*15))},fmt],every:['Change every',x=>{const q=v.every+(x<0?-1:0)>=120?30:10;v.every=Math.max(10,Math.min(1200,v.every+x*q))},fmt]};
+ dlg.innerHTML=`<h2>Build up</h2><p class="credit">Pace in minutes per km</p>${Object.entries(R).map(([k,x])=>setRow('b'+k,x[0])).join('')}${seg('bk',[['y','Up, then down'],['n','Only up']],'y')}<p class="credit" id="bi"></p><div class="row"><button class="btn alt" id="bx">${bu?'Close':'Cancel'}</button>${bu?'<button class="btn alt" id="bstop">Stop</button>':''}<button class="btn" id="bok">${bu?'Restart':'Start'}</button></div>`;
+ const d=()=>{for(const k in R)$('b'+k+'v').textContent=R[k][2](v[k]);for(const b of $('bk').children)b.ariaPressed=(b.dataset.k==='y')===v.down;const a=stages(v).map(fmt),m=a.length*v.every/60;$('bi').textContent=`${a.length>9?a.slice(0,4).join(', ')+' … '+a.slice(-3).join(', '):a.join(', ')} per km. ${m<1?'Under a minute':'About '+Math.round(m)+(Math.round(m)===1?' minute':' minutes')} in all.${plan.iv?' Intervals will be switched off.':''}`};
  for(const k in R){hold('b'+k+'m',()=>{R[k][1](-1);d()});hold('b'+k+'p',()=>{R[k][1](1);d()})}
  $('bk').onclick=e=>{const b=e.target.closest('button');if(b){v.down=b.dataset.k==='y';d()}};$('bx').onclick=()=>dlg.close();if(bu)$('bstop').onclick=()=>{dlg.close();stopBuild()};$('bok').onclick=()=>{dlg.close();startBuild(v)};d();dlg.showModal()}
 function drawVibes(){$('vibes').innerHTML=Object.entries(VIBES).map(([k,[n,w]])=>`<button data-k="${k}" aria-pressed="${k===vibe}"><b>${n}</b><small>${w}</small></button>`).join('')}
@@ -450,7 +455,7 @@ function coach(){if(!R0.on)return;const sec=ran()/1000,m=covered(),k=Math.floor(
   if(p.n!==R0.ph){R0.ph=p.n;keep();setTarget(wanted(p.n));const v=R0.iv;say(p.n===0?`Warm up. ${words(p.left)}.`:p.n<0?'Intervals done. Nice and easy now.':p.n%2?`Round ${p.round} of ${v.rounds}. Fast, ${words(v.fast)}.`:`Easy, ${words(v.slow)}.`)}}}
 setInterval(coach,1000);
 const goalText=g=>!g?'None':g.k==='km'?g.n+' km':g.n+' min';
-function drawPlan(){const g=R0.goal,p=ran()>0?phase():null;$('rplan').hidden=!g&&!p&&!bu;$('riv').hidden=!p&&!bu;if(bu&&!p)$('riv').textContent=buInfo().join(bu.n+1<bu.s.length?' in ':' ');$('rgbar').hidden=$('rgt').hidden=!g;if(p)$('riv').textContent=p.n<0?'Intervals done':`${p.n?p.n%2?'Fast':'Easy':'Warm up'} ${fmt(Math.ceil(p.left))}${p.round?', round '+p.round+' of '+R0.iv.rounds:''}`;
+function drawPlan(){const g=R0.goal,p=ran()>0?phase():null;$('rplan').hidden=!g&&!p&&!bu;$('riv').hidden=!p&&!bu;if(bu&&!p)$('riv').textContent=buInfo().join(' ');$('rgbar').hidden=$('rgt').hidden=!g;if(p)$('riv').textContent=p.n<0?'Intervals done':`${p.n?p.n%2?'Fast':'Easy':'Warm up'} ${fmt(Math.ceil(p.left))}${p.round?', round '+p.round+' of '+R0.iv.rounds:''}`;
  if(g){const v=g.k==='km'?covered()/1000:ran()/6e4;$('rgbar').firstChild.style.width=Math.min(100,v/g.n*100)+'%';$('rgt').textContent=v>=g.n?`Goal reached: ${goalText(g)}`:`${g.k==='km'?v.toFixed(2):Math.floor(v)} of ${goalText(g)}`}
  $('voice').checked=plan.voice;$('pvoice').ariaChecked=plan.voice;$('pvoice').lastChild.textContent=plan.voice?'On':'Off';$('pgoal').lastChild.textContent=goalText(plan.goal);$('pint').lastChild.textContent=plan.iv?`${plan.iv.rounds} × ${fmt(plan.iv.fast)}`:'Off'}
 // a change made in the middle of a run counts from that moment
