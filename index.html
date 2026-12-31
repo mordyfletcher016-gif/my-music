@@ -80,17 +80,22 @@ dialog .item{display:block;width:100%;min-height:44px;text-align:start;padding:8
 dialog .item:hover{background:var(--soft)}
 dialog label{display:block;font-weight:600;margin-bottom:10px}dialog input{width:100%;display:block}
 dialog .row{justify-content:flex-end;margin-top:14px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bar,150px) + 12px - var(--gap,0px));background:var(--ink);color:var(--panel);border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bar,150px) + 12px);background:var(--ink);color:var(--panel);border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
 #toast button{text-decoration:underline;min-height:32px;font-weight:700}
 body.drop::after{content:"Drop to add your music";position:fixed;inset:0;background:#ff4a1cee;color:#210d22;display:grid;place-items:center;font:400 34px "Dela Gothic One",sans-serif;text-align:center;z-index:9}
 #inst{background:#ffd23f;color:#210d22;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#inst p{margin:0;flex:1 1 240px;font-weight:600}#inst .btn{background:#210d22;color:#fff}#inst .alt{background:#fff;color:#210d22}
-#runner{position:fixed;inset:0 0 calc(-1*var(--gap,0px));z-index:8;background:#ff4a1c;color:#210d22;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;overflow:auto;--hot:#fff}
+#runner{position:fixed;inset:0;z-index:8;background:#ff4a1c;color:#210d22;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:center;overflow:auto;--hot:#fff}
 #runner .top{display:flex;justify-content:space-between;align-items:center;gap:8px}#runner .top label{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px}#runner input{width:24px;height:24px;accent-color:#210d22}
 #clock{font:400 clamp(56px,20vw,130px)/1 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums;margin:auto 0 0}#rsong{font-size:20px;font-weight:700;margin:0 0 auto;overflow-wrap:anywhere}
 #runner .big{display:grid;grid-template-columns:1fr 1fr;gap:10px}#runner .big button{min-height:clamp(72px,14vh,120px);border-radius:18px;background:#210d22;color:#fff;font-size:22px;font-weight:700}#runner #rplay{grid-column:1/3;background:#ffd23f;color:#210d22;font-size:28px}#runner .big .lite{background:#ff9fc6;color:#210d22}
 #rstep{gap:10px}#rstep button{background:#210d22;color:#fff}#rstep #rpace{width:100%;border-radius:18px;font-size:19px;background:#fff;color:#210d22}
 #nav,#mini{display:none}
-@media(max-width:679px){body{position:fixed;inset:0 0 calc(-1*var(--gap,0px));min-height:0;display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--panel)}header{display:none}#inst{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+#app{display:contents}
+/* Installed on an iPhone, the app starts one status bar short. A 100vh root makes iOS grow it to the full screen
+   (measured in github.com/LivingSparks10/ios-pwa-status-bar-gap). Never place anything below the viewport: iOS will not draw it.
+   The html colour matches the tab bar, so any strip that is left blends in. */
+@media(max-width:679px) and (display-mode:standalone),(max-width:679px) and (display-mode:fullscreen){html,body{height:100vh}}
+@media(max-width:679px){html{background:#210d22}html.running{background:#ff4a1c}html.strip #nav{padding-bottom:4px}body{padding:0;overflow:hidden}#app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--panel)}header{display:none}#inst{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 main{flex:1;min-height:0;display:block}#deck,#lib{height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#deck{display:grid;align-content:center;padding-top:calc(12px + env(safe-area-inset-top,0px))}#lib{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 body[data-tab=play] #lib,body:not([data-tab=play]) #deck{display:none}#bar{position:static;padding-bottom:6px}
 body:not([data-tab=play]) #seekrow,body:not([data-tab=play]) #shuf,body:not([data-tab=play]) #rep,body:not([data-tab=play]) #vol{display:none}body:not([data-tab=play]) #ctl{justify-content:flex-end}
@@ -103,6 +108,7 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 @media(min-width:1100px){#lib{padding-inline:40px max(40px,calc((100vw - 1500px)/2))}}
 @media(prefers-reduced-motion:reduce){#spin{animation:none}#arm{transition:none}}
 </style></head><body>
+<div id="app">
 <header>My music player<button class="btn" id="run">Run mode</button></header>
 <div id="inst" hidden><p id="itext"></p><button class="btn" id="ibtn" hidden>Install</button><button class="btn alt" id="iclose">Not now</button></div>
 <main>
@@ -130,12 +136,13 @@ body[data-tab=pace] #tabs,body[data-tab=world] #tabs,#tabs [data-v=pace],#tabs [
 <input id="pr" type="range" min="130" max="195" step="1" value="160" aria-label="Steps a minute"><p id="pl" aria-live="polite"></p>
 <div class="row"><button class="btn hot" id="pgo">Play this pace</button><button class="btn" id="pup">Build up, then ease</button><button class="btn" id="ptap">Find my pace</button><button class="btn" id="psave">Save for offline (43 MB)</button></div>
 <small>Every beat is one footstep, left or right. Two runners at the same steps a minute can be at very different speeds, because stride length differs, so pick what feels comfortable.</small></div><div id="head"></div><ul id="list"></ul>
-<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 6.</p>
+<p id="note">Songs you add stay on this device only. Keep your original files as the backup. Worldwide searches are sent to Audius and the Internet Archive. The House Band tunes and the pacer music are originals made for this app. Version 7.</p>
 </section></main>
 <section id="bar" aria-label="Player controls">
 <div id="seekrow"><span id="t0">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in song"><span id="t1">0:00</span></div>
 <div id="ctl"></div></section>
 <nav id="nav" aria-label="Sections"></nav>
+</div>
 <section id="runner" aria-label="Run mode" hidden><div class="top"><button class="btn" id="rexit">Close</button><label id="wakel"><input type="checkbox" id="wake" checked>Keep screen on</label></div>
 <div id="clock" role="timer">0:00</div><p id="rsong"></p>
 <div class="step" id="rstep"><button id="rm" aria-label="One step a minute slower">−</button><button id="rpace" class="btn" title="Play pacer music">160 steps a minute</button><button id="rp" aria-label="One step a minute faster">+</button></div>
@@ -385,7 +392,7 @@ const ran=()=>R0.ms+(R0.on?Date.now()-R0.on:0),keep=()=>{try{localStorage.setIte
 function clock(){const t=Math.floor(ran()/1000),h=Math.floor(t/3600),p=n=>String(n).padStart(2,'0');$('clock').textContent=h?h+':'+p(Math.floor(t/60)%60)+':'+p(t%60):Math.floor(t/60)+':'+p(t%60);$('rgo').textContent=R0.on?'Pause run':t?'Resume run':'Start run';$('run').textContent=R0.on?'Run in progress':'Run mode'}
 async function awake(){const want=!$('runner').hidden&&$('wake').checked&&document.visibilityState==='visible';if(!want){lock?.release();lock=null;return}if(lock&&!lock.released)return;try{lock=await navigator.wakeLock.request('screen')}catch{}}
 if(!navigator.wakeLock)$('wakel').hidden=true;
-const openRun=o=>{$('runner').hidden=!o;document.body.style.overflow=o?'hidden':'';clearInterval(tickT);if(o){tickT=setInterval(clock,500);$('rexit').focus()}else document.activeElement?.blur();clock();tick();awake()};
+const openRun=o=>{$('runner').hidden=!o;document.documentElement.classList.toggle('running',o);document.body.style.overflow=o?'hidden':'';clearInterval(tickT);if(o){tickT=setInterval(clock,500);$('rexit').focus()}else document.activeElement?.blur();clock();tick();awake()};
 $('run').onclick=()=>openRun(true);$('rexit').onclick=()=>openRun(false);$('wake').onchange=awake;document.addEventListener('visibilitychange',()=>{clock();awake()});
 $('rgo').onclick=()=>{if(R0.on)R0={on:0,ms:ran()};else{R0.on=Date.now();if(audio.paused)toggle()}keep();clock()};
 $('rend').onclick=()=>{const was=R0;if(!ran())return;R0={on:0,ms:0};keep();clock();toast('Timer reset',()=>{R0=was;keep();clock()})};
@@ -393,10 +400,10 @@ $('rplay').onclick=toggle;$('rnext').onclick=()=>step(1);$('rprev').onclick=()=>
 
 // ---------- install and offline ----------
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-// installed on an iPhone, the page can be reported shorter than the screen by the height of the clock area; fill the rest
+// if iOS still leaves a strip below the app, keep the tabs as low as they can go
 const probe=document.createElement('div');probe.style.cssText='position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1';document.body.append(probe);
-const fit=()=>{const up=matchMedia('(orientation:portrait)').matches,d=Math.round(Math.max(screen.height,screen.width)-probe.getBoundingClientRect().bottom);document.documentElement.style.setProperty('--gap',(standalone&&iOS&&up&&d>0&&d<=110?d:0)+'px')};
-fit();for(const x of['resize','orientationchange','pageshow'])addEventListener(x,()=>{fit();setTimeout(fit,400)});setTimeout(fit,600);
+const fit=()=>{const d=Math.max(screen.height,screen.width)-probe.getBoundingClientRect().bottom;document.documentElement.classList.toggle('strip',!!(standalone&&iOS&&matchMedia('(orientation:portrait)').matches&&d>20&&d<=110))};
+for(const x of['resize','pageshow'])addEventListener(x,()=>setTimeout(fit,300));setTimeout(fit,1500);
 let hush=0,offer=null;try{hush=localStorage.getItem('no-install')}catch{}
 if(!standalone&&!hush&&iOS){$('itext').textContent='Install before adding songs: in Safari, tap Share, then Add to Home Screen. Then open the app from its icon and add your music there.';$('inst').hidden=false}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;if(hush)return;$('itext').textContent='Install the app to open it from your home screen, even with no signal.';$('ibtn').hidden=false;$('inst').hidden=false});
