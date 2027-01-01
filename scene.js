@@ -1,10 +1,12 @@
 // The pixel world: a runner whose feet land on the beat. Used by the app, the lock screen pictures and the icon.
-// draw(ctx, w, h, beat, {place 0-2, sky 0-3, run, size, bare}) paints w x h small pixels; the page scales them up.
+// draw(ctx, w, h, beat, {place 0-2, sky 0-3, run, size, bare, fast 0-1, tricks}) paints w x h small pixels; the page scales them up.
 const Arcade = (() => {
   const SKY = [['#1f6fe0', '#3b8df0', '#6db4ff', '#a9d8ff'], ['#3a1a78', '#8a2a8c', '#e8476a', '#ffa14a'], ['#070a2a', '#0b1b52', '#142c78', '#1d3fa8'], ['#1b1050', '#4a2a90', '#a05ac0', '#ffb0a0']];
   const FAR = [['#4a86c8', '#3f9a5a'], ['#6a2478', '#3c1458'], ['#142c78', '#0e1f5c'], ['#4a2a80', '#2c1860']];
   const mod = (a, b) => ((a % b) + b) % b, rnd = n => { let x = Math.imul(n ^ 0x9e37, 0x5bd1e995); x ^= x >>> 13; return (Math.imul(x, 0x5bd1e995) >>> 8) / 16777216; };
-  function draw(c, w, h, beat, { place = 0, sky = 2, run = true, size = 1, bare = false } = {}) {
+  // once in every 16 beats he may jump a hurdle or flip. It starts and ends on a beat, so the music still carries him
+  const trick = block => { const x = rnd(block * 7 + 3), kind = x < .15 ? '' : x < .5 ? 'leap' : x < .9 ? 'flip' : 'double', len = kind === 'double' ? 3 : 2; return kind && { kind, len, from: block * 16 + 11 }; };
+  function draw(c, w, h, beat, { place = 0, sky = 2, run = true, size = 1, bare = false, fast = .5, tricks = false } = {}) {
     const R = (x, y, a, b, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(a), Math.round(b)); };
     const ground = h - (bare ? Math.round(h * .16) : 14), walked = beat * 13, S = SKY[sky], [far, near] = FAR[sky], night = sky >= 2;
     S.forEach((col, i) => R(0, ground * i / 4, w, ground / 4 + 1, col));
@@ -32,18 +34,29 @@ const Arcade = (() => {
     const rx = Math.round(w * (bare ? .47 : .36)), u = size;
     // music notes to catch, one every two steps
     if (!bare) span(26, 1, (x, i) => { if (x < rx + 9 * u) return; const y = ground - 20 - (run && mod(i + Math.floor(beat), 2) ? 2 : 0); R(x + 3, y, 2, 9, '#ffe600'); R(x + 3, y, 6, 2, '#ffe600'); R(x + 7, y, 2, 4, '#ffe600'); R(x, y + 7, 5, 4, '#ffe600'); R(x + 1, y + 8, 1, 1, '#fff'); });
+    // what he is doing right now, and the hurdle he is heading for
+    const near0 = Math.floor(beat / 16), T = tricks && run ? trick(near0) : null, frame = Math.floor(beat * 8) / 8, p = T ? (frame - T.from) / T.len : -1, air = p > 0 && p < 1;
+    if (tricks) for (const b of [near0 - 1, near0, near0 + 1]) { const t = trick(b); if (t?.kind !== 'leap') continue; const x = rx + u + (t.from + 1 - beat) * 13; R(x - 2, ground - 6, 5, 2, '#fff'); R(x - 1, ground - 6, 3, 2, '#ff3131'); R(x - 2, ground - 4, 1, 4, '#c9c9d8'); R(x + 2, ground - 4, 1, 4, '#c9c9d8'); }
+    const since = T ? beat - T.from - T.len : -1; if (since >= 0 && since < .6) for (const k of [-1, 1]) for (let n = 0; n < 3; n++) R(rx + k * (3 + n * 2 + since * 9) * u, ground - (1 + n % 2 + since * 3) * u, u, u, '#ffffffb0');
     // the runner: jointed, drawn in blocks. Phase is set so that a foot lands on each beat
-    const a = run ? Math.PI * (Math.floor(beat * 4) / 4 + .5) : 0, P = (p, g, l) => [p[0] + Math.sin(g) * l * u, p[1] + Math.cos(g) * l * u];
-    const limb = (p, q, t, col) => { const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1])) || 1; for (let i = 0; i <= n; i++) R(p[0] + (q[0] - p[0]) * i / n - t * u / 2, p[1] + (q[1] - p[1]) * i / n - t * u / 2, t * u, t * u, col); };
-    const hip = [rx, ground - 12.9 * u - (run ? 2 * u * Math.abs(Math.cos(a)) : 0)], neck = [rx + (run ? 1.5 * u : 0), hip[1] - 8 * u];
-    const leg = (q, col, shoe) => { const t = run ? .8 * Math.sin(q) + .1 : q ? .22 : -.18, b = run ? .2 + 1.3 * Math.max(0, Math.cos(q + .5)) : 0, k = P(hip, t, 6), f = P(k, t - b, 6); limb(hip, k, 3, col); limb(k, f, 3, col); limb(f, P(f, t - b + 1.5, 2.2), 2.4, shoe); };
-    const arm = (q, col) => { const s = [neck[0], neck[1] + 1.5 * u], t = run ? .9 * Math.sin(q) : q ? .3 : -.3, e = P(s, t, 4.2); limb(s, e, 2.2, col); limb(e, P(e, run ? t + 1.5 : t * .4, 4), 2.2, col); };
-    arm(a, '#d98a52'); leg(a + Math.PI, '#1f74c4', '#c9c9d8'); leg(run ? a : 0, '#3ba7ff', '#fff');
-    limb(hip, neck, 5, '#ff3131'); R(neck[0] - 1.5 * u, neck[1] - 2 * u, 3 * u, 2 * u, '#ffb27a');
-    const hx = neck[0] - 3 * u + (run ? u : 0), hy = neck[1] - 8 * u;
-    R(hx, hy, 7 * u, 7 * u, '#ffb27a'); R(hx - u, hy - u, 7 * u, 3 * u, '#3a1c0c'); R(hx - u, hy, 2 * u, 5 * u, '#3a1c0c'); R(hx - u, hy + 1.4 * u, 7.4 * u, 1.4 * u, '#ff3131'); R(hx + 3 * u, hy + 3 * u, 4.4 * u, 2 * u, '#111');
-    if (run) { const fl = Math.floor(beat * 4) % 2; R(hx - 4 * u, hy + (1.4 + fl) * u, 3 * u, 1.3 * u, '#ff3131'); }
-    arm(run ? a + Math.PI : 0, '#ffb27a');
+    const step = air ? (p < .5 ? T.from : T.from + T.len) : frame, a = Math.PI * (step + .82), f = ((step % 1) + 1) % 1, w1 = air ? Math.min(1, p * 4, (1 - p) * 4) : 0, mixTo = (x, y) => x + (y - x) * w1;
+    const rot = air && T.kind !== 'leap' ? Math.PI * 2 * (T.kind === 'double' ? 2 : 1) * (1 - Math.cos(Math.PI * p)) / 2 : 0, lean = run ? mixTo(-.16 - .16 * fast, T?.kind === 'leap' ? -.45 : .05) : 0;
+    const P = (q, g, l) => [q[0] + Math.sin(g + rot) * l * u, q[1] + Math.cos(g + rot) * l * u];
+    const limb = (q, z, t, col) => { const n = Math.ceil(Math.hypot(z[0] - q[0], z[1] - q[1])) || 1; for (let i = 0; i <= n; i++) R(q[0] + (z[0] - q[0]) * i / n - t * u / 2, q[1] + (z[1] - q[1]) * i / n - t * u / 2, t * u, t * u, col); };
+    const legAt = (q, front) => { if (!run) return front ? [-.18, 0] : [.22, 0]; const t = (.78 + .2 * fast) * Math.sin(q) + .1, b = .1 + (1.6 + .5 * fast) * Math.max(0, Math.cos(q + .35)); return !air ? [t, b] : T.kind === 'leap' ? [mixTo(t, front ? 1.5 : -1.15), mixTo(b, front ? .15 : .7)] : [mixTo(t, front ? 2 : 1.8), mixTo(b, 2.3)]; };
+    const back = legAt(a + Math.PI, false), lead = legAt(a, true), reach = ([t, b]) => 6 * Math.cos(t) + 6 * Math.cos(t - b) + .9, high = T ? { leap: 8, flip: 13, double: 8.5 }[T.kind] : 0;
+    const float = !run || air ? 0 : f > .5 ? 2 * Math.sin(Math.PI * (f - .5) * 2) : 0, stand = Math.min(13, Math.max(run ? 10.2 : 12.9, reach(back), reach(lead)));
+    const hip = [rx, ground - (air ? mixTo(stand, 12) + high * (4 * p * (1 - p)) ** (T.kind === 'leap' ? .6 : 1) : stand + float) * u], neck = P(hip, Math.PI + lean, 8);
+    const leg = ([t, b], col, shoe) => { const k = P(hip, t, 6), z = P(k, t - b, 6); limb(hip, k, 3, col); limb(k, z, 3, col); limb(z, P(z, t - b + 1.5, 2.2), 2.4, shoe); };
+    const arm = (q, col, front) => { const s0 = P(neck, lean, 1.5); let t = run ? (.95 + .25 * fast) * Math.sin(q) - .15 : q ? .3 : -.3, e = run ? 1.75 : -t * .6; if (air) { t = mixTo(t, T.kind === 'leap' ? (front ? 1.9 : -1.5) : 1.1); e = mixTo(e, T.kind === 'leap' ? .2 : .5); } const k = P(s0, t, 4.2); limb(s0, k, 2.2, col); limb(k, P(k, t + e, 4), 2.2, col); };
+    // a block given in his own upright space, turned with him when he flips
+    const B = (x, y, a1, b1, col) => { if (!rot) return R(neck[0] + x * u, neck[1] + y * u, a1 * u, b1 * u, col); const C = Math.cos(rot), Z = Math.sin(rot), m = Math.ceil(14 * u); for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) { const px = (i + .5) * C - (j + .5) * Z, py = (i + .5) * Z + (j + .5) * C; if (px >= x * u && px < (x + a1) * u && py >= y * u && py < (y + b1) * u) R(neck[0] + i, neck[1] + j, 1, 1, col); } };
+    arm(run ? a : 1, '#d98a52', false); leg(back, '#1f74c4', '#c9c9d8'); leg(lead, '#3ba7ff', '#fff');
+    limb(hip, neck, 5, '#ff3131'); B(-1.5, -2, 3, 2, '#ffb27a');
+    const hx = -3 + (run ? 1 : 0), hy = -8;
+    B(hx, hy, 7, 7, '#ffb27a'); B(hx - 1, hy - 1, 7, 3, '#3a1c0c'); B(hx - 1, hy, 2, 5, '#3a1c0c'); B(hx - 1, hy + 1.4, 7.4, 1.4, '#ff3131'); B(hx + 3, hy + 3, 4.4, 2, '#111');
+    if (run) B(hx - 4, hy + 1.4 + Math.floor(beat * 4) % 2, 3, 1.3, '#ff3131');
+    arm(run ? a + Math.PI : 0, '#ffb27a', true);
   }
   return { draw };
 })();
