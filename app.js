@@ -319,15 +319,21 @@ $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];modes();pre
 function modes(){$('shuf').ariaPressed=shuffle;$('rep').ariaPressed=repeat!=='off';$('rep').innerHTML=ico(I.rep+(repeat==='one'?I.one:''));$('rep').ariaLabel={off:'Repeat off',all:'Repeat all',one:'Repeat this song'}[repeat]}
 // ---------- the runner: his feet land on the beat of the song, and each song has its own place ----------
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:680px)');let raf=0,seen='',ct=0,ctAt=0;
-function beatNow(){const s=cur(),t=audio.currentTime||0,n=performance.now();if(t!==ct){ct=t;ctAt=n}const x=audio.paused?t:t+Math.min(.3,(n-ctAt)/1000)*audio.playbackRate;return x*(s?.pace?s.pace*steps(s):target)/60}
-let painted=0;
-function paint(){raf=0;painted=performance.now();if(document.hidden||!$('runner').hidden)return;const tab=document.body.dataset.tab,s=cur(),go=!audio.paused&&audio.readyState>1,b=beatNow(),place=s?hash(s.id)%3:0,step=calm.matches?0:Math.floor(b*13),key=[tab,step,go,place,innerWidth,innerHeight].join();
+// iOS can leave currentTime and readyState stuck after the jump back into a song, with the music playing. So time is counted on from
+// the last moment the song reported, and he runs whenever the music is not paused
+audio.addEventListener('play',()=>ctAt=performance.now());
+function beatNow(){const s=cur(),t=audio.currentTime||0,n=performance.now();if(t!==ct){ct=t;ctAt=n}const x=audio.paused?t:t+(n-ctAt)/1000*audio.playbackRate;return x*(s?.pace?s.pace*steps(s):target)/60}
+let painted=0,away=document.hidden;
+function paint(){raf=0;painted=performance.now();if(away||!$('runner').hidden)return;const tab=document.body.dataset.tab,s=cur(),go=!audio.paused,b=beatNow(),place=s?hash(s.id)%3:0,step=calm.matches?0:Math.floor(b*13),key=[tab,step,go,place,innerWidth,innerHeight].join();
  if(key!==seen){seen=key;for(const[id,on,size]of[['pscene',tab==='pace',1],['dscene',tab==='play'||wide.matches,2]]){const c=$(id);if(!on||!c?.clientWidth)continue;const k=id==='pscene'?3:Math.max(2,Math.round(c.clientWidth/120)),w=Math.round(c.clientWidth/k),h=id==='pscene'?Math.round(c.clientHeight/k):Math.round(w*.72);if(c.width!==w||c.height!==h){c.width=w;c.height=h}Arcade.draw(c.getContext('2d'),w,h,calm.matches?0:b,{place,sky:[2,1,0][place],run:go,size:size>1?w/76:1,tricks:go&&!calm.matches,fast:Math.max(0,Math.min(1,(target-110)/110))})}}
  if(!audio.paused&&!calm.matches&&$('dscene'))raf=requestAnimationFrame(paint)}
 const animate=()=>{if(!raf)raf=requestAnimationFrame(paint)};addEventListener('resize',animate);
 // iOS drops the waiting frame when the app is left, so on the way back (or if he is ever stuck) the old one is let go and a new one asked for
-const wake=()=>{cancelAnimationFrame(raf);raf=0;seen='';animate()};document.addEventListener('visibilitychange',wake);for(const x of['pageshow','focus'])addEventListener(x,wake);
-setInterval(()=>{if(!document.hidden&&!audio.paused&&!calm.matches&&$('dscene')&&$('runner').hidden&&performance.now()-painted>900)wake()},1000);
+const wake=()=>{cancelAnimationFrame(raf);raf=0;seen='';animate()};document.addEventListener('visibilitychange',()=>{away=document.hidden;wake()});
+// it can also go on saying the app is hidden after you are back, so focus or any touch counts as being here
+for(const x of['pageshow','focus'])addEventListener(x,()=>{away=false;wake()});addEventListener('pointerdown',()=>{if(away){away=false;wake()}},true);
+// and if frames do not come at all, he is drawn from a plain timer
+setInterval(()=>{if(away&&!document.hidden)away=false;if(!away&&!audio.paused&&!calm.matches&&$('dscene')&&$('runner').hidden&&performance.now()-painted>80){cancelAnimationFrame(raf);paint()}},50);
 // ---------- lock screen: real picture files, because iPhones ignore ones made in the page. A new one every 8 seconds of music ----------
 let shot='';
 function lockScreen(){const s=cur();if(!s||!('mediaSession'in navigator)||!window.MediaMetadata)return;
