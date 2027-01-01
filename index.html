@@ -56,6 +56,7 @@ dialog{border:4px solid var(--blue);box-shadow:inset 0 0 0 4px #050510,inset 0 0
 @media(max-width:350px){dialog .row{gap:6px}dialog .row .btn{padding:0 9px}#vibes b,#tabs button{font-size:9px}.btn{padding:0 11px}.set button{width:42px;height:42px}.set b{width:62px;font-size:11px}.set{gap:4px}dialog{padding:18px 16px}#rstep #rpace{font:20px VT,monospace}}
 @media(prefers-reduced-motion:reduce){#disc::after{animation:none}}
 #dlg #bk{margin:10px 0 0}@media(max-width:350px){#dlg .row .btn{font-size:10px;padding:0 7px}}
+#hud{position:relative}#pg{position:absolute;right:0;top:50px;text-align:end!important}#pg[hidden]{display:none}#pace #pg small{font:17px/1 VT,monospace}#pg span{display:block;font:24px/1 VT,monospace;color:var(--hot)}@media(max-width:350px){#pg span{font-size:18px}}#pg i{display:block;font:16px/1 VT,monospace;color:var(--dim)}
 </style></head><body>
 <div id="app">
 <header>On Beat<span class="row"><button class="btn alt" id="hruns">My runs</button><button class="btn" id="run">Run mode</button></span></header>
@@ -70,12 +71,12 @@ dialog{border:4px solid var(--blue);box-shadow:inset 0 0 0 4px #050510,inset 0 0
 <section id="lib" aria-label="Your library">
 <div class="row"><input id="q" type="search" placeholder="Search songs" aria-label="Search songs"><button class="btn hot" id="add">Add music</button></div>
 <input id="file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
-<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="hud"><button id="pkm"><small>Pace /km</small><span id="pk"></span><span id="pkl"></span></button><button id="pbest"><small>Best km</small><span></span></button><button id="bt" hidden aria-label="Build up timer"><small></small><span></span></button></div><div id="num"><span id="pnum">160</span>steps a minute</div>
+<div id="tabs"></div><div id="pace" hidden><div id="vibes" role="group" aria-label="Music style"></div><div id="hud"><button id="pkm"><small>Pace /km</small><span id="pk"></span><span id="pkl"></span></button><button id="pbest"><small>Best km</small><span></span></button><button id="bt" hidden aria-label="Build up timer"><small></small><span></span></button><button id="pg" hidden><small></small><span></span><i></i></button></div><div id="num"><span id="pnum">160</span>steps a minute</div>
 <div id="world"><canvas id="pscene" aria-hidden="true"></canvas><p id="pl" aria-live="polite"></p></div>
 <div class="step"><button id="pm" aria-label="One step a minute slower"><i class="mn"></i></button><input id="pr" type="range" min="100" max="240" step="1" value="160" aria-label="Steps a minute"><button id="pp" aria-label="One step a minute faster">+</button></div>
 <div id="ptr"><button class="ic" id="pprev" aria-label="Previous song"></button><button id="pgo"></button><button class="ic" id="pnext" aria-label="Next song"></button><button id="psong" title="Show what is playing"></button></div><div id="plan"><button id="pgoal"><small>Goal</small><b></b></button><button id="pint"><small>Intervals</small><b></b></button><button id="pvoice" role="switch"><small>Voice</small><b></b></button></div><button id="pstart">Press start</button>
 <div id="pact"><button id="pup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4v-5h4V7h4v5h3v6h3"/></svg><span>Build up</span></button><button id="ptap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Find my pace</span></button><button id="psave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="psl">Save</span></button></div></div><div id="head"></div><ul id="list"></ul>
-<button id="aboutb">About On Beat, Version 31</button><p id="note" hidden></p>
+<button id="aboutb">About On Beat, Version 32</button><p id="note" hidden></p>
 </section>
 <section id="runs" aria-label="My runs" hidden><div class="top"><button class="btn" id="rback">Back</button></div><input id="rfile" type="file" accept="application/json,.json,text/plain,.txt" hidden><div id="rbody"></div></section></main>
 <section id="bar" aria-label="Player controls">
